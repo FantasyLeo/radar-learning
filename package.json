@@ -1,0 +1,1 @@
+{"name":"radar-learning-lab","version":"1.0.0","private":true,"description":"纯前端雷达学习文档与交互课件","scripts":{"start":"node server.cjs","test":"node --test tests/physics.test.cjs"}}
