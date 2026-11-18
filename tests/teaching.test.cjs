@@ -4,7 +4,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const context=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){}},progress:{done:[]},pageTitle:(_,title,sub)=>`<h1>${title}</h1><p>${sub}</p>`});
-for(const file of ['data.js','teaching-data.js','teaching.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
+for(const file of ['data.js','teaching-data.js','teaching.js','simulation.js','labs.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
 const run=code=>vm.runInContext(code,context);
 test('all eight courses render complete symbol help and collapsed reading details',()=>{
   for(let i=0;i<8;i++){
