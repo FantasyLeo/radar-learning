@@ -2,10 +2,15 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),vm=requir
 const context=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){}},progress:{done:[]},pageTitle:(_,t,s)=>`<h1>${t}</h1><p>${s}</p>`});
 for(const file of ['data.js','teaching-data.js','teaching.js','simulation.js','labs.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
-test('every course has its own addressable experiment and correct return link',()=>{
-  for(let i=0;i<8;i++){
-    const id=run(`Laboratory.lessonIds[${i}]`),lesson=run(`Teaching.renderLesson(${i})`),lab=run(`Laboratory.render('${id}')`);
-    assert.ok(lesson.includes(`href="#lab-${id}"`));assert.ok(lab.includes(`href="#lesson-${i}"`));assert.equal(run(`Laboratory.resolve('#lab-${id}')`),id);
+test('each course links by full name to its assigned experiment and back',()=>{
+  const expectedIds=['range','compression','velocity','detection','angle','beamforming','fmcw','pipeline'];
+  for(const [i,id] of expectedIds.entries()){
+    const lesson=run(`Teaching.renderLesson(${i})`);
+    const lab=run(`Laboratory.render('${id}')`);
+    const title=lab.match(/<h1>(.*?)<\/h1>/)[1];
+    assert.ok(lesson.includes(`href="#lab-${id}">进入实验 · ${title}</a>`));
+    assert.ok(lab.includes(`href="#lesson-${i}">← 返回第 ${i+1} 课`));
+    assert.equal(run(`Laboratory.resolve('#lab-${id}')`),id);
   }
   assert.equal(run("Laboratory.resolve('#lab')"),'range');assert.equal(run("Laboratory.resolve('#lesson-0')"),null);
 });
