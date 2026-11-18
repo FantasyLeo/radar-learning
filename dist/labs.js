@@ -4,7 +4,7 @@ const Laboratory = (() => {
   const definitions=[
     {id:'range',title:'回波采样与测距',goal:'移动目标，观察回波延迟与相关峰的位置。',task:'先设 150 m，再设 300 m；核对时延是否翻倍。改变采样率，比较距离网格。',controls:[['range','目标距离',30,450,5,150,'m'],['fs','采样率',20,80,10,40,'MHz'],['bandwidth','发射带宽',5,20,5,10,'MHz']]},
     {id:'compression',title:'目标回波与脉冲压缩',goal:'从两个延迟回波计算匹配滤波，观察相邻目标能否分开。',task:'固定两目标间距 10 m，将带宽从 5 MHz 提高到 60 MHz；再把第一目标距离翻倍，检查回波功率变化。',controls:[['range','第一目标距离',100,300,10,150,'m'],['gap','第二目标距离增量',5,80,5,20,'m'],['bandwidth','发射带宽',5,60,5,20,'MHz'],['rcs','第二目标 RCS 比',0.1,2,.1,1,'倍']]},
-    {id:'velocity',title:'慢时间采样与测速',goal:'对含噪相干脉冲做频谱分析，从峰值估计径向速度。',task:'先比较靠近与远离，再把速度设为 40 m/s、PRF 设为 2 kHz，观察速度模糊。',controls:[['velocity','径向速度',-40,40,1,10,'m/s'],['prf','脉冲重复频率',1000,8000,500,4000,'Hz'],['pulses','相干脉冲数',16,128,16,64,'个'],['snr','采样信噪比',-10,30,5,10,'dB']]},
+    {id:'velocity',title:'慢时间采样与测速',goal:'对含噪相干脉冲做频谱分析，从峰值估计径向速度。',task:'先比较靠近与远离，再把速度设为 40 m/s、PRF 设为 2 kHz，观察速度模糊。',controls:[['velocity','径向速度',-40,40,1,10,'m/s'],['carrier','载频',3,24,1,10,'GHz'],['prf','脉冲重复频率',1000,8000,500,4000,'Hz'],['pulses','相干脉冲数',16,128,16,64,'个'],['snr','采样信噪比',-10,30,5,10,'dB']]},
     {id:'detection',title:'噪声与 CA-CFAR 检测',goal:'从复高斯噪声生成检测功率，比较自适应阈值、检出与虚警。',task:'降低信噪比，观察目标检出率；再降低设定虚警概率，比较阈值与漏检。',controls:[['snr','目标信噪比',-5,25,1,15,'dB'],['training','每侧训练单元',4,24,2,12,'个'],['guard','每侧保护单元',1,5,1,2,'个'],['exponent','目标虚警概率指数',1,4,1,2,'（10⁻ˣ）']]},
     {id:'angle',title:'接收阵列与目标测角',goal:'生成未知方向的逐阵元 I/Q，用波束扫描估计目标角度。',task:'让目标位于 20°，将阵元数从 4 增至 16；再增加阵元间距，观察方向歧义。',controls:[['angle','目标真值方位',-60,60,1,20,'°'],['elements','接收阵元数',2,16,1,8,'个'],['spacing','阵元间距',.25,1.5,.05,.5,'λ'],['snr','每阵元信噪比',0,40,5,30,'dB']]},
     {id:'beamforming',title:'相控阵与接收合成',goal:'分别改变目标方向与波束指向，计算每个通道的加权合成。',task:'保持目标在 20°，把波束从 −40° 扫到 40°；观察逐阵元相位和合成输出。',controls:[['angle','目标来波方向',-60,60,1,20,'°'],['steer','接收波束指向',-60,60,1,0,'°'],['elements','阵元数',2,16,1,8,'个'],['spacing','阵元间距',.25,1.5,.05,.5,'λ']]},
@@ -41,9 +41,9 @@ const Laboratory = (() => {
       html+=info(compression?'模型：两个静止点目标，复振幅按 R⁻² 与 RCS 平方根缩放，归一化到 150 m。采用离散复数线性调频回波与匹配滤波；输出最强峰可能受目标重叠影响。未加入噪声和接收盲区。':'模型：单静止点目标、理想全双工接收、无噪声。按连续时间 chirp 计算分数时延采样，再用相关峰估计距离；未模拟收发盲区。峰值按离散网格读取，未做插值。');
       data={...data,carrierHz:10e9,fs,duration,bandwidth,targets,tx,rx,matched,estimatedRange:estimate};
     }else if(id==='velocity'){
-      const fc=10e9,fd=2*p.velocity*fc/S.C,iq=S.tone(fd,p.prf,p.pulses,10**(-p.snr/10),seed),spec=S.spectrum(iq,p.prf,true),v=spec.frequencies.map(f=>f*S.C/fc/2),estimate=v[S.peak(spec.values)],vmax=S.C/fc*p.prf/4;
+      const fc=p.carrier*1e9,fd=2*p.velocity*fc/S.C,iq=S.tone(fd,p.prf,p.pulses,10**(-p.snr/10),seed),spec=S.spectrum(iq,p.prf,true),v=spec.frequencies.map(f=>f*S.C/fc/2),estimate=v[S.peak(spec.values)],vmax=S.C/fc*p.prf/4;
       html=resultMetrics(metric('真值 / 估计速度',`${p.velocity} / ${fmt(estimate)}`,'m/s')+metric('无模糊速度范围',`[−${fmt(vmax,1)}, ${fmt(vmax,1)})`,'m/s')+metric('速度频谱网格',fmt(S.C/fc*p.prf/(2*p.pulses)),'m/s'))+chart('慢时间 I/Q',indices(p.pulses),[{name:'I',values:Array.from(iq.re)},{name:'Q',values:Array.from(iq.im)}],{xlabel:'脉冲索引',ylabel:'振幅'})+chart('多普勒频谱 · 从峰值测速',v,[{name:'DFT 功率',values:spec.values.map(db)}],{xlabel:'径向速度 m/s',ylabel:'功率 dB'});
-      html+=info(`${Math.abs(fd)>=p.prf/2?'当前已发生速度模糊。':''}载频固定 10 GHz，靠近为正。生成同一距离单元的相干 I/Q 与复高斯噪声，执行离散傅里叶变换（DFT），未加窗、补零或插值；FFT 是同一变换的快速算法。此模块不重复生成快时间回波。`);data={...data,fc,iq,spectrum:spec,estimatedVelocity:estimate};
+      html+=info(`${Math.abs(fd)>=p.prf/2?'当前已发生速度模糊。':''}载频为 ${p.carrier} GHz，靠近为正。生成同一距离单元的相干 I/Q 与复高斯噪声，执行离散傅里叶变换（DFT），未加窗、补零或插值；FFT 是同一变换的快速算法。此模块不重复生成快时间回波。`);data={...data,fc,iq,spectrum:spec,estimatedVelocity:estimate};
     }else if(id==='detection'){
       const pfa=10**(-p.exponent),r=S.cfarExperiment({...p,pfa,seed});
       html=resultMetrics(metric('本帧目标检测',r.detections.includes(r.target)?'检出':'漏检')+metric('128 帧目标检出率',fmt(r.pd*100,1),'%')+metric('纯噪声实测虚警率',r.actualPfa.toExponential(2))+metric('设定每单元虚警概率',pfa.toExponential(0)))+chart('功率与自适应阈值 · 目标位于单元 64',indices(r.values.length),[{name:'接收功率',values:r.values.map(db)},{name:'CA-CFAR 阈值',values:r.threshold.map(x=>x===null?null:db(x))}],{xlabel:'检测单元',ylabel:'功率 dB'});
@@ -74,4 +74,5 @@ const Laboratory = (() => {
   function resolve(hash){if(hash==='#lab')return 'range';const id=hash.replace(/^#lab-/,'');return lessonIds.includes(id)?id:null;}
   return {definitions,lessonIds,render,mount,dispose,resolve,compute};
 })();
+
 
