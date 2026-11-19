@@ -1,4 +1,8 @@
-# Radar Lab · 雷达学习实验室 v1.2
+# Radar Lab · 雷达原理与信号级仿真
+
+当前学习路径包含 6 阶段、24 课。直接打开 `dist/index.html` 可离线阅读、运行演示与作答。首页的课程卡、左侧目录和知识自测均使用 A1–F2 课号。新课链接形如 `#course-A3`，在实验室可按完整实验名称进入对应课程的操作区。原八个实验的独立地址和预备课仍可访问。
+
+课件由 `course-outline.js` 的 73 个小节、`course-notes.js` 的教学内容及测验、`course-demos.js` 的交互演示组成。离线材料位于 `dist/practice/`。下载并解压 `radar-practice.zip` 后，从 `python radar_course.py selftest` 开始，毕业项目用 `python cart_project.py selftest` 检查多通道回放。实测选修使用独立采集记录与尺量参考。
 
 ## 教程阅读交互（v1.1）
 
@@ -14,7 +18,7 @@
 
 需要 Node.js，运行 `node server.cjs`（或 `npm start`） 后访问 http://127.0.0.1:4173。服务器仅用于传送静态文件，不参与计算或保存数据。也可将 `dist` 部署到任何静态托管服务。
 
-## 内容
+## 八课实验预备课与独立实验
 
 - 八阶段中文课程、目录导航、完成标记与学习进度。
 - 八课对应八个实验，见下表；包含真实复数采样与数值处理。

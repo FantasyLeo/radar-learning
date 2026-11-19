@@ -1,5 +1,14 @@
 /* Accessible, dependency-free progressive disclosure for course reading. */
 const Teaching = (() => {
+  // Share one glossary between the course reader and the original lab primers.
+  const knownTerms = new Set(glossary.flatMap(entry => entry[0].split('|')));
+  for (const note of Object.values(globalThis.CourseNotes || {})) {
+    for (const [term, definition] of note.terms) {
+      if (knownTerms.has(term)) continue;
+      glossary.push([term, '', definition, note.example]);
+      knownTerms.add(term);
+    }
+  }
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const aliases = glossary.flatMap((entry, id) => entry[0].split('|').map(label => ({label, id}))).sort((a,b) => b.label.length-a.label.length);
   const pattern = new RegExp(aliases.map(({label}) => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');

@@ -1,0 +1,56 @@
+.course-hero h1 {font-size:clamp(32px,4.2vw,55px);line-height:1.22;letter-spacing:.025em;margin:13px 0 16px;color:white}
+.course-hero .hero-copy {padding:clamp(24px,4vw,52px)}
+.course-hero .hero-art svg {height:auto;max-height:320px}
+.course-progress {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 17px;flex-wrap:wrap}
+.course-progress b {display:block;font-size:23px}
+.course-progress span,.course-progress label,.stage-top small,.course-kicker {font-size:12px;color:#5b7479}
+.course-progress progress {display:block;width:130px;accent-color:#147b67}
+.stage-grid,.workshop-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.stage-card {min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:20px}
+.stage-top,.stage-card li a,.course-actions,.workshop-card {display:flex;align-items:center;gap:9px}
+.stage-top {justify-content:space-between}
+.stage-letter {font:600 16px monospace;color:#1d6959;background:#e9f3ee;padding:4px 10px;border-radius:5px}
+.stage-card h2,.workshop-card h2,.signal-flow h2 {font-size:18px;margin:12px 0 5px}
+.stage-card>p,.workshop-card p {font-size:13px;line-height:1.75}
+.stage-card ul {padding:0;list-style:none;margin:15px 0 0}
+.stage-card li a {font-size:13px;padding:8px 0;border-top:1px solid var(--line);color:#314f56}
+.stage-card li a:hover,.course-kicker a:hover,.new-lesson a.source-link:hover {color:var(--green);text-decoration:underline}
+.stage-card li a>span {font:12px monospace;color:var(--green)}
+.stage-card li i,.stage-card li small {margin-left:auto;color:#557c71;white-space:nowrap}
+.stage-nav summary {cursor:pointer;padding:8px 4px;font-weight:600;font-size:12px;color:#36545e}
+.stage-nav summary span {color:var(--green);font-family:monospace;padding:0 7px 0 2px}
+#chapters .stage-nav a {margin-left:5px}
+.signal-flow {margin:22px 0}
+.course-kicker {margin-bottom:10px}
+.new-lesson {min-width:0}
+.new-lesson .lesson-intro,.worked {background:#edf5f0;border-left:3px solid #4c9b80;padding:16px 18px;line-height:1.9}
+.worked h3 {font-size:14px;margin:0}
+.new-lesson .formula {white-space:normal;overflow-wrap:anywhere}
+.new-lesson .course-table td {white-space:normal;min-width:8em;vertical-align:top}
+.course-actions {flex-wrap:wrap;margin:15px 0}
+.new-lesson .source-link,.sub a {color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.course-glossary {padding:0 18px 15px}
+.course-glossary dt {font-weight:600;color:#285b50}
+.course-glossary dd {margin:0 0 9px}
+.course-question {margin:0;padding:0;border:0}
+.course-question legend {font-weight:600;margin:0 0 10px}
+.course-command {overflow-x:auto;white-space:pre;padding:12px 14px;background:#17353d;color:#def3e9;border-radius:5px;font:12px/1.8 monospace}
+.course-question .answer {width:100%;margin:4px 0;text-align:left}
+.workshop-card {align-items:flex-start;flex-direction:column;gap:0}
+.workshop-card span {color:var(--green);margin-top:auto;padding-top:1em}
+.new-lesson [id] {scroll-margin-top:12px}
+.reading-layout:has(.new-lesson) {align-items:start}
+.new-lesson .lesson-foot {flex-wrap:wrap}
+@media(max-width:950px) {
+ .reading-layout:has(.new-lesson) {display:flex;flex-direction:column}
+ .reading-layout:has(.new-lesson)>.toc {display:block;position:static;width:100%;margin-top:12px}
+ .reading-layout:has(.new-lesson)>.toc a,.reading-layout:has(.new-lesson)>.toc h3 {display:none}
+ .new-lesson {width:100%}
+}
+@media(max-width:600px) {
+ .course-hero {display:block}
+ .course-hero .hero-art {display:none}
+ .stage-card {padding:16px}
+ .course-actions>a {width:100%}
+ .course-hero .hero-copy {padding:25px}
+}
