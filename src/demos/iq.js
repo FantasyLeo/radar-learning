@@ -1,9 +1,9 @@
   const iqView = {
     title: '从 I/Q 样本读频率',
     task: '先保持 +125 Hz 与 0°，读第 0、1、2 个样本，再比较 −125 Hz 与初始相位 90° 两种变化。',
-    intro: () => `<p class="cd-intro">${Teaching.term('旋转频率')}表示箭头每秒转几圈。正值逆时针，负值顺时针。频谱把整段记录与各个${Teaching.term('频点')}比较，纵轴显示归一化的 ${Teaching.term('DFT 幅度')}。先读最高${Teaching.term('谱峰')}的频率和幅度。</p>`,
+    intro: () => `<p class="cd-intro">${Teaching.term('复音频率')}是${Teaching.term('复正弦信号')}（complex sinusoid）的频率 f。在 I/Q 图上可以读成箭头每秒转过的圈数。正值逆时针，负值顺时针。频谱把整段记录与各个${Teaching.term('频点')}比较，纵轴显示归一化的 ${Teaching.term('DFT 幅度')}。先读最高${Teaching.term('谱峰')}的频率和幅度。</p>`,
     controls: [
-      {...slider('f','旋转频率',-400,400,25,125,'Hz'),term:'旋转频率'},
+      {...slider('f','复音频率',-400,400,25,125,'Hz'),term:'复音频率'},
       slider('phase','初始相位',-180,180,15,0,'°'),
       slider('sample','采样点',0,39,1,0,'号'),
       slider('bin','查看频点',-500,475,25,125,'Hz')

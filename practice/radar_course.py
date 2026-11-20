@@ -19,7 +19,7 @@ def main():
     parser.add_argument("action", choices=["iq","signals","paths","diagnose","record","replay","score","stats",
                         "array","fmcw","design","all","selftest"])
     parser.add_argument("--out", type=Path, default=Path("radar-output"), help="该次练习的输入/输出目录")
-    parser.add_argument("--frequency", type=float, default=125, help="A2 复音频率，Hz")
+    parser.add_argument("--frequency", type=float, default=125, help="A2 复音频率，即复正弦信号的频率 f，单位 Hz")
     parser.add_argument("--phase", type=float, default=0, help="A2 初始相位，度")
     parser.add_argument("--sample-rate", type=float, default=1000, help="A2 每秒的复采样数，Hz")
     parser.add_argument("--samples", type=int, default=40, help="A2 实际采样点数")

@@ -30,6 +30,8 @@ python radar_course.py score --out cart
 
 ## A2　用 Python 复现「从 I/Q 样本读频率」
 
+网页控件「复音频率」对应 `--frequency`，即复正弦信号（complex sinusoid）的频率 f，单位 Hz。按 A2 的符号约定，以 I 为横轴、Q 为纵轴读图，正值对应逆时针，负值对应顺时针。
+
 先运行默认例并用浏览器打开 `A2/iq_report.html`。报告内的时间图、复平面轨迹、复音双边频谱与只保留 I 的双边频谱全部随本次参数生成，可在离线环境阅读。
 
 ```sh

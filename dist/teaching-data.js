@@ -65,28 +65,41 @@ const glossary = [
 ['多径','Multipath','信号通过多个传播路径到达接收机。','额外反射路径可能生成延迟回波或虚假目标。'],
 ['场景真值|真值','Ground truth','仿真中预先已知的目标位置、速度等真实参数。','它用于产生回波和评分，不能作为待检目标答案输入估计算法。']
 ];
+const complexToneNaming = {
+  title: '来龙去脉 · 「复音」为什么有个「音」字？',
+  paragraphs: [
+    '工程文档用 complex tone 描述复数表示的单频振荡。这里 tone 的语义和「纯音」相通，表示一个频率的振荡。电压和程序生成的样本也可以用 tone 描述。中文若直接写「复音」，容易让人先想到音乐里的多个音，所以应同时写明信号含义和英文原词。',
+    '复正弦信号（complex sinusoid）把模型本身说清楚。复数形式为 z(t) = A·exp[j(2πft + φ)]。A 是幅度，t 是时间（s），f 是频率（Hz），φ 是初相（rad），j 是虚数单位。I、Q 来自同一个角度的余弦和正弦。',
+    'A2 把控件上的「复音频率」读作「复正弦信号的频率 f」。「复」修饰信号，f 是有符号的实数。「旋转频率」描述这支 I/Q 箭头的转动，也可以描述机械转动，因此在这里用作图解。'
+  ],
+  links: [
+    ['MathWorks · complex sinusoid 的表达式与 Frequency 参数','https://www.mathworks.com/help/dsp/ref/sinewave.html'],
+    ['MathWorks · complex tone 的工程用法','https://www.mathworks.com/help/soc/ug/repeated-waveform-transmitter.html']
+  ],
+  detail: {
+    title: '寻踪 · 「复频率」在信号与系统里是什么意思？',
+    paragraphs: [
+      '拉普拉斯变换使用复变量 s = σ + jω。观察指数模式 e^(st) 时，实部 σ 对应幅度的指数增长或衰减，虚部的系数 ω 是角频率，单位 rad/s。',
+      'A2 的箭头长度固定，幅度的指数变化率为零。滑块设置的是有符号的 f，单位 Hz。它和角频率的关系是 ω = 2πf。'
+    ],
+    links: [['MIT《信号、系统与推断》 · 复变量 s','https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/4599f6cff8a3890477f4c4986db032a2_MIT6_011S10_chap02.pdf']]
+  }
+};
+
 const conceptNotes = [
   {
-    labels: '旋转频率|单频复数信号|复音频率|复音',
-    english: 'Rotation frequency of a complex sinusoid · complex tone',
-    definition: 'I 和 Q 组成的箭头每秒转过的圈数。单位是 Hz。本课约定正值逆时针，负值顺时针，0 Hz 表示方向不随时间变。',
+    labels: '复音频率',
+    english: 'Frequency of a complex sinusoid',
+    definition: 'A2 的控件名，指复正弦信号的频率 f，单位 Hz。在 I/Q 平面上，它表示相位每秒变化多少圈。本课约定正值逆时针，负值顺时针，0 Hz 表示相位保持固定。',
     example: '+125 Hz 时每 8 ms 逆时针转一圈。每隔 1 ms 取样，两个相邻样本的相位相差 45°。',
-    deeper: {
-      title: '来龙去脉 · 为什么英文叫 complex tone？',
-      paragraphs: [
-        '英文 tone 在信号处理中可以指单一频率的振荡。这个用法和纯音相通，也可以用来描述电压的振荡或程序生成的样本。complex tone 常用来描述以复数表示的单频振荡，也叫 complex sinusoid。',
-        '「复音频率」是本教程先前使用的简写。「音」对应 tone，「复」修饰信号的表示方式，频率 f 本身取实数。中文写全是「单频复数信号的频率」，在 I/Q 演示中可以称为「旋转频率」。'
-      ],
-      links: [['MathWorks · complex tone 的工程用法','https://jp.mathworks.com/help/soc/ug/repeated-waveform-transmitter.html']],
-      detail: {
-        title: '寻踪 · 「复频率」在信号与系统里是什么意思？',
-        paragraphs: [
-          '拉普拉斯变换使用复变量 s = σ + jω。观察指数模式 e^(st) 时，实部 σ 对应幅度的指数增长或衰减，虚部的系数 ω 是角频率，单位 rad/s。',
-          'A2 的箭头长度固定，幅度的指数变化率为零。滑块设置的是有符号的 f，单位 Hz。它和角频率的关系是 ω = 2πf。'
-        ],
-        links: [['MIT《信号、系统与推断》 · 复变量 s','https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/4599f6cff8a3890477f4c4986db032a2_MIT6_011S10_chap02.pdf']]
-      }
-    }
+    deeper: complexToneNaming
+  },
+  {
+    labels: '复正弦信号|单频复数信号|复音',
+    english: 'Complex sinusoid · complex tone',
+    definition: '一种用复数表示的单频振荡。它的实部 I 和虚部 Q 由同一角度的余弦和正弦给出。每个样本在 I/Q 平面上对应一个点。',
+    example: 'A2 的单位幅度复正弦信号依次经过单位圆上的各点。频率决定相位变化速度，初相决定首样本的位置。',
+    deeper: complexToneNaming
   },
   {
     labels: 'DFT 幅度|离散傅里叶变换的幅度',
