@@ -103,6 +103,16 @@ CourseCatalog.E3 = {
   },
   "experiment": {
     "where": "离线四通道毕业项目 cart_project.py",
+    "observations": [
+      {
+        "look": "在「同一段字节，三种读法」先选小端与 I 后接 Q，再只切为 Q 后接 I。对照「解码后的有符号幅度谱」与前 8 字节。",
+        "expect": "同一段数据的最高谱线从 +4 Hz 变为 −4 Hz，字节保持相同。数据契约中必须同时记录分量顺序与采样率。"
+      },
+      {
+        "look": "运行 python cart_project.py run --scene one --noise 0 --out E3-ideal，打开 E3-ideal/detections.json 中的 detections。",
+        "expect": "唯一检测的 range_index 为 8，doppler_index 为 2，complex_rx 有 4 对数值。该单元给出 12 m、靠近 0.3125 m/s 和约 +15°。"
+      }
+    ],
     "steps": [
       "运行 python cart_project.py run --scene one --noise 0 --out E3-ideal。预期主峰在 12 m、靠近 0.3125 m/s，方位约 +15°。查看 detections.json 的 range_index、doppler_index 与 complex_rx。",
       "运行 python cart_project.py run --scene one --noise 0 --gain-error-db 6 --out E3-biased。对齐两份记录中的同一峰，核对第二路复幅度的模约为原来两倍，比较两次估角。",

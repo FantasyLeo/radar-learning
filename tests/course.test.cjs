@@ -56,13 +56,29 @@ test('every lesson teaches foundations and directly answers each question before
     }
     assert.ok(lesson.exercise.prompt && lesson.exercise.hint && lesson.exercise.steps.length >= 2,id);
     assert.ok(lesson.exampleSteps.length >= 2 && lesson.experiment.steps.length >= 3 && lesson.experiment.diagnosis,id);
+    assert.ok(lesson.experiment.observations.length >= 2,id);
+    assert.ok(lesson.experiment.observations.every(row => row.look && row.expect),id);
+    assert.match(html, /class="experiment-observations"[\s\S]*<h3>怎么看结果<\/h3>[\s\S]*?<\/section><details[^>]*><summary>实验导读/);
     assert.ok(lesson.choiceFeedback.length === lesson.choices.length && lesson.choiceFeedback.every(Boolean),id);
     assert.match(html,/核对分步解答/);
   }
   for (const {id} of run('Laboratory.definitions')) {
     const html = run(`Laboratory.render('${id}', Course.labGuide('${id}'))`);
+    assert.ok(run(`labGuides['${id}'].observations.length`) >= 2);
+    assert.match(html,/怎么看结果/);
     assert.match(html,/实验导读/);
     assert.match(html,/读数不符合预期时/);
+  }
+});
+
+test('a visible candidate still needs to pass the detection threshold', () => {
+  for (const [snr,detected] of [[15,true],[-35,false]]) {
+    const {html,data} = run(`Laboratory.compute('pipeline',{range:150,velocity:6,angle:20,snr:${snr}},17)`);
+    assert.equal(data.estimates.detected,detected);
+    assert.equal(data.estimates.maximum > data.estimates.threshold,detected);
+    assert.match(html,/候选峰 \/ 检测门限/);
+    assert.match(html,/白框标记候选峰/);
+    if (!detected) assert.match(html,/<td>—<\/td><td>—<\/td>/);
   }
 });
 

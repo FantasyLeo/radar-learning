@@ -104,6 +104,20 @@
   },
   "experiment": {
     "where": "离线参数实验 design.csv",
+    "observations": [
+      {
+        "look": "网页选 64 点、32 次发射、1 通道、10 帧/s，查看「一帧原始记录有多少字节」。",
+        "expect": "每帧 8,192 B，每个复样本占 4 字节；保持采样数不变而改用一对 float32 分量存储，预期文件载荷翻倍。"
+      },
+      {
+        "look": "运行 python radar_course.py design --out E2，在 E2/design.csv 找 pulse_count 为 32 的行。",
+        "expect": "acquisition_s 为 0.08，velocity_grid_m_s 为 0.078125，bytes_per_frame 为 16384。此处每复样本 8 字节，meets_10_Hz 与 meets_grid_0p1_m_s 同为 True。"
+      },
+      {
+        "look": "在同一张 design.csv 对比 16、64 脉冲行的末两列。",
+        "expect": "16 脉冲的速度网格为 0.15625 m/s，未达到 0.1 m/s 要求。64 脉冲虽能细到 0.0390625 m/s，最大非重叠更新率只有 6.25 Hz。"
+      }
+    ],
     "steps": [
       "先把题中三个时长、速度网格和选择写下来。运行 python radar_course.py design --out E2，打开 E2/design.csv。",
       "按 pulse_count 找到 16、32、64 三行。核对 acquisition_s、velocity_grid_m_s 和两个布尔判据，找出两项同时满足的行。",

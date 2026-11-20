@@ -98,6 +98,16 @@ CourseCatalog.E4 = {
   },
   "experiment": {
     "where": "离线毕业项目的近邻检验与空场检验",
+    "observations": [
+      {
+        "look": "在「用独立试验估计 ROC」设 2 dB、每种假设 512 次，先用功率门限 2.5，再调到 5。",
+        "expect": "同一批样本的纯噪声虚警从 38 减到 4，有反射检出从 197 减到 51。核对两种事件各自都用 512 作分母。"
+      },
+      {
+        "look": "运行 python cart_project.py run --scene adjacent --out E4-near，在 E4-near/score.json 查看 matches 与 missed_truth_ids。",
+        "expect": "默认样例只有一对匹配，missed_truth_ids 为 [2]。即使已匹配车辆的距离误差为零，第二辆仍须计一次漏检。"
+      }
+    ],
     "steps": [
       "运行 python cart_project.py selftest，观察 empty、one、separated、adjacent 四行。依次预测应得到 0、1、2、1 个检测；最后一例应出现 1 次漏检。",
       "运行 python cart_project.py run --scene adjacent --out E4-near，打开 truth.json、detections.json、score.json。查找哪个真值 ID 没有匹配，核对默认距离网格为 1.5 m、两车只相差 0.15 m。",

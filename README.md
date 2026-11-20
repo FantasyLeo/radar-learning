@@ -9,7 +9,7 @@
 | 修改内容 | 维护位置 |
 | --- | --- |
 | 某一课的全部教材 | 如 `src/content/A/A3.json`，一课一文件，按阶段归档。`foundations` 讲解先备概念，可链接先修课。每个小节直接显示 `question` 和 `answer`，展开后阅读 `paragraphs` 与核对要点 `summary`。 |
-| 算例、实验、测验 | 同一课的 `exampleSteps`、`experiment`、`exercise`、`choiceFeedback`。关联实验时在 `labs` 填写实验 ID。 |
+| 算例、实验、测验 | 同一课的 `exampleSteps`、`experiment`、`exercise`、`choiceFeedback`。实验的 `observations` 写明读数位置与核对依据。关联独立实验时在 `labs` 填写实验 ID。 |
 | 八个独立实验 | `src/content/labs/` 保存导读，`src/labs/` 分别维护参数、图表、各领域计算、页面与控件。 |
 | 随课演示与信号模型 | `src/demos/` 按主题拆分，`src/simulation/` 保存复数采样与处理模型。 |
 | 目录、折叠阅读与路由 | `src/reader/` 和 `src/app/`。八课预备教材在 `src/primers/`，样式在 `src/styles/`。 |

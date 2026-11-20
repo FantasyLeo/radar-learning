@@ -87,7 +87,17 @@ CourseCatalog.B3 = {
       "按 range_m 分组，以 sample 为横轴叠画 echo_abs 和 rounded_echo_abs。先在整数延迟两组核对重合，再看 12.75 m 一组的包络样本。",
       "检查 antiphase_sum_abs 列。模型把每个复样本和它的相反数相加后才取模，在所有组中都应为零。"
     ],
-    "diagnosis": "echo_abs 记录了模，单靠这列无法读出传播相位。rounded_echo_abs 显示把时延取整后的对照波形；采样峰的整数下标也无法单独证明延迟恰好是整数。"
+    "diagnosis": "echo_abs 记录了模，单靠这列无法读出传播相位。rounded_echo_abs 显示把时延取整后的对照波形；采样峰的整数下标也无法单独证明延迟恰好是整数。",
+    "observations": [
+      {
+        "look": "path_budget.csv 的 echo_abs 和 rounded_echo_abs",
+        "expect": "以 sample 为横轴，分别叠画 12 m、12.75 m、24 m 的两列。对应延迟为 8、8.5、16 个样本，整数两组应重合，8.5 点这一组的包络应有差异。"
+      },
+      {
+        "look": "path_budget.csv 的 antiphase_sum_abs",
+        "expect": "读取合成后再取模的数值，应全为 0，表示等幅反相的两个复样本逐点相消。"
+      }
+    ]
   },
   "labs": [],
   "foundations": [

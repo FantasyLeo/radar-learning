@@ -75,5 +75,12 @@
 .book-body li {padding-left:.2em;margin:.5em 0}
 .book-body h4 {margin:1em 0 .25em;font-size:1rem}
 .book-body .book-panel {background:white}
-.book-body .guide-location {font-weight:600}
+.experiment-observations {margin:1rem 0;border:1px solid #dce9e4;border-radius:.45rem;background:#f3f8f6;padding:1rem clamp(.9rem,3vw,1.5rem)}
+.experiment-observations h3 {margin:0 0 .35rem;color:#244d42;font-size:1.1rem}
+.experiment-observations p,.experiment-observations dd {font-size:.9375rem;line-height:1.7;color:#344d53}
+.experiment-observations dl {margin:.65rem 0 0}
+.experiment-observations dl>div {padding:.55rem 0;border-top:1px solid #dce9e4}
+.experiment-observations dt {font-weight:650;color:#244d42}
+.experiment-observations dd {margin:.15rem 0 0}
+.experiment-observations dl>div:last-child {padding-bottom:0}
 .worked .book-panel {background:rgba(255,255,255,.65)}

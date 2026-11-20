@@ -100,9 +100,13 @@ const Course = (() => {
   }
 
   function experimentGuide(guide) {
-    const body = '<p class="guide-location">'+escape(guide.where)+'</p>'+steps(guide.steps)+
-      '<h4>读数不符合预期时</h4><p>'+textWithTerms(guide.diagnosis)+'</p>';
-    return readingPanel('实验导读 · 从预测到读图', body);
+    const observations = guide.observations.map(({look,expect}) =>
+      `<div><dt>${escape(look)}</dt><dd>${textWithTerms(expect)}</dd></div>`).join('');
+    const procedure = steps(guide.steps) + '<h4>读数不符合预期时</h4><p>'+textWithTerms(guide.diagnosis)+'</p>';
+    return `<section class="experiment-observations" aria-label="怎么看结果">
+      <h3>怎么看结果</h3><p>${escape(guide.where)}</p>
+      <dl>${observations}</dl>
+    </section>${readingPanel('实验导读 · 操作步骤与排查', procedure)}`;
   }
 
   function labGuide(id) {

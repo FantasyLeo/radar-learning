@@ -32,7 +32,7 @@ python radar_course.py score --out cart
 
 | 课次 | 执行与观察 | 本课检查 |
 | --- | --- | --- |
-| A1 全景 | 运行 all，把每个输出文件贴到“场景、采样、估计、评分”四个位置。 | 给另一位同学只发 meta 与 iq 文件，说明他能估计哪些量。 |
+| A1 全景 | 运行 `python radar_course.py all --out A1`。打开 `A1/range_velocity.svg`，纵轴读距离，横轴读靠近为正的径向速度。 | 在 `estimate.json` 核对 `range_m` 约 12 m、`velocity_m_s` 约 +0.625 m/s。然后在 `score.json` 查看独立参考下的误差。将 `meta.json` 与 `iq.f32` 复制到空目录也能执行回放。 |
 | A2 复数 | 运行 signals，以样本时间分别绘制 rotating_iq.csv 的 I、Q，再用 I、Q 作平面坐标。 | 验证旋转 90° 后的新 I 等于原 −Q，模保持相等。 |
 | A3 DFT | 运行 signals，手算 four_points.csv 的第 1 个频点（从 0 编号）。 | 得到频谱 [0,2,0,2]；逆变换恢复四个样本。 |
 | A4 采样与谱 | 以窗口、时长和 DFT 长度为组，绘制 two_tones.csv 的频率—幅度曲线。 | 32 个样本只补零与真实采集 128 个样本，对两根近邻谱线有何影响？另从 rotating_iq 的相位读出 600 Hz 在 1 kHz 采样下折返到 −400 Hz。 |

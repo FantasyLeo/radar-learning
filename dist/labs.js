@@ -22,8 +22,30 @@ const S = Simulation;
   };
   const indices=n=>Array.from({length:n},(_,i)=>i);
   function resultMetrics(html){return `<div class="metrics experiment-metrics" aria-live="polite">${html}</div>`;}
-  function heatmap(map,rangeGrid,velocities){const max=Math.max(...map.flat()),rows=map.length,cols=map[0].length;let cells='';for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const value=Math.max(0,1+db(map[r][k]/max)/45),hue=210-value*65;cells+=`<rect x="${55+k*560/cols}" y="${20+(rows-1-r)*180/rows}" width="${560/cols+.2}" height="${180/rows+.2}" fill="hsl(${hue} 55% ${12+value*63}%)"/>`}
-    return `<figure class="signal-chart"><figcaption>距离–多普勒图 · 归一化显示 −45 至 0 dB</figcaption><svg viewBox="0 0 640 240" role="img" aria-label="距离–多普勒图，横轴径向速度，纵轴距离"><text x="6" y="18" fill="#9dbbc2" font-size="10">距离 m</text>${cells}<g fill="#9dbbc2" font-size="10"><text x="5" y="35">${Math.round((rows-1)*rangeGrid)}</text><text x="30" y="202">0</text><text x="55" y="222">${velocities[0]}</text><text x="330" y="222">0</text><text x="570" y="222">${fmt(velocities.at(-1),1)}</text><text x="260" y="238">径向速度 m/s</text></g></svg></figure>`;
+  function heatmap(result, velocities) {
+    const {map, maximum, rangeGrid, rangeIndex, dopplerIndex} = result;
+    const rows = map.length;
+    const cols = velocities.length;
+    const cellWidth = 560 / cols;
+    const cellHeight = 180 / rows;
+    const cellX = column => 55 + column * cellWidth;
+    const cellY = row => 20 + (rows - 1 - row) * cellHeight;
+    let cells = '';
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < cols; column++) {
+        const value = Math.max(0, 1 + db(map[row][column] / maximum) / 45);
+        const hue = 210 - value * 65;
+        cells += `<rect x="${cellX(column)}" y="${cellY(row)}" width="${cellWidth+.2}" height="${cellHeight+.2}" fill="hsl(${hue} 55% ${12+value*63}%)"/>`;
+      }
+    }
+    const centerY = cellY(rangeIndex) + cellHeight / 2;
+    const marks = `<path d="M${cellX(0)} ${centerY}H${cellX(cols)}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="4 3"/>`
+      + `<rect x="${cellX(dopplerIndex)}" y="${centerY-4}" width="${cellWidth}" height="8" fill="none" stroke="#fff" stroke-width="1.3"/>`;
+    return `<figure class="signal-chart"><figcaption>距离–多普勒图 · 归一化显示 −45 至 0 dB</figcaption>
+      <svg viewBox="0 0 640 240" role="img" aria-label="距离–多普勒图，横轴径向速度，纵轴距离">
+      <text x="6" y="18" fill="#9dbbc2" font-size="10">距离 m</text>${cells}${marks}
+      <g fill="#9dbbc2" font-size="10"><text x="5" y="35">${Math.round((rows-1)*rangeGrid)}</text><text x="30" y="202">0</text><text x="55" y="222">${velocities[0]}</text><text x="330" y="222">0</text><text x="570" y="222">${fmt(velocities.at(-1),1)}</text><text x="260" y="238">径向速度 m/s</text></g></svg>
+      <div class="chart-legend">白框标记候选峰 · 距离 ${fmt(result.range)} m · 径向速度 ${fmt(result.velocity)} m/s</div></figure>`;
   }
 function computePulse(id, p, seed) {
   const compression = id === 'compression';
@@ -210,6 +232,7 @@ function computePipeline(id, p, seed) {
   let html = '<div class="pipeline-flow">发射 LFM → 延迟与运动 / 阵列相位 → 加噪 I/Q → 距离相关 → 多普勒 → 检测 → 测角</div>';
   html += resultMetrics(
     metric('最强峰检测', result.detected ? '检出' : '未检出')
+    + metric('候选峰 / 检测门限', `${fmt(db(result.maximum))} / ${fmt(db(result.threshold))}`, 'dB')
     + metric('数据立方体', '32 × 8 × 192', '复样本')
     + metric('距离 / 速度网格', `${fmt(result.rangeGrid)} / ${fmt(result.velocityGrid)}`, 'm · m/s')
   );
@@ -217,7 +240,7 @@ function computePipeline(id, p, seed) {
     + '<caption>真值与估计对照（处理器不读取真值）</caption>'
     + '<thead><tr><th>参数</th><th>真值</th><th>估计</th><th>误差</th></tr></thead>'
     + `<tbody>${rows}</tbody></table></div>`;
-  html += heatmap(result.map, result.rangeGrid, velocityAxis);
+  html += heatmap(result, velocityAxis);
   html += chart('距离–多普勒最强单元的角谱', result.angleResponse.angles, [
     {name: '扫描功率', values: result.angleResponse.values.map(power => Math.max(-60, db(power)))}
   ], {xlabel: '方位 °', ylabel: '功率 dB', min: -60});

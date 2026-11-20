@@ -16,6 +16,7 @@ function computePipeline(id, p, seed) {
   let html = '<div class="pipeline-flow">发射 LFM → 延迟与运动 / 阵列相位 → 加噪 I/Q → 距离相关 → 多普勒 → 检测 → 测角</div>';
   html += resultMetrics(
     metric('最强峰检测', result.detected ? '检出' : '未检出')
+    + metric('候选峰 / 检测门限', `${fmt(db(result.maximum))} / ${fmt(db(result.threshold))}`, 'dB')
     + metric('数据立方体', '32 × 8 × 192', '复样本')
     + metric('距离 / 速度网格', `${fmt(result.rangeGrid)} / ${fmt(result.velocityGrid)}`, 'm · m/s')
   );
@@ -23,7 +24,7 @@ function computePipeline(id, p, seed) {
     + '<caption>真值与估计对照（处理器不读取真值）</caption>'
     + '<thead><tr><th>参数</th><th>真值</th><th>估计</th><th>误差</th></tr></thead>'
     + `<tbody>${rows}</tbody></table></div>`;
-  html += heatmap(result.map, result.rangeGrid, velocityAxis);
+  html += heatmap(result, velocityAxis);
   html += chart('距离–多普勒最强单元的角谱', result.angleResponse.angles, [
     {name: '扫描功率', values: result.angleResponse.values.map(power => Math.max(-60, db(power)))}
   ], {xlabel: '方位 °', ylabel: '功率 dB', min: -60});
