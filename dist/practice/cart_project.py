@@ -64,9 +64,11 @@ def read_iq(folder):
     return cfg,iq
 
 
-def spectra(cfg, iq):
+def spectra(cfg, iq, transmit=None):
     count,ports,width = cfg["shape"]
-    template = [pulse(n).conjugate() for n in range(6)]
+    if transmit is None:
+        transmit = [pulse(n) for n in range(6)]
+    template = [z.conjugate() for z in transmit]
     energy = sum(abs(x)**2 for x in template)
     basis = [[tone(-p*k/count)/count for p in range(count)] for k in range(count)]
     cube = []

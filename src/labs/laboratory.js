@@ -42,6 +42,11 @@ function render(id, guideHtml = '') {
     + '<button class="secondary" id="lab-export">下载实验数据</button></div>'
     + '<p class="empty-note">切换实验保留本次参数；刷新后使用默认值。</p></aside></div>'
     + `<div class="panel experiment-task"><b>动手验证</b><p>${Teaching.annotate(definition.task)}</p>`
+    + '<details class="disclosure"><summary>用 Python 复现当前实验</summary><div class="disclosure-body">'
+    + '<p>下载并解压实验包，打开含 laboratory.py 的目录。当前设置和噪声种子已写入下面的命令。</p>'
+    + '<pre class="course-command"><code id="lab-command"></code></pre>'
+    + `<p>用浏览器打开 <code>lab-${id}/report.html</code> 查看图、逐点 CSV 和扩展分析。要复现已保存的一次运行，把「下载实验数据」所得 JSON 放在脚本旁，再运行 <code>python laboratory.py --from-web radar-${id}.json --out replay-${id}</code>。脚本按导出参数和种子重新计算。</p>`
+    + '<a class="source-link" href="practice/radar-practice.zip" download>下载离线实验包</a></div></details>'
     + '<details class="disclosure"><summary>查看本课公式、变量与单位</summary>'
     + `<div class="disclosure-body">${Teaching.formula(index)}</div></details></div>`;
 }
@@ -54,6 +59,9 @@ function run() {
   const params = {...getState(id)};
   try {
     const result = compute(id, params, seeds[id] || 17);
+    const options = Object.entries(params).map(([key,value]) => '--set '+key+'='+value);
+    document.getElementById('lab-command').textContent =
+      ['python laboratory.py',id,'--seed',seeds[id] || 17,'--out','lab-'+id,...options].join(' ');
     node.innerHTML = result.html;
     latest = result.data;
     const button = document.getElementById('scene-toggle');

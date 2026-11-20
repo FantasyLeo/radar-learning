@@ -4,6 +4,25 @@
 
 ## 第一次运行
 
+**复现正在读的那一课。** 在网页「动手与验收」展开「运行本课的离线练习」。先运行默认命令，再看「换成网页当前参数」里的命令。以下用 A3 举例，其他课可换成自己的课号；A2 使用下文的 `iq` 入口。
+
+```sh
+python radar_course.py lesson A3 --out A3
+python radar_course.py lesson A3 --controls
+python radar_course.py lesson A3 --set shift=1 --set k=1 --out A3-shift
+```
+
+双击两个目录里的 `report.html`，可离线看图。默认第 1 个频点的复系数为 2＋0j，右移后为 0−2j。两次峰高都等于 2。点报告末尾的 CSV 链接可查看全部样本或频点，`summary.json` 保留参数和读数。「验证与拓展」给出这一课可继续推演的问题。
+
+**复现独立实验室。** 八个独立实验页都有「用 Python 复现当前实验」。例如重新进行 300 m 的回波测距，或根据网页下载的实验 JSON 重新生成同一批数据：
+
+```sh
+python laboratory.py range --set range=300 --out lab-300
+python laboratory.py --from-web radar-range.json --out replay-range
+```
+
+用浏览器打开输出目录的 `report.html`。300 m 例的往返时延为 2 μs；在距离响应 CSV 中寻找最强峰，与网页测距比较。对于含噪实验，网页的「更换噪声样本」也会更新 Python 命令中的种子。以不同目录保留各次实验。若要做更大的项目，下面的工作台练习提供额外数据、参数和任务。
+
 解压后保留两个入口脚本旁边的 `radar_labs/` 目录。想对照课程阅读代码时，A、B 阶段可从 `signal_experiments.py` 开始，C 阶段的读入、距离–速度处理与检测分别在 `recordings.py` 和 `detection.py`，D、E 阶段的阵列与体制练习在 `radar_design.py`。这些模块都位于 `radar_labs/` 内。两个项目共用 `numerics.py` 中的波形和信号计算，以及 `files.py` 中的文件读写约定。
 
 ```sh

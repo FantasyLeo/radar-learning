@@ -29,7 +29,7 @@ def js(value):
 
 def lab_files():
     return sorted(p for p in PRACTICE.rglob("*") if p.is_file()
-                  and "__pycache__" not in p.parts and p.suffix in {".py", ".m", ".cpp", ".md"}
+                  and "__pycache__" not in p.parts and (p.suffix in {".py", ".m", ".cpp", ".md"} or p == PRACTICE/"radar_labs"/"lab_controls.json")
                   and (p.parent == PRACTICE or (p.parent / "__init__.py").is_file()))
 
 
@@ -51,12 +51,13 @@ def site_files():
     )
     files["course.js"] = (
         "const Course = (() => {\n" +
-        bundle("reader", "state catalog deep-reading lesson") +
+        bundle("reader", "state catalog deep-reading practice-guide lesson") +
         "return {ids, valid, parseRoute, side, overview, lesson, assessment, workshops, bindLesson, reset, labsFor, labGuide};\n})();\n"
     )
     files["labs.js"] = (
         "const Laboratory = (() => {\nconst S = Simulation;\n" +
-        bundle("labs", "definitions charts pulse velocity detection array fmcw pipeline compute laboratory") +
+        "const definitions = " + js(load_data(PRACTICE / "radar_labs/lab_controls.json")) + ";\n" +
+        bundle("labs", "charts pulse velocity detection array fmcw pipeline compute laboratory") +
         "return {definitions, lessonIds, render, mount, dispose, resolve, compute};\n})();\n"
     )
     files["course-demos.js"] = (
@@ -66,8 +67,11 @@ def site_files():
     )
     files["app.js"] = bundle("app", "state layout legacy-pages navigation")
     files["data.js"] = bundle("primers", "lessons questions")
-    files["teaching-data.js"] = bundle("primers", "glossary concept-notes summaries symbols formulas")
+    files["teaching-data.js"] = bundle("primers",
+        "glossary concept-notes-a concept-notes-b concept-notes-c concept-notes-d "
+        "concept-notes-e concept-notes-f concept-notes summaries symbols formulas")
     files["teaching.js"] = source("primers/reader.js")
+    files["plot-reader.js"] = source("reader/plot-reader.js")
     files["simulation.js"] = source("simulation/signal-model.js")
     files["physics.js"] = source("simulation/physics.js")
     files["style.css"] = bundle("styles", "base overview reading responsive labs typography", "css")

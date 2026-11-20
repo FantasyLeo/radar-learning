@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const context=vm.createContext({document:{addEventListener(){}},window:{addEventListener(){}},progress:{done:[]},pageTitle:(_,t,s)=>`<h1>${t}</h1><p>${s}</p>`});
-for(const file of ['data.js','teaching-data.js','teaching.js','simulation.js','labs.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
+for(const file of ['data.js','teaching-data.js','teaching.js','simulation.js','plot-reader.js','labs.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist',file),'utf8'),context);
 const run=s=>vm.runInContext(s,context);
 test('each course links by full name to its assigned experiment and back',()=>{
   const expectedIds=['range','compression','velocity','detection','angle','beamforming','fmcw','pipeline'];

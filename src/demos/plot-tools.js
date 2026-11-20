@@ -4,7 +4,7 @@
   const fmt = (v, places = 2) => Number(v.toFixed(places)).toString()
   const slider = (key, label, min, max, step, initial, unit = '') => ({ key, label, min, max, step, initial, unit })
   const menu = (key, label, entries, initial = entries[0][0]) => ({ key, label, entries, initial })
-  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, square = false, captionHelp = ''}) {
+  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, heatRows, square = false, captionHelp = ''}) {
     const top = 25, bottom = 133
     const left = square ? 133 : 46, right = square ? left + bottom - top : 329
     const sx = v => left + (v - xMin) / (xMax - xMin) * (right - left)
@@ -26,7 +26,14 @@
       const end = i === points.length - 1 ? right : sx((points[i+1].x + x)/2);
       return `<rect ${data} x="${start}" y="${top}" width="${end-start}" height="${bottom-top}"><title>${reading}</title></rect>`;
     }).join('') : '';
-    return `<figure><figcaption>${title} ${captionHelp}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}${targets}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}</figure>`
+    const readings = lines.map(({name,points}) => ({name:name || title,points}));
+    if (dots.length && !heatRows && !inspect) readings.push({name:'标记点',points:dots});
+    const reader = inspect ? '' : PlotReader.controls({
+      xLabel:xUnit, yLabel:yUnit, series:heatRows || readings,
+      zLabel:heatRows ? '线性幅度' : undefined,
+      bounds:{left,right,top,bottom,xMin,xMax,yMin,yMax}
+    });
+    return `<figure><figcaption>${title} ${captionHelp}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}${targets}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}${reader}</figure>`
   }
   function result(figures, reading, note) {
     return `<div class="cd-figures">${figures}</div><div class="cd-readout" role="status">${reading}</div><div class="cd-note">${note}</div>`

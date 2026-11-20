@@ -6,7 +6,7 @@
     E1:recorder, E2:recorder, E3:unpack, E4:detection,
     F1:unpack, F2:recorder
   }
-  function mount(id,element) {
+  function mount(id,element,onChange) {
     const definition=byLesson[id]
     if(!definition||!element)return
     const panel=document.createElement('section')
@@ -37,6 +37,7 @@
       stage.innerHTML=definition.draw(state)
       for (const detail of stage.querySelectorAll('[data-demo-detail]')) detail.open=expanded.has(detail.dataset.demoDetail)
       updatePlayback()
+      onChange?.(state)
     }
     function select(key,value){
       state[key]=Number(value)

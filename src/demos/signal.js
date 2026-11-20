@@ -18,7 +18,7 @@
     draw(p){
       const pulse=[1,-1,1,1,-1], receive=series(17,n=>pulse[n-p.delay]||0)
       const correlations=series(13,k=>[k,pulse.reduce((sum,a,i)=>sum+a*receive[i+k],0)])
-      const a=chart({title:'接收序列与当前模板',xUnit:'样本下标',yUnit:'归一化振幅',xMin:0,xMax:16,yMin:-1.2,yMax:1.2,lines:[{points:receive.map((v,n)=>[n,v])},{points:series(17,n=>[n,pulse[n-p.lag]||0]),color:gold,dashed:true}],legend:'绿线 接收序列 · 橙虚线 滑动模板'})
+      const a=chart({title:'接收序列与当前模板',xUnit:'样本下标',yUnit:'归一化振幅',xMin:0,xMax:16,yMin:-1.2,yMax:1.2,lines:[{name:'接收序列',points:receive.map((v,n)=>[n,v])},{name:'模板',points:series(17,n=>[n,pulse[n-p.lag]||0]),color:gold,dashed:true}],legend:'绿线 接收序列 · 橙虚线 滑动模板'})
       const b=chart({title:'各个滞后的相关值',xUnit:'滞后（样本）',yUnit:'相关值',xMin:0,xMax:12,yMin:-3,yMax:5,lines:[{points:correlations}],dots:[correlations[p.lag]]})
       return result(a+b,`当前相关值 ${correlations[p.lag][1]} · 相关峰滞后 ${p.delay} 点 · 完整线性卷积峰下标 ${p.delay+pulse.length-1}`,'每个滞后把模板与接收记录对齐，逐点乘积后求和。本例用实数模板。长度为 5 的反转模板作卷积时，输出峰下标还包含 4 点偏移。')
     }

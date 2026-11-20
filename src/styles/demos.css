@@ -39,6 +39,13 @@
 .cd-table table {width:100%;border-collapse:collapse;background:white;font-size:.875rem;font-variant-numeric:tabular-nums}
 .cd-table th,.cd-table td {text-align:left;padding:.3rem .5rem;border-bottom:1px solid #dce9e4;white-space:nowrap}
 .cd-table th {position:sticky;top:0;background:#e9f3ed}
+.plot-reader {color:#e6f4ef;padding:.4rem .45rem;font-size:.875rem;font-variant-numeric:tabular-nums}
+.plot-reader output {display:block;line-height:1.55;overflow-wrap:anywhere}
+.plot-reader summary {cursor:pointer;color:#a9e6d4;width:fit-content}
+.plot-reader label:not([hidden]) {display:grid;margin:.45rem 0;gap:.25rem}
+.plot-reader select {max-width:100%;background:#fff;color:#163c39;font:inherit}
+.plot-reader input {width:100%;accent-color:#91dcbc}
+.plot-marker {fill:none;stroke:white;stroke-width:1.5;pointer-events:none}
 .cd-ruler { position: relative; height: 46px; margin: 6px 16px 8px; border-bottom: 1px solid #6b8d84; background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #44615b calc(25% - 1px) 25%) left bottom / 100% 5px no-repeat }
 .cd-target { position: absolute; bottom: 2px; height: 18px; width: 2px; background: #ffbe79 }
 .cd-packet { position: absolute; left: 0; bottom: 7px; width: 8px; height: 8px; border-radius: 50%; background: #a3e9d3; animation: cd-propagate var(--cd-time, 2s) linear infinite alternate; animation-play-state: paused }

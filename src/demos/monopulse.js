@@ -14,7 +14,7 @@
         const hi=Math.max(1,curve.findIndex(v=>v[1]>=obs.ratio)),[xa,ya]=curve[hi-1],[xb,yb]=curve[hi]
         estimate=xa+(obs.ratio-ya)/(yb-ya)*(xb-xa)
       }
-      const beams=chart({title:'同时接收的和、差通道',xUnit:'参考方位（°）',yUnit:'相对复幅度的实部',xMin:-40,xMax:40,yMin:-1.55,yMax:2.25,lines:['sum','diff'].map((k,i)=>({points:series(81,j=>[j-40,response(j-40,p.gain)[k]]),color:i?gold:mint})),legend:'绿线 和通道 · 橙线 差通道；本例用同相实数接收响应。'})
+      const beams=chart({title:'同时接收的和、差通道',xUnit:'参考方位（°）',yUnit:'相对复幅度的实部',xMin:-40,xMax:40,yMin:-1.55,yMax:2.25,lines:['sum','diff'].map((k,i)=>({name:i?'差通道':'和通道',points:series(81,j=>[j-40,response(j-40,p.gain)[k]]),color:i?gold:mint})),legend:'绿线 和通道 · 橙线 差通道；本例用同相实数接收响应。'})
       const ratio=chart({title:'无增益偏差的中心标定曲线',xUnit:'参考方位（°）',yUnit:'差／和（无量纲）',xMin:-40,xMax:40,yMin:-1,yMax:1,lines:[{points:curve}],dots:[[p.angle,obs.ratio]],legend:'绿线 标定范围 −15° 至 +15° · 橙点 当前试验读数'})
       return result(beams+ratio,`和 ${fmt(obs.sum,3)} · 差 ${fmt(obs.diff,3)} · 比值 ${fmt(obs.ratio,3)} · ${estimate===undefined?'和通道过弱或比值超域，估角无效':`标定反查角 ${fmt(estimate)}°`}`,'两条左右偏置的高斯接收响应在同一时刻取样，归一化差值采用右减左。用理想状态下的角度–比值表线性反查；中心范围外或失配时，这个结果可能偏离尺量方位。')
     }

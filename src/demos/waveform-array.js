@@ -8,7 +8,7 @@
       const stationaryRange=beat*3e8/(2*p.slope*1e12)
       const phase=series(16,k=>[k,Math.cos(tau*doppler*k*repetition)])
       const quadrature=series(16,k=>[k,Math.sin(tau*doppler*k*repetition)])
-      const chartIq=chart({title:'同一快时间位置的跨扫频样本',xUnit:'扫频下标',yUnit:'归一化复分量',xMin:0,xMax:15,yMin:-1,yMax:1,lines:[{points:phase},{points:quadrature,color:gold}],legend:'绿线 I · 橙线 Q'})
+      const chartIq=chart({title:'同一快时间位置的跨扫频样本',xUnit:'扫频下标',yUnit:'归一化复分量',xMin:0,xMax:15,yMin:-1,yMax:1,lines:[{name:'I',points:phase},{name:'Q',points:quadrature,color:gold}],legend:'绿线 I · 橙线 Q'})
       return result(chartIq,`单次差拍 ${fmt(beat/1000,3)} kHz · 慢时间频率 ${fmt(doppler)} Hz · 套用静止测距关系的偏差 ${fmt((stationaryRange-p.r)*100,2)} cm`,'取波长 1.25 cm，扫频周期 0.5 ms。采用发射乘接收共轭的去斜约定。短观测内忽略距离迁移，一阶模型把时延乘斜率与运动频移相加。')
     }
   }

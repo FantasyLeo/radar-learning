@@ -22,7 +22,7 @@
       const fa=count(h0,p.threshold),hit=count(h1,p.threshold)
       const max=Math.max(...h0,...h1)+.001
       const points=series(81,i=>{const threshold=max*(1-i/80)**2;return [count(h0,threshold)/p.n,count(h1,threshold)/p.n]})
-      const roc=chart({title:'接收机工作特性（ROC）',xUnit:'虚警概率',yUnit:'检出概率',xMin:0,xMax:1,yMin:0,yMax:1,lines:[{points:[[0,0],[1,1]],color:blue,dashed:true},{points}],dots:[[fa/p.n,hit/p.n]],legend:'绿线 扫门限所得 ROC · 橙点 当前门限 · 虚线 随机猜测基线'})
+      const roc=chart({title:'接收机工作特性（ROC）',xUnit:'虚警概率',yUnit:'检出概率',xMin:0,xMax:1,yMin:0,yMax:1,lines:[{name:'随机猜测基线',points:[[0,0],[1,1]],color:blue,dashed:true},{name:'扫门限 ROC',points}],dots:[[fa/p.n,hit/p.n]],legend:'绿线 扫门限所得 ROC · 橙点 当前门限 · 虚线 随机猜测基线'})
       return result(roc,`纯噪声虚警 ${fa} / ${p.n}（${fmt(fa/p.n*100,1)}%） · 有反射检出 ${hit} / ${p.n}（${fmt(hit/p.n*100,1)}%）`,'每种假设独立生成归一化复高斯噪声，平均功率为 1。有目标组叠加给定幅度的实常量。固定随机种子便于比较；零次虚警仍可能来自有限样本。')
     }
   }

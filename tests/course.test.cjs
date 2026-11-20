@@ -82,6 +82,27 @@ test('a visible candidate still needs to pass the detection threshold', () => {
   }
 });
 
+test('each companion lesson exposes its own terminology, reasoning, prediction and Python comparison', () => {
+  const terms = {A1:'主动雷达', A3:'离散傅里叶变换', A4:'混叠', A5:'互相关', B1:'远场', B2:'RCS',
+    B3:'分数延迟', B4:'脉冲压缩', C1:'端序', C2:'慢时间', C3:'ROC', C4:'CA-CFAR', C5:'均方根误差',
+    D1:'导向矢量', D2:'单脉冲测角', D3:'去斜', D4:'虚拟阵元', E1:'分辨能力', E2:'吞吐量',
+    E3:'信号级仿真', E4:'绝对容差', F1:'点云', F2:'时间戳'};
+  assert.equal(Object.keys(terms).length,run('Course.ids.length')-1);
+  for (const [id,label] of Object.entries(terms)) {
+    const html=run(`Course.lesson('${id}')`);
+    const note=run(`CourseCatalog.${id}`);
+    assert.ok(note.formula.expression && note.formula.symbols && note.formula.when,id);
+    assert.ok(html.includes('核对读数与理由') && html.includes('data-demo-command'),id);
+    assert.ok(html.includes('python radar_course.py lesson '+id+' --out '+id),id);
+    assert.ok(note.sections.some(section=>section.followUp?.answer && html.includes(section.followUp.question)),id);
+    const term=run(`Teaching.term('${label}')`);
+    const index=term.match(/data-term="(\d+)"/)[1];
+    assert.ok(html.includes(`data-term="${index}"`),id);
+    const detail=run(`glossary[${index}][4]`);
+    assert.ok(detail?.paragraphs.length && detail.detail?.paragraphs.length,id);
+  }
+});
+
 test('every full laboratory title maps to its exact lab and originating course', () => {
   const links = new Set();
   for (const id of run('Course.ids')) {

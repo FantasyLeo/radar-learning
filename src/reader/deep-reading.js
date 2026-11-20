@@ -11,7 +11,7 @@
       const review = item.lesson
         ? ` <a class="source-link" href="${lessonLink(item.lesson)}">复习 ${escape(item.lesson)} · ${escape(CourseCatalog[item.lesson].title)}</a>`
         : '';
-      return `<dt>${escape(item.term)}</dt><dd>${textWithTerms(item.explanation)}${review}</dd>`;
+      return `<dt>${textWithTerms(item.term)}</dt><dd>${textWithTerms(item.explanation)}${review}</dd>`;
     }).join('');
     return `<section id="foundations" class="lesson-foundations" aria-labelledby="foundations-title">
       <h2 id="foundations-title">先备知识</h2><dl>${rows}</dl></section>`;
@@ -19,7 +19,9 @@
 
   function sectionReading(section) {
     const paragraphs = [...section.paragraphs, section.summary];
-    return readingPanel('展开推理与例证', paragraphs.map(text => '<p>'+textWithTerms(text)+'</p>').join(''), 'theory-reading');
+    const next = section.followUp;
+    const followUp = next ? readingPanel(next.question, '<p>'+textWithTerms(next.answer)+'</p>') : '';
+    return readingPanel('展开推理与例证', paragraphs.map(text => '<p>'+textWithTerms(text)+'</p>').join('') + followUp, 'theory-reading');
   }
 
   function lessonSection(section, index, extra = '') {

@@ -1,15 +1,350 @@
 const Laboratory = (() => {
 const S = Simulation;
-  const definitions=[
-    {id:'range',title:'回波采样与测距',goal:'移动目标，观察回波延迟与相关峰的位置。',task:'先设 150 m，再设 300 m；核对时延是否翻倍。改变采样率，比较距离网格。',controls:[['range','目标距离',30,450,5,150,'m'],['fs','采样率',20,80,10,40,'MHz'],['bandwidth','发射带宽',5,20,5,10,'MHz']]},
-    {id:'compression',title:'目标回波与脉冲压缩',goal:'从两个延迟回波计算匹配滤波，观察相邻目标能否分开。',task:'固定两目标间距 10 m，将带宽从 5 MHz 提高到 60 MHz；再把第一目标距离翻倍，检查回波功率变化。',controls:[['range','第一目标距离',100,300,10,150,'m'],['gap','第二目标距离增量',5,80,5,20,'m'],['bandwidth','发射带宽',5,60,5,20,'MHz'],['rcs','第二目标 RCS 比',0.1,2,.1,1,'倍']]},
-    {id:'velocity',title:'慢时间采样与测速',goal:'对含噪相干脉冲做频谱分析，从峰值估计径向速度。',task:'先比较靠近与远离，再把速度设为 40 m/s、PRF 设为 2 kHz，观察速度模糊。',controls:[['velocity','径向速度',-40,40,1,10,'m/s'],['carrier','载频',3,24,1,10,'GHz'],['prf','脉冲重复频率',1000,8000,500,4000,'Hz'],['pulses','相干脉冲数',16,128,16,64,'个'],['snr','采样信噪比',-10,30,5,10,'dB']]},
-    {id:'detection',title:'噪声与 CA-CFAR 检测',goal:'从复高斯噪声生成检测功率，比较自适应阈值、检出与虚警。',task:'降低信噪比，观察目标检出率；再降低设定虚警概率，比较阈值与漏检。',controls:[['snr','目标信噪比',-5,25,1,15,'dB'],['training','每侧训练单元',4,24,2,12,'个'],['guard','每侧保护单元',1,5,1,2,'个'],['exponent','目标虚警概率指数',1,4,1,2,'（10⁻ˣ）']]},
-    {id:'angle',title:'接收阵列与目标测角',goal:'生成未知方向的逐阵元 I/Q，用波束扫描估计目标角度。',task:'让目标位于 20°，将阵元数从 4 增至 16；再增加阵元间距，观察方向歧义。',controls:[['angle','目标真值方位',-60,60,1,20,'°'],['elements','接收阵元数',2,16,1,8,'个'],['spacing','阵元间距',.25,1.5,.05,.5,'λ'],['snr','每阵元信噪比',0,40,5,30,'dB']]},
-    {id:'beamforming',title:'相控阵与接收合成',goal:'分别改变目标方向与波束指向，计算每个通道的加权合成。',task:'保持目标在 20°，把波束从 −40° 扫到 40°；观察逐阵元相位和合成输出。',controls:[['angle','目标来波方向',-60,60,1,20,'°'],['steer','接收波束指向',-60,60,1,0,'°'],['elements','阵元数',2,16,1,8,'个'],['spacing','阵元间距',.25,1.5,.05,.5,'λ']]},
-    {id:'fmcw',title:'FMCW 去斜与测距',goal:'由延迟 chirp 的相位计算去斜 I/Q，再从差拍频谱估计距离。',task:'设置距离 100 m、带宽 150 MHz、扫频时长 50 μs，核对差拍约为 2 MHz。保持扫频时长不变，再将带宽调到 250 MHz、距离调到 200 m，观察混叠提示。',controls:[['range','目标距离',20,200,5,100,'m'],['bandwidth','扫频带宽',50,250,10,150,'MHz'],['duration','chirp 扫频时长',30,100,5,50,'μs']]},
-    {id:'pipeline',title:'信号级仿真全链路',goal:'生成三维 I/Q 数据，依次做距离相关、多普勒分析、检测和测角。',task:'先在高信噪比下核对距离、速度、角度误差，再降低信噪比并更换噪声，观察检测失败与误差。',controls:[['range','目标距离',60,450,15,150,'m'],['velocity','径向速度',-12,12,1,6,'m/s'],['angle','目标方位',-50,50,1,20,'°'],['snr','原始采样信噪比',-35,15,5,0,'dB']]}
-  ];
+const definitions = [
+  {
+    "id": "range",
+    "title": "回波采样与测距",
+    "goal": "移动目标，观察回波延迟与相关峰的位置。",
+    "task": "先设 150 m，再设 300 m；核对时延是否翻倍。改变采样率，比较距离网格。",
+    "controls": [
+      [
+        "range",
+        "目标距离",
+        30,
+        450,
+        5,
+        150,
+        "m"
+      ],
+      [
+        "fs",
+        "采样率",
+        20,
+        80,
+        10,
+        40,
+        "MHz"
+      ],
+      [
+        "bandwidth",
+        "发射带宽",
+        5,
+        20,
+        5,
+        10,
+        "MHz"
+      ]
+    ]
+  },
+  {
+    "id": "compression",
+    "title": "目标回波与脉冲压缩",
+    "goal": "从两个延迟回波计算匹配滤波，观察相邻目标能否分开。",
+    "task": "固定两目标间距 10 m，将带宽从 5 MHz 提高到 60 MHz；再把第一目标距离翻倍，检查回波功率变化。",
+    "controls": [
+      [
+        "range",
+        "第一目标距离",
+        100,
+        300,
+        10,
+        150,
+        "m"
+      ],
+      [
+        "gap",
+        "第二目标距离增量",
+        5,
+        80,
+        5,
+        20,
+        "m"
+      ],
+      [
+        "bandwidth",
+        "发射带宽",
+        5,
+        60,
+        5,
+        20,
+        "MHz"
+      ],
+      [
+        "rcs",
+        "第二目标 RCS 比",
+        0.1,
+        2,
+        0.1,
+        1,
+        "倍"
+      ]
+    ]
+  },
+  {
+    "id": "velocity",
+    "title": "慢时间采样与测速",
+    "goal": "对含噪相干脉冲做频谱分析，从峰值估计径向速度。",
+    "task": "先比较靠近与远离，再把速度设为 40 m/s、PRF 设为 2 kHz，观察速度模糊。",
+    "controls": [
+      [
+        "velocity",
+        "径向速度",
+        -40,
+        40,
+        1,
+        10,
+        "m/s"
+      ],
+      [
+        "carrier",
+        "载频",
+        3,
+        24,
+        1,
+        10,
+        "GHz"
+      ],
+      [
+        "prf",
+        "脉冲重复频率",
+        1000,
+        8000,
+        500,
+        4000,
+        "Hz"
+      ],
+      [
+        "pulses",
+        "相干脉冲数",
+        16,
+        128,
+        16,
+        64,
+        "个"
+      ],
+      [
+        "snr",
+        "采样信噪比",
+        -10,
+        30,
+        5,
+        10,
+        "dB"
+      ]
+    ]
+  },
+  {
+    "id": "detection",
+    "title": "噪声与 CA-CFAR 检测",
+    "goal": "从复高斯噪声生成检测功率，比较自适应阈值、检出与虚警。",
+    "task": "降低信噪比，观察目标检出率；再降低设定虚警概率，比较阈值与漏检。",
+    "controls": [
+      [
+        "snr",
+        "目标信噪比",
+        -5,
+        25,
+        1,
+        15,
+        "dB"
+      ],
+      [
+        "training",
+        "每侧训练单元",
+        4,
+        24,
+        2,
+        12,
+        "个"
+      ],
+      [
+        "guard",
+        "每侧保护单元",
+        1,
+        5,
+        1,
+        2,
+        "个"
+      ],
+      [
+        "exponent",
+        "目标虚警概率指数",
+        1,
+        4,
+        1,
+        2,
+        "（10⁻ˣ）"
+      ]
+    ]
+  },
+  {
+    "id": "angle",
+    "title": "接收阵列与目标测角",
+    "goal": "生成未知方向的逐阵元 I/Q，用波束扫描估计目标角度。",
+    "task": "让目标位于 20°，将阵元数从 4 增至 16；再增加阵元间距，观察方向歧义。",
+    "controls": [
+      [
+        "angle",
+        "目标真值方位",
+        -60,
+        60,
+        1,
+        20,
+        "°"
+      ],
+      [
+        "elements",
+        "接收阵元数",
+        2,
+        16,
+        1,
+        8,
+        "个"
+      ],
+      [
+        "spacing",
+        "阵元间距",
+        0.25,
+        1.5,
+        0.05,
+        0.5,
+        "λ"
+      ],
+      [
+        "snr",
+        "每阵元信噪比",
+        0,
+        40,
+        5,
+        30,
+        "dB"
+      ]
+    ]
+  },
+  {
+    "id": "beamforming",
+    "title": "相控阵与接收合成",
+    "goal": "分别改变目标方向与波束指向，计算每个通道的加权合成。",
+    "task": "保持目标在 20°，把波束从 −40° 扫到 40°；观察逐阵元相位和合成输出。",
+    "controls": [
+      [
+        "angle",
+        "目标来波方向",
+        -60,
+        60,
+        1,
+        20,
+        "°"
+      ],
+      [
+        "steer",
+        "接收波束指向",
+        -60,
+        60,
+        1,
+        0,
+        "°"
+      ],
+      [
+        "elements",
+        "阵元数",
+        2,
+        16,
+        1,
+        8,
+        "个"
+      ],
+      [
+        "spacing",
+        "阵元间距",
+        0.25,
+        1.5,
+        0.05,
+        0.5,
+        "λ"
+      ]
+    ]
+  },
+  {
+    "id": "fmcw",
+    "title": "FMCW 去斜与测距",
+    "goal": "由延迟 chirp 的相位计算去斜 I/Q，再从差拍频谱估计距离。",
+    "task": "设置距离 100 m、带宽 150 MHz、扫频时长 50 μs，核对差拍约为 2 MHz。保持扫频时长不变，再将带宽调到 250 MHz、距离调到 200 m，观察混叠提示。",
+    "controls": [
+      [
+        "range",
+        "目标距离",
+        20,
+        200,
+        5,
+        100,
+        "m"
+      ],
+      [
+        "bandwidth",
+        "扫频带宽",
+        50,
+        250,
+        10,
+        150,
+        "MHz"
+      ],
+      [
+        "duration",
+        "chirp 扫频时长",
+        30,
+        100,
+        5,
+        50,
+        "μs"
+      ]
+    ]
+  },
+  {
+    "id": "pipeline",
+    "title": "信号级仿真全链路",
+    "goal": "生成三维 I/Q 数据，依次做距离相关、多普勒分析、检测和测角。",
+    "task": "先在高信噪比下核对距离、速度、角度误差，再降低信噪比并更换噪声，观察检测失败与误差。",
+    "controls": [
+      [
+        "range",
+        "目标距离",
+        60,
+        450,
+        15,
+        150,
+        "m"
+      ],
+      [
+        "velocity",
+        "径向速度",
+        -12,
+        12,
+        1,
+        6,
+        "m/s"
+      ],
+      [
+        "angle",
+        "目标方位",
+        -50,
+        50,
+        1,
+        20,
+        "°"
+      ],
+      [
+        "snr",
+        "原始采样信噪比",
+        -35,
+        15,
+        5,
+        0,
+        "dB"
+      ]
+    ]
+  }
+];
   const db=x=>10*Math.log10(Math.max(x,1e-10));
   const fmt=(n,d=2)=>Number(n).toFixed(d);
   const metric=(label,value,unit='')=>`<div class="metric"><small>${label}</small><b>${value}</b> <span>${unit}</span></div>`;
@@ -18,7 +353,10 @@ const S = Simulation;
     const w=640,h=235,left=57,right=622,top=20,bottom=190,finite=series.flatMap(s=>s.values.filter(v=>v!==null&&Number.isFinite(v))),ymin=min??Math.min(0,...finite),ymax=max??Math.max(...finite)*1.08,span=ymax-ymin||1,xmin=x[0],xmax=x.at(-1),px=i=>left+(x[i]-xmin)/(xmax-xmin||1)*(right-left),py=v=>bottom-(v-ymin)/span*(bottom-top);
     let grid='';for(let i=0;i<=4;i++){const y=top+(bottom-top)*i/4,v=ymax-span*i/4;grid+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#31505b"/><text x="${left-8}" y="${y+4}" text-anchor="end">${Math.abs(v)>=1000?v.toExponential(0):Number(v.toFixed(2))}</text>`}for(let i=0;i<=4;i++){const xx=left+(right-left)*i/4;grid+=`<text x="${xx}" y="211" text-anchor="middle">${Number((xmin+(xmax-xmin)*i/4).toFixed(1))}</text>`}
     const colors=['#9ee1c4','#efb46d','#91b9ff'];
-    return `<figure class="signal-chart"><figcaption>${title}</figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}；横轴 ${xlabel}，纵轴 ${ylabel}"><g fill="#9dbbc2" font-size="10" font-family="monospace">${grid}<text x="${left}" y="11">${ylabel}</text><text x="${right}" y="231" text-anchor="end">${xlabel}</text></g>${series.map((s,j)=>{let path='',pen=false;s.values.forEach((v,i)=>{if(v===null||!Number.isFinite(v)){pen=false;return}path+=`${pen?'L':'M'}${px(i).toFixed(2)},${py(Math.min(ymax,Math.max(ymin,v))).toFixed(2)} `;pen=true});return `<path d="${path}" fill="none" stroke="${colors[j%3]}" stroke-width="1.7"/>`}).join('')}</svg><div class="chart-legend">${series.map((s,j)=>`<span style="--series:${colors[j%3]}">${s.name}</span>`).join('')}</div></figure>`;
+    const reader=PlotReader.controls({xLabel:xlabel,yLabel:ylabel,
+      series:series.map(s=>({name:s.name,points:x.map((v,i)=>[v,s.values[i]])})),
+      bounds:{left,right,top,bottom,xMin:xmin,xMax:xmax,yMin:ymin,yMax:ymin+span}});
+    return `<figure class="signal-chart"><figcaption>${title}</figcaption><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}；横轴 ${xlabel}，纵轴 ${ylabel}"><g fill="#9dbbc2" font-size="10" font-family="monospace">${grid}<text x="${left}" y="11">${ylabel}</text><text x="${right}" y="231" text-anchor="end">${xlabel}</text></g>${series.map((s,j)=>{let path='',pen=false;s.values.forEach((v,i)=>{if(v===null||!Number.isFinite(v)){pen=false;return}path+=`${pen?'L':'M'}${px(i).toFixed(2)},${py(Math.min(ymax,Math.max(ymin,v))).toFixed(2)} `;pen=true});return `<path d="${path}" fill="none" stroke="${colors[j%3]}" stroke-width="1.7"/>`}).join('')}</svg><div class="chart-legend">${series.map((s,j)=>`<span style="--series:${colors[j%3]}">${s.name}</span>`).join('')}</div>${reader}</figure>`;
   };
   const indices=n=>Array.from({length:n},(_,i)=>i);
   function resultMetrics(html){return `<div class="metrics experiment-metrics" aria-live="polite">${html}</div>`;}
@@ -39,13 +377,21 @@ const S = Simulation;
       }
     }
     const centerY = cellY(rangeIndex) + cellHeight / 2;
+    const grid = result.velocityGrid;
+    const reader = PlotReader.controls({
+      xLabel:'径向速度（m/s）', yLabel:'距离（m）', zLabel:'相对峰值功率（dB）',
+      series:map.map((row,r)=>({name:`距离 ${fmt(r*rangeGrid)} m`,coordinate:r*rangeGrid,
+        points:row.map((v,i)=>[velocities[i],db(v/maximum)])})),
+      bounds:{left:55,right:615,top:20,bottom:200,xMin:velocities[0]-grid/2,
+        xMax:velocities.at(-1)+grid/2,yMin:-rangeGrid/2,yMax:(rows-.5)*rangeGrid}
+    });
     const marks = `<path d="M${cellX(0)} ${centerY}H${cellX(cols)}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="4 3"/>`
       + `<rect x="${cellX(dopplerIndex)}" y="${centerY-4}" width="${cellWidth}" height="8" fill="none" stroke="#fff" stroke-width="1.3"/>`;
     return `<figure class="signal-chart"><figcaption>距离–多普勒图 · 归一化显示 −45 至 0 dB</figcaption>
       <svg viewBox="0 0 640 240" role="img" aria-label="距离–多普勒图，横轴径向速度，纵轴距离">
       <text x="6" y="18" fill="#9dbbc2" font-size="10">距离 m</text>${cells}${marks}
       <g fill="#9dbbc2" font-size="10"><text x="5" y="35">${Math.round((rows-1)*rangeGrid)}</text><text x="30" y="202">0</text><text x="55" y="222">${velocities[0]}</text><text x="330" y="222">0</text><text x="570" y="222">${fmt(velocities.at(-1),1)}</text><text x="260" y="238">径向速度 m/s</text></g></svg>
-      <div class="chart-legend">白框标记候选峰 · 距离 ${fmt(result.range)} m · 径向速度 ${fmt(result.velocity)} m/s</div></figure>`;
+      <div class="chart-legend">白框标记候选峰 · 距离 ${fmt(result.range)} m · 径向速度 ${fmt(result.velocity)} m/s。低于 −45 dB 的格子同色，逐格读数保留更低的功率。</div>${reader}</figure>`;
   }
 function computePulse(id, p, seed) {
   const compression = id === 'compression';
@@ -308,6 +654,11 @@ function render(id, guideHtml = '') {
     + '<button class="secondary" id="lab-export">下载实验数据</button></div>'
     + '<p class="empty-note">切换实验保留本次参数；刷新后使用默认值。</p></aside></div>'
     + `<div class="panel experiment-task"><b>动手验证</b><p>${Teaching.annotate(definition.task)}</p>`
+    + '<details class="disclosure"><summary>用 Python 复现当前实验</summary><div class="disclosure-body">'
+    + '<p>下载并解压实验包，打开含 laboratory.py 的目录。当前设置和噪声种子已写入下面的命令。</p>'
+    + '<pre class="course-command"><code id="lab-command"></code></pre>'
+    + `<p>用浏览器打开 <code>lab-${id}/report.html</code> 查看图、逐点 CSV 和扩展分析。要复现已保存的一次运行，把「下载实验数据」所得 JSON 放在脚本旁，再运行 <code>python laboratory.py --from-web radar-${id}.json --out replay-${id}</code>。脚本按导出参数和种子重新计算。</p>`
+    + '<a class="source-link" href="practice/radar-practice.zip" download>下载离线实验包</a></div></details>'
     + '<details class="disclosure"><summary>查看本课公式、变量与单位</summary>'
     + `<div class="disclosure-body">${Teaching.formula(index)}</div></details></div>`;
 }
@@ -320,6 +671,9 @@ function run() {
   const params = {...getState(id)};
   try {
     const result = compute(id, params, seeds[id] || 17);
+    const options = Object.entries(params).map(([key,value]) => '--set '+key+'='+value);
+    document.getElementById('lab-command').textContent =
+      ['python laboratory.py',id,'--seed',seeds[id] || 17,'--out','lab-'+id,...options].join(' ');
     node.innerHTML = result.html;
     latest = result.data;
     const button = document.getElementById('scene-toggle');

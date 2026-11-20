@@ -72,6 +72,16 @@ const Teaching = (() => {
       dialog.className = 'term-dialog';
       dialog.setAttribute('aria-labelledby','term-title');
       document.body.append(dialog);
+      dialog.addEventListener('click',event=>{
+        const link=event.target.closest('a[href^="#course-"]');
+        if (!link) return;
+        dialog.close();
+        if (location.hash===link.hash) {
+          const section=link.hash.split('/')[1];
+          if (section) document.getElementById(section)?.scrollIntoView();
+          else window.scrollTo(0,0);
+        }
+      });
       dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()}});
     }
     dialog.innerHTML = `<div class="term-dialog-top"><span class="eyebrow">术语小词典</span><form method="dialog"><button class="term-close" aria-label="关闭术语解释" autofocus>×</button></form></div><h2 id="term-title">${escape(entry[0].split('|')[0])}</h2><p class="term-english">${escape(entry[1])}</p><p>${escape(entry[2])}</p><div class="term-example"><b>在本课程中</b><p>${escape(entry[3])}</p></div>${entry[4] ? termDetails(entry[4]) : ''}<p class="term-footnote">按 Esc 或点击关闭，回到刚才的阅读位置。</p>`;

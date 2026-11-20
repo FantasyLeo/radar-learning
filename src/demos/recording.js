@@ -6,7 +6,7 @@
       const bytes=p.fast*p.slow*p.channels*4
       const data=series(30,i=>[i+1,bytes*(i+1)/1e6])
       const demand=bytes*p.rate/1e6
-      return result(chart({title:'理想原始数据流',xUnit:'记录帧率（帧/s）',yUnit:'十进制 MB/s',xMin:1,xMax:30,yMin:0,yMax:Math.ceil(Math.max(p.link,data[29][1])*1.08),lines:[{points:data},{points:[[1,p.link],[30,p.link]],color:gold,dashed:true}],dots:[[p.rate,demand]],legend:'绿线 原始样本数据率 · 橙虚线 给定接口预算'}),`每帧 ${bytes.toLocaleString('zh-CN')} B · 理想数据率 ${fmt(demand,3)} MB/s · 吞吐余量 ${fmt(p.link-demand,3)} MB/s · 帧周期 ${fmt(1000/p.rate,1)} ms`,'每个复样本含 I 和 Q 两个 16 位整数，共 4 字节。每 MB 取 1 000 000 B。实际采集还应计入包头、时间戳、传输间隙和写盘开销。')
+      return result(chart({title:'理想原始数据流',xUnit:'记录帧率（帧/s）',yUnit:'十进制 MB/s',xMin:1,xMax:30,yMin:0,yMax:Math.ceil(Math.max(p.link,data[29][1])*1.08),lines:[{name:'原始样本',points:data},{name:'接口预算',points:[[1,p.link],[30,p.link]],color:gold,dashed:true}],dots:[[p.rate,demand]],legend:'绿线 原始样本数据率 · 橙虚线 给定接口预算'}),`每帧 ${bytes.toLocaleString('zh-CN')} B · 理想数据率 ${fmt(demand,3)} MB/s · 吞吐余量 ${fmt(p.link-demand,3)} MB/s · 帧周期 ${fmt(1000/p.rate,1)} ms`,'每个复样本含 I 和 Q 两个 16 位整数，共 4 字节。每 MB 取 1 000 000 B。实际采集还应计入包头、时间戳、传输间隙和写盘开销。')
     }
   }
   const unpack={

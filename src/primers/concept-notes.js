@@ -21,6 +21,8 @@ const complexToneNaming = {
 };
 
 const conceptNotes = [
+  ...chapterConceptsA, ...chapterConceptsB, ...chapterConceptsC,
+  ...chapterConceptsD, ...chapterConceptsE, ...chapterConceptsF,
   {
     labels: '复音频率',
     english: 'Frequency of a complex sinusoid',
