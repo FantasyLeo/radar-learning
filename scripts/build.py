@@ -61,12 +61,12 @@ def site_files():
     )
     files["course-demos.js"] = (
         "(() => {\n'use strict';\n" +
-        bundle("demos", "plot-tools signal echo data-cube detection monopulse fourier path-power recording waveform-array mount") +
+        bundle("demos", "plot-tools signal iq echo data-cube detection monopulse fourier path-power recording waveform-array mount") +
         "})();\n"
     )
     files["app.js"] = bundle("app", "state layout legacy-pages navigation")
     files["data.js"] = bundle("primers", "lessons questions")
-    files["teaching-data.js"] = bundle("primers", "glossary summaries symbols formulas")
+    files["teaching-data.js"] = bundle("primers", "glossary concept-notes summaries symbols formulas")
     files["teaching.js"] = source("primers/reader.js")
     files["simulation.js"] = source("simulation/signal-model.js")
     files["physics.js"] = source("simulation/physics.js")

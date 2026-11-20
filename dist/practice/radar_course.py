@@ -6,6 +6,7 @@ from pathlib import Path
 # 保留原先供练习脚本导入的函数与常数。
 from radar_labs.detection import statistics, wilson_interval
 from radar_labs.files import load_json, save_json, write_table
+from radar_labs.iq_experiment import iq_experiment
 from radar_labs.numerics import C, TAU, complex_noise, dft, pulse, signed_bin, tone
 from radar_labs.radar_design import array_examples, design, fmcw
 from radar_labs.recordings import diagnose, draw_range_velocity, read_record, record, replay, score
@@ -15,9 +16,13 @@ from radar_labs.signal_experiments import paths, signals
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["signals","paths","diagnose","record","replay","score","stats",
+    parser.add_argument("action", choices=["iq","signals","paths","diagnose","record","replay","score","stats",
                         "array","fmcw","design","all","selftest"])
     parser.add_argument("--out", type=Path, default=Path("radar-output"), help="该次练习的输入/输出目录")
+    parser.add_argument("--frequency", type=float, default=125, help="A2 复音频率，Hz")
+    parser.add_argument("--phase", type=float, default=0, help="A2 初始相位，度")
+    parser.add_argument("--sample-rate", type=float, default=1000, help="A2 每秒的复采样数，Hz")
+    parser.add_argument("--samples", type=int, default=40, help="A2 实际采样点数")
     parser.add_argument("--velocity", type=float, default=0.625, help="靠近为正，m/s")
     parser.add_argument("--distance", type=float, default=12.0, help="首脉冲距离，m")
     parser.add_argument("--seed", type=int, default=7)
@@ -31,6 +36,13 @@ def main():
         parser.error("距离须为有限正数，速度须有限，噪声功率须为有限非负数")
     directory = args.out
     directory.mkdir(parents=True, exist_ok=True)
+    if args.action == "iq":
+        try:
+            result = iq_experiment(directory,args.frequency,args.phase,args.sample_rate,args.samples)
+        except ValueError as error:
+            parser.error(str(error))
+        print(f"谱峰 {result['peak_frequency_Hz']:g} Hz · {directory.resolve()/'iq_report.html'}")
+        return
     # 纯回放只读取元数据与采样，不引用真值或生成器的场景参数。
     actions = {"signals": lambda: signals(directory), "paths": lambda: paths(directory),
                "diagnose": lambda: diagnose(directory),

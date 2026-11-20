@@ -24,6 +24,21 @@
 .cd-readout { margin: 10px 0 4px; font-size: 13px; color: #224e42; font-weight: 600; font-variant-numeric: tabular-nums }
 .cd-note { margin: .3rem 0; color: #536c63; font-size: 12px }
 .course-demo button { font: inherit; font-size: 12px; border: 1px solid #a5c5b8; background: white; color: #216353; border-radius: 5px; padding: 4px 10px; cursor: pointer }
+.course-demo .cd-intro {font-size:.9375rem;line-height:1.7}
+.course-demo .term {font:inherit;border:0;border-bottom:1px dashed currentColor;border-radius:0;padding:0;background:none}
+.course-demo .cd-controls .term {font-size:.875rem}
+.course-demo figcaption .term {margin-left:.45rem;color:#c6f2df}
+.cd-pick {fill:transparent;cursor:crosshair}
+.cd-pick:hover {fill:#f9d39b;fill-opacity:.18}
+.cd-pointer {min-height:1.7em;margin:.6rem 0 -.55rem;color:#244f45;font-weight:600;font-size:.875rem}
+.cd-readout span {display:block}
+.cd-data {margin-top:.75rem;color:#244f45}
+.cd-data summary {cursor:pointer;font-weight:600}
+.cd-data summary:focus-visible {outline:2px solid #ae7631;outline-offset:3px}
+.cd-table {max-height:17rem;overflow:auto;margin-top:.45rem}
+.cd-table table {width:100%;border-collapse:collapse;background:white;font-size:.875rem;font-variant-numeric:tabular-nums}
+.cd-table th,.cd-table td {text-align:left;padding:.3rem .5rem;border-bottom:1px solid #dce9e4;white-space:nowrap}
+.cd-table th {position:sticky;top:0;background:#e9f3ed}
 .cd-ruler { position: relative; height: 46px; margin: 6px 16px 8px; border-bottom: 1px solid #6b8d84; background: repeating-linear-gradient(to right, transparent 0 calc(25% - 1px), #44615b calc(25% - 1px) 25%) left bottom / 100% 5px no-repeat }
 .cd-target { position: absolute; bottom: 2px; height: 18px; width: 2px; background: #ffbe79 }
 .cd-packet { position: absolute; left: 0; bottom: 7px; width: 8px; height: 8px; border-radius: 50%; background: #a3e9d3; animation: cd-propagate var(--cd-time, 2s) linear infinite alternate; animation-play-state: paused }

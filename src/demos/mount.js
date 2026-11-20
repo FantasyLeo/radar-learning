@@ -17,10 +17,13 @@
       if(control.entries){
         return `<label><span>${control.label}</span><select data-key="${control.key}">${control.entries.map(([value,text])=>`<option value="${value}" ${value===control.initial?'selected':''}>${text}</option>`).join('')}</select></label>`
       }
-      return `<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
+      const input=`<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
+      return control.term ? `<div>${input}${Teaching.term(control.term,'术语说明')}</div>` : input
     }).join('')
-    panel.innerHTML=`<h3>${definition.title}</h3><p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div><div class="cd-stage"></div>`
+    panel.innerHTML=`<h3>${definition.title}</h3>${definition.intro?.() || ''}<p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div>
+      ${id === 'A2' ? '<p class="cd-pointer" aria-hidden="true"></p>' : ''}<div class="cd-stage"></div>`
     const stage=panel.querySelector('.cd-stage')
+    const pointer=panel.querySelector('.cd-pointer')
     let playing=false
     function updatePlayback(){
       const button=stage.querySelector('[data-play-echo]')
@@ -29,18 +32,43 @@
       button.textContent=playing?'暂停慢动作':'播放慢动作'
       stage.querySelector('.cd-ruler').dataset.play=String(playing)
     }
-    function draw(){stage.innerHTML=definition.draw(state);updatePlayback()}
-    panel.addEventListener('input',event=>{
-      const key=event.target.dataset.key
-      if(!Object.hasOwn(state,key))return
-      state[key]=Number(event.target.value)
+    function draw(){
+      const expanded = new Set(Array.from(stage.querySelectorAll('[data-demo-detail][open]'), detail => detail.dataset.demoDetail))
+      stage.innerHTML=definition.draw(state)
+      for (const detail of stage.querySelectorAll('[data-demo-detail]')) detail.open=expanded.has(detail.dataset.demoDetail)
+      updatePlayback()
+    }
+    function select(key,value){
+      state[key]=Number(value)
       const control=definition.controls.find(c=>c.key===key)
       const output=panel.querySelector(`[data-value="${key}"]`)
       if(output)output.textContent=`${state[key]} ${control.unit}`
       draw()
+    }
+    if (pointer) {
+      stage.addEventListener('pointerover',event=>{
+        const point=event.target.closest('[data-demo-reading]')
+        if(point)pointer.textContent='指向预览 · '+point.dataset.demoReading
+      })
+      stage.addEventListener('pointerout',event=>{
+        if(event.target.closest('[data-demo-reading]'))pointer.textContent=''
+      })
+    }
+    panel.addEventListener('input',event=>{
+      const key=event.target.dataset.key
+      if(!Object.hasOwn(state,key))return
+      if(pointer)pointer.textContent=''
+      select(key,event.target.value)
     })
     panel.addEventListener('click',event=>{
       if(event.target.closest('[data-play-echo]')){playing=!playing;updatePlayback()}
+      const point=event.target.closest('[data-demo-key]')
+      if(point){
+        const {demoKey,demoValue,demoReading}=point.dataset
+        panel.querySelector(`input[data-key="${demoKey}"]`).value=demoValue
+        pointer.textContent='已选 · '+demoReading
+        select(demoKey,demoValue)
+      }
     })
     element.replaceChildren(panel)
     draw()

@@ -40,8 +40,9 @@
       <aside class="toc"><h3>本课目录</h3>${toc.map(([key,t]) => `<a href="#${key}" data-scroll="${key}">${escape(t)}</a>`).join('')}<button class="primary" data-course-done>${completeText(id)}</button></aside></div>`;
   }
   function practiceGuide(id) {
+    if (id === 'A2') return iqPracticeGuide();
     const actions = {
-      A1:'all', A2:'signals', A3:'signals', A4:'signals', A5:'signals',
+      A1:'all', A3:'signals', A4:'signals', A5:'signals',
       B1:'paths', B2:'paths', B3:'paths', B4:'paths',
       C1:'diagnose', C2:'all', C3:'stats', C4:'stats', C5:'all',
       D1:'array', D2:'array', D3:'fmcw', D4:'array', E1:'all', E2:'design'
@@ -55,6 +56,22 @@
       steps = '<p>解压实验包，在包含脚本的目录运行。Python 3.8 或以上即可。</p><pre class="course-command"><code>'+escape(command)+'</code></pre>';
     }
     return steps+`<p>实验手册的 ${id} 条目给出文件名、操作和验收读数。</p><a class="source-link" href="practice/README.md" download>下载中文实验手册 ↓</a>`;
+  }
+  function iqPracticeGuide() {
+    return `<h4>先复现网页实验</h4>
+      <p>下载并解压实验包，在含有 radar_course.py 的目录打开终端。使用 Python 3.8 或更新版本。Windows 也可以用 <code>py -3</code> 代替 <code>python</code>。</p>
+      <pre class="course-command"><code>python radar_course.py iq --out A2</code></pre>
+      <p>用浏览器打开 <code>A2/iq_report.html</code>。默认采用 +125 Hz、初相 0°、采样率 1000 Hz，共 40 个样本，与网页一致。核对 1 ms 的 I、Q 均约为 0.7071，最高谱峰为 +125 Hz、幅度 1。报告底部可以打开同目录的 <code>iq_samples.csv</code> 和 <code>iq_spectrum.csv</code> 查看完整数值。</p>
+      <pre class="course-command"><code>python radar_course.py iq --out A2-phase90 --phase 90
+python radar_course.py iq --out A2-negative --frequency -125</code></pre>
+      <p>分别打开两个新目录里的同名 HTML。初相变为 90° 时，首样本变为 (0, 1)，谱峰仍在 +125 Hz。改为 −125 Hz 时，首样本仍是 (1, 0)，1 ms 时 Q 约为 −0.7071，谱峰移至 −125 Hz。</p>
+      ${readingPanel('继续做 Python 对照实验', `<ol>
+        <li>对比正、负频率报告里的「只保留 I」谱图。默认初相为 0°，两次 I 时间序列一致，±125 Hz 两侧幅度各约 0.5。</li>
+        <li>改用 <code>--frequency 137</code>，比较 125 Hz 与 150 Hz 的幅度，再用 <code>--samples 80</code> 改变实际记录长度。用不同的输出目录保存每次结果。</li>
+        <li>比较 <code>--frequency 600</code> 和 <code>--frequency -400</code> 的 I/Q 表，再将 +600 Hz 的采样率改为 <code>--sample-rate 2000</code>。到 A4 追踪混叠的原因。<a class="source-link" href="#course-A4">A4 · 采样与谱图质量</a></li>
+        <li>用 <code>iq_spectrum.csv</code> 的复系数复算幅度和逆变换，和 <code>iq_summary.json</code> 里的最大重建误差核对。</li>
+      </ol>`)}
+      <a class="source-link" href="practice/README.md" download>下载中文实验手册</a>`;
   }
   const completeText = id => done.has(id) ? '✓ 已完成 · 点击撤销' : '标记本课已完成';
   function bindLesson(id, section) {

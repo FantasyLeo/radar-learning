@@ -50,6 +50,16 @@ const Course = (() => {
   function overview() {
     const next = ids.find(id => !done.has(id)) || ids[0];
     return `<section class="hero course-hero"><div class="hero-copy"><div class="eyebrow">RADAR / LAB</div><h1>雷达原理与<br>信号级仿真</h1><p>从一辆小车的回波开始，沿着发射、传播与接收，亲手算出距离、速度和方位。</p><a class="primary" href="${lessonLink(next)}">${done.size ? '继续学习' : '进入第一课'} · ${next} →</a></div><div class="hero-art">${radarArt}</div></section>
+      <section class="panel study-guide">
+        <h2>怎么读这门课</h2>
+        <p>课程面向具备高中及以上数学、物理知识和基础编程能力的学习者。先备知识可用于补齐信号处理与雷达概念。</p>
+        <ol>
+          <li><strong>先读全貌。</strong> 看先备知识和正文结论。遇到带下划线的术语可点开解释，再按需展开命名由来或推导。</li>
+          <li><strong>用网页验证一次预测。</strong> 先写预期读数，再改动一个参数。对照「怎么看结果」记录图轴、数值和单位。</li>
+          <li><strong>用 Python 复现并继续追问。</strong> 先对齐网页参数，再改网页里固定的条件。用输出图和逐点数据说明结果何时改变、为什么改变。</li>
+        </ol>
+        <p><a class="source-link" href="${workshopLink('A2')}">从 A2 看完整示例</a></p>
+      </section>
       <div class="course-progress"><div><b>学习路径</b><span>22 课主线 · 2 课硬件选修 · 每周 6–8 小时</span></div><label>已完成 ${done.size} / ${ids.length} <progress max="${ids.length}" value="${done.size}"></progress></label></div>
       <div class="stage-grid">${stages.map(([stage,title,weeks,description]) => `<section class="stage-card"><div class="stage-top"><span class="stage-letter">${stage}</span><small>第 ${weeks} 周</small></div><h2>${title}</h2><p>${description}</p><ul>${inStage(stage).map(id => `<li><a href="${lessonLink(id)}"><span>${id}</span>${escape(CourseCatalog[id].title)}<i>${done.has(id) ? '✓' : '›'}</i></a></li>`).join('')}</ul></section>`).join('')}</div>
       <section class="panel signal-flow"><h2>从发射信号到目标估计</h2>${flowHTML()}</section>`;
@@ -177,8 +187,9 @@ const Course = (() => {
       <aside class="toc"><h3>本课目录</h3>${toc.map(([key,t]) => `<a href="#${key}" data-scroll="${key}">${escape(t)}</a>`).join('')}<button class="primary" data-course-done>${completeText(id)}</button></aside></div>`;
   }
   function practiceGuide(id) {
+    if (id === 'A2') return iqPracticeGuide();
     const actions = {
-      A1:'all', A2:'signals', A3:'signals', A4:'signals', A5:'signals',
+      A1:'all', A3:'signals', A4:'signals', A5:'signals',
       B1:'paths', B2:'paths', B3:'paths', B4:'paths',
       C1:'diagnose', C2:'all', C3:'stats', C4:'stats', C5:'all',
       D1:'array', D2:'array', D3:'fmcw', D4:'array', E1:'all', E2:'design'
@@ -192,6 +203,22 @@ const Course = (() => {
       steps = '<p>解压实验包，在包含脚本的目录运行。Python 3.8 或以上即可。</p><pre class="course-command"><code>'+escape(command)+'</code></pre>';
     }
     return steps+`<p>实验手册的 ${id} 条目给出文件名、操作和验收读数。</p><a class="source-link" href="practice/README.md" download>下载中文实验手册 ↓</a>`;
+  }
+  function iqPracticeGuide() {
+    return `<h4>先复现网页实验</h4>
+      <p>下载并解压实验包，在含有 radar_course.py 的目录打开终端。使用 Python 3.8 或更新版本。Windows 也可以用 <code>py -3</code> 代替 <code>python</code>。</p>
+      <pre class="course-command"><code>python radar_course.py iq --out A2</code></pre>
+      <p>用浏览器打开 <code>A2/iq_report.html</code>。默认采用 +125 Hz、初相 0°、采样率 1000 Hz，共 40 个样本，与网页一致。核对 1 ms 的 I、Q 均约为 0.7071，最高谱峰为 +125 Hz、幅度 1。报告底部可以打开同目录的 <code>iq_samples.csv</code> 和 <code>iq_spectrum.csv</code> 查看完整数值。</p>
+      <pre class="course-command"><code>python radar_course.py iq --out A2-phase90 --phase 90
+python radar_course.py iq --out A2-negative --frequency -125</code></pre>
+      <p>分别打开两个新目录里的同名 HTML。初相变为 90° 时，首样本变为 (0, 1)，谱峰仍在 +125 Hz。改为 −125 Hz 时，首样本仍是 (1, 0)，1 ms 时 Q 约为 −0.7071，谱峰移至 −125 Hz。</p>
+      ${readingPanel('继续做 Python 对照实验', `<ol>
+        <li>对比正、负频率报告里的「只保留 I」谱图。默认初相为 0°，两次 I 时间序列一致，±125 Hz 两侧幅度各约 0.5。</li>
+        <li>改用 <code>--frequency 137</code>，比较 125 Hz 与 150 Hz 的幅度，再用 <code>--samples 80</code> 改变实际记录长度。用不同的输出目录保存每次结果。</li>
+        <li>比较 <code>--frequency 600</code> 和 <code>--frequency -400</code> 的 I/Q 表，再将 +600 Hz 的采样率改为 <code>--sample-rate 2000</code>。到 A4 追踪混叠的原因。<a class="source-link" href="#course-A4">A4 · 采样与谱图质量</a></li>
+        <li>用 <code>iq_spectrum.csv</code> 的复系数复算幅度和逆变换，和 <code>iq_summary.json</code> 里的最大重建误差核对。</li>
+      </ol>`)}
+      <a class="source-link" href="practice/README.md" download>下载中文实验手册</a>`;
   }
   const completeText = id => done.has(id) ? '✓ 已完成 · 点击撤销' : '标记本课已完成';
   function bindLesson(id, section) {

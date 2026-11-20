@@ -1,18 +1,3 @@
-  const iqView = {
-    title: '从 I/Q 样本读频率',
-    task: '保持频率，旋转初相，再将频率从正值拨到负值。观察谱峰和相位箭头分别怎样变化。',
-    controls: [slider('f','复音频率',-400,400,25,125,'Hz'),slider('phase','初始相位',-180,180,15,0,'°')],
-    draw(p) {
-      const fs=1000,n=40
-      const iq=series(n,k=>[Math.cos(wave(p.f,k,fs,p.phase)),Math.sin(wave(p.f,k,fs,p.phase))])
-      const spec=spectrum(iq,fs,n)
-      const peak=spec.reduce((a,b)=>a[1]>b[1]?a:b)
-      const time=chart({title:'复包络的同相与正交分量',xUnit:'时间（ms）',yUnit:'归一化振幅',xMin:0,xMax:39,yMin:-1,yMax:1,lines:[0,1].map((idx)=>({points:iq.map((sample,k)=>[k,sample[idx]]),color:idx?gold:mint})),legend:'绿线 I · 橙线 Q'})
-      const freq=chart({title:'离散傅里叶变换的幅度',xUnit:'频率（Hz）',yUnit:'归一化幅度',xMin:-500,xMax:500,yMin:0,yMax:1.05,lines:[{points:spec}],dots:[peak]})
-      const plane=chart({title:'第一个样本的复平面位置',xUnit:'I（归一化）',yUnit:'Q（归一化）',xMin:-1.1,xMax:1.1,yMin:-1.1,yMax:1.1,lines:[{points:series(65,i=>[Math.cos(tau*i/64),Math.sin(tau*i/64)]),color:blue,dashed:true},{points:[[0,0],iq[0]]}],dots:[iq[0]]})
-      return result(time+plane+freq,`谱峰 ${fmt(peak[0])} Hz · 首样本 I = ${fmt(iq[0][0])}，Q = ${fmt(iq[0][1])}`,'每秒 1000 个复样本，实际记录 40 ms。初相旋转会改变 I/Q 投影，单一复音的幅度谱保持一致。')
-    }
-  }
   const sampling = {
     title:'采样、加窗与补零',
     task:'将音调拨到 600 Hz 看频谱折返。再选择双音，分别增加记录长度与补零倍数，观察峰之间的谷。',

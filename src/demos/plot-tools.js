@@ -4,8 +4,9 @@
   const fmt = (v, places = 2) => Number(v.toFixed(places)).toString()
   const slider = (key, label, min, max, step, initial, unit = '') => ({ key, label, min, max, step, initial, unit })
   const menu = (key, label, entries, initial = entries[0][0]) => ({ key, label, entries, initial })
-  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = ''}) {
-    const left = 46, right = 329, top = 25, bottom = 133
+  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, square = false, captionHelp = ''}) {
+    const top = 25, bottom = 133
+    const left = square ? 133 : 46, right = square ? left + bottom - top : 329
     const sx = v => left + (v - xMin) / (xMax - xMin) * (right - left)
     const sy = v => bottom - (v - yMin) / (yMax - yMin) * (bottom - top)
     const ticks = series(5, i => {
@@ -17,7 +18,15 @@
       return `<path fill="none" stroke="${color}" ${dashed ? 'stroke-dasharray="4 3"' : ''} stroke-width="1.6" d="${path}"/>`
     }).join('')
     const marks = dots.map(([x,y]) => `<circle cx="${sx(x)}" cy="${sy(y)}" r="3.8" fill="${gold}" stroke="#15363e"/>`).join('')
-    return `<figure><figcaption>${title}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}</figure>`
+    const targets = inspect ? inspect.points.map(({x,y,value,reading},i,points) => {
+      const data = `class="cd-pick" data-demo-key="${inspect.key}" data-demo-value="${value}" data-demo-reading="${reading}"`;
+      if (!inspect.columns) return `<circle cx="${sx(x)}" cy="${sy(y)}" r="2" fill="#c6dbd6" opacity=".55"/>
+        <circle ${data} cx="${sx(x)}" cy="${sy(y)}" r="8"><title>${reading}</title></circle>`;
+      const start = i === 0 ? left : sx((points[i-1].x + x)/2);
+      const end = i === points.length - 1 ? right : sx((points[i+1].x + x)/2);
+      return `<rect ${data} x="${start}" y="${top}" width="${end-start}" height="${bottom-top}"><title>${reading}</title></rect>`;
+    }).join('') : '';
+    return `<figure><figcaption>${title} ${captionHelp}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}${targets}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}</figure>`
   }
   function result(figures, reading, note) {
     return `<div class="cd-figures">${figures}</div><div class="cd-readout" role="status">${reading}</div><div class="cd-note">${note}</div>`

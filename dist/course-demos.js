@@ -6,8 +6,9 @@
   const fmt = (v, places = 2) => Number(v.toFixed(places)).toString()
   const slider = (key, label, min, max, step, initial, unit = '') => ({ key, label, min, max, step, initial, unit })
   const menu = (key, label, entries, initial = entries[0][0]) => ({ key, label, entries, initial })
-  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = ''}) {
-    const left = 46, right = 329, top = 25, bottom = 133
+  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, square = false, captionHelp = ''}) {
+    const top = 25, bottom = 133
+    const left = square ? 133 : 46, right = square ? left + bottom - top : 329
     const sx = v => left + (v - xMin) / (xMax - xMin) * (right - left)
     const sy = v => bottom - (v - yMin) / (yMax - yMin) * (bottom - top)
     const ticks = series(5, i => {
@@ -19,7 +20,15 @@
       return `<path fill="none" stroke="${color}" ${dashed ? 'stroke-dasharray="4 3"' : ''} stroke-width="1.6" d="${path}"/>`
     }).join('')
     const marks = dots.map(([x,y]) => `<circle cx="${sx(x)}" cy="${sy(y)}" r="3.8" fill="${gold}" stroke="#15363e"/>`).join('')
-    return `<figure><figcaption>${title}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}</figure>`
+    const targets = inspect ? inspect.points.map(({x,y,value,reading},i,points) => {
+      const data = `class="cd-pick" data-demo-key="${inspect.key}" data-demo-value="${value}" data-demo-reading="${reading}"`;
+      if (!inspect.columns) return `<circle cx="${sx(x)}" cy="${sy(y)}" r="2" fill="#c6dbd6" opacity=".55"/>
+        <circle ${data} cx="${sx(x)}" cy="${sy(y)}" r="8"><title>${reading}</title></circle>`;
+      const start = i === 0 ? left : sx((points[i-1].x + x)/2);
+      const end = i === points.length - 1 ? right : sx((points[i+1].x + x)/2);
+      return `<rect ${data} x="${start}" y="${top}" width="${end-start}" height="${bottom-top}"><title>${reading}</title></rect>`;
+    }).join('') : '';
+    return `<figure><figcaption>${title} ${captionHelp}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}${targets}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}</figure>`
   }
   function result(figures, reading, note) {
     return `<div class="cd-figures">${figures}</div><div class="cd-readout" role="status">${reading}</div><div class="cd-note">${note}</div>`
@@ -39,21 +48,6 @@
     })
   }
   function wave(f, n, fs, phase) { return tau * f * n / fs + phase * Math.PI / 180 }
-  const iqView = {
-    title: '从 I/Q 样本读频率',
-    task: '保持频率，旋转初相，再将频率从正值拨到负值。观察谱峰和相位箭头分别怎样变化。',
-    controls: [slider('f','复音频率',-400,400,25,125,'Hz'),slider('phase','初始相位',-180,180,15,0,'°')],
-    draw(p) {
-      const fs=1000,n=40
-      const iq=series(n,k=>[Math.cos(wave(p.f,k,fs,p.phase)),Math.sin(wave(p.f,k,fs,p.phase))])
-      const spec=spectrum(iq,fs,n)
-      const peak=spec.reduce((a,b)=>a[1]>b[1]?a:b)
-      const time=chart({title:'复包络的同相与正交分量',xUnit:'时间（ms）',yUnit:'归一化振幅',xMin:0,xMax:39,yMin:-1,yMax:1,lines:[0,1].map((idx)=>({points:iq.map((sample,k)=>[k,sample[idx]]),color:idx?gold:mint})),legend:'绿线 I · 橙线 Q'})
-      const freq=chart({title:'离散傅里叶变换的幅度',xUnit:'频率（Hz）',yUnit:'归一化幅度',xMin:-500,xMax:500,yMin:0,yMax:1.05,lines:[{points:spec}],dots:[peak]})
-      const plane=chart({title:'第一个样本的复平面位置',xUnit:'I（归一化）',yUnit:'Q（归一化）',xMin:-1.1,xMax:1.1,yMin:-1.1,yMax:1.1,lines:[{points:series(65,i=>[Math.cos(tau*i/64),Math.sin(tau*i/64)]),color:blue,dashed:true},{points:[[0,0],iq[0]]}],dots:[iq[0]]})
-      return result(time+plane+freq,`谱峰 ${fmt(peak[0])} Hz · 首样本 I = ${fmt(iq[0][0])}，Q = ${fmt(iq[0][1])}`,'每秒 1000 个复样本，实际记录 40 ms。初相旋转会改变 I/Q 投影，单一复音的幅度谱保持一致。')
-    }
-  }
   const sampling = {
     title:'采样、加窗与补零',
     task:'将音调拨到 600 Hz 看频谱折返。再选择双音，分别增加记录长度与补零倍数，观察峰之间的谷。',
@@ -78,6 +72,91 @@
       const b=chart({title:'各个滞后的相关值',xUnit:'滞后（样本）',yUnit:'相关值',xMin:0,xMax:12,yMin:-3,yMax:5,lines:[{points:correlations}],dots:[correlations[p.lag]]})
       return result(a+b,`当前相关值 ${correlations[p.lag][1]} · 相关峰滞后 ${p.delay} 点 · 完整线性卷积峰下标 ${p.delay+pulse.length-1}`,'每个滞后把模板与接收记录对齐，逐点乘积后求和。本例用实数模板。长度为 5 的反转模板作卷积时，输出峰下标还包含 4 点偏移。')
     }
+  }
+  const iqView = {
+    title: '从 I/Q 样本读频率',
+    task: '先保持 +125 Hz 与 0°，读第 0、1、2 个样本，再比较 −125 Hz 与初始相位 90° 两种变化。',
+    intro: () => `<p class="cd-intro">${Teaching.term('旋转频率')}表示箭头每秒转几圈。正值逆时针，负值顺时针。频谱把整段记录与各个${Teaching.term('频点')}比较，纵轴显示归一化的 ${Teaching.term('DFT 幅度')}。先读最高${Teaching.term('谱峰')}的频率和幅度。</p>`,
+    controls: [
+      {...slider('f','旋转频率',-400,400,25,125,'Hz'),term:'旋转频率'},
+      slider('phase','初始相位',-180,180,15,0,'°'),
+      slider('sample','采样点',0,39,1,0,'号'),
+      slider('bin','查看频点',-500,475,25,125,'Hz')
+    ],
+    draw(p) {
+      const fs = 1000, count = 40;
+      const samples = series(count, n => {
+        const angle = wave(p.f, n, fs, p.phase);
+        const i = Math.cos(angle), q = Math.sin(angle);
+        const phase = ((p.phase + 360 * p.f * n / fs + 180) % 360 + 360) % 360 - 180;
+        return {n, time:n * 1000 / fs, i, q, phase};
+      });
+      const iq = samples.map(({i,q}) => [i,q]);
+      const spec = spectrum(iq, fs, count);
+      const peak = spec.reduce((a,b) => a[1] >= b[1] ? a : b);
+      const current = samples[p.sample];
+      const bin = spec.find(([frequency]) => frequency === p.bin);
+      const sampleReading = s => `样本 ${s.n} · ${s.time} ms · I=${fmt(s.i,4)} · Q=${fmt(s.q,4)} · 相位 ${fmt(s.phase)}°`;
+      const binReading = ([frequency, amplitude]) => `频点 ${frequency} Hz · 幅度 ${fmt(amplitude,6)}`;
+
+      const time = chart({
+        title:'I/Q 随时间变化', xUnit:'时间（ms）', yUnit:'归一化振幅',
+        xMin:0, xMax:39, yMin:-1, yMax:1,
+        lines:[
+          {points:samples.map(s => [s.time,s.i])},
+          {points:samples.map(s => [s.time,s.q]),color:gold}
+        ],
+        dots:[[current.time,current.i],[current.time,current.q]],
+        legend:'绿线 I · 橙线 Q · 两个亮点标出同一采样时刻',
+        inspect:{key:'sample',columns:true,points:samples.map(s => ({
+          x:s.time, value:s.n, reading:sampleReading(s)
+        }))}
+      });
+      // A later lap can occupy exactly the same place. Keep a stable map to the
+      // first sample at each position. The time chart can select any later lap.
+      const positions = new Map();
+      for (const s of samples) {
+        const key = `${fmt(s.i,8)},${fmt(s.q,8)}`;
+        if (!positions.has(key)) positions.set(key,{x:s.i,y:s.q,value:s.n,reading:sampleReading(s)});
+      }
+      const plane = chart({
+        title:'I/Q 复平面 · 当前采样点', xUnit:'I', yUnit:'Q',
+        xMin:-1.1, xMax:1.1, yMin:-1.1, yMax:1.1, square:true,
+        lines:[
+          {points:series(65,i => [Math.cos(tau*i/64),Math.sin(tau*i/64)]),color:blue,dashed:true},
+          {points:[[0,0],[current.i,current.q]]}
+        ],
+        dots:[[current.i,current.q]],
+        legend:'重合位置选最早的点。要选后续圈次，使用时间图或「采样点」。',
+        inspect:{key:'sample',points:[...positions.values()]}
+      });
+      const freq = chart({
+        title:'DFT 归一化幅度', xUnit:'频率（Hz）', yUnit:'归一化幅度',
+        captionHelp:Teaching.term('DFT 幅度','幅度说明'),
+        xMin:-500, xMax:500, yMin:0, yMax:1.05,
+        lines:[{points:spec}],
+        dots:[bin],
+        extra:(x,y) => `<circle cx="${x(peak[0])}" cy="${y(peak[1])}" r="6" fill="none" stroke="#e6f4ef" stroke-width="1.5"/>`,
+        legend:'白圈标出最高谱峰，橙点是当前选择。线条连接实际计算的频点。',
+        inspect:{key:'bin',columns:true,points:spec.map(pair => ({
+          x:pair[0], value:pair[0], reading:binReading(pair)
+        }))}
+      });
+      const readings = `<span>${sampleReading(current)}</span><span>选中${binReading(bin)}</span>
+        <span>最高谱峰 ${peak[0]} Hz · 幅度 ${fmt(peak[1],6)}</span>`;
+      const output = result(time+plane+freq,readings,'每隔 1 ms 取一个复样本，共 40 点。可点图选点，也可用滑块配合方向键。');
+      const sampleRows = samples.map(s => [s.n,s.time,fmt(s.i,6),fmt(s.q,6),fmt(s.phase)]);
+      const frequencyRows = spec.map(([frequency,amplitude]) => [frequency,fmt(amplitude,8)]);
+      return output + observationTable('查看采样点表',['编号','时间（ms）','I','Q','相位（°）'],sampleRows)
+        + observationTable('查看频点表',['频率（Hz）','归一化幅度'],frequencyRows);
+    }
+  };
+
+  function observationTable(label, headings, rows) {
+    const head = headings.map(text => `<th scope="col">${text}</th>`).join('');
+    const body = rows.map(row => `<tr>${row.map(value => `<td>${value}</td>`).join('')}</tr>`).join('');
+    return `<details class="cd-data" data-demo-detail="${label}"><summary>${label}</summary>
+      <div class="cd-table"><table aria-label="${label}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
   const echo={
     title:'把往返传播放到距离尺和接收窗上',
@@ -278,10 +357,13 @@
       if(control.entries){
         return `<label><span>${control.label}</span><select data-key="${control.key}">${control.entries.map(([value,text])=>`<option value="${value}" ${value===control.initial?'selected':''}>${text}</option>`).join('')}</select></label>`
       }
-      return `<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
+      const input=`<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
+      return control.term ? `<div>${input}${Teaching.term(control.term,'术语说明')}</div>` : input
     }).join('')
-    panel.innerHTML=`<h3>${definition.title}</h3><p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div><div class="cd-stage"></div>`
+    panel.innerHTML=`<h3>${definition.title}</h3>${definition.intro?.() || ''}<p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div>
+      ${id === 'A2' ? '<p class="cd-pointer" aria-hidden="true"></p>' : ''}<div class="cd-stage"></div>`
     const stage=panel.querySelector('.cd-stage')
+    const pointer=panel.querySelector('.cd-pointer')
     let playing=false
     function updatePlayback(){
       const button=stage.querySelector('[data-play-echo]')
@@ -290,18 +372,43 @@
       button.textContent=playing?'暂停慢动作':'播放慢动作'
       stage.querySelector('.cd-ruler').dataset.play=String(playing)
     }
-    function draw(){stage.innerHTML=definition.draw(state);updatePlayback()}
-    panel.addEventListener('input',event=>{
-      const key=event.target.dataset.key
-      if(!Object.hasOwn(state,key))return
-      state[key]=Number(event.target.value)
+    function draw(){
+      const expanded = new Set(Array.from(stage.querySelectorAll('[data-demo-detail][open]'), detail => detail.dataset.demoDetail))
+      stage.innerHTML=definition.draw(state)
+      for (const detail of stage.querySelectorAll('[data-demo-detail]')) detail.open=expanded.has(detail.dataset.demoDetail)
+      updatePlayback()
+    }
+    function select(key,value){
+      state[key]=Number(value)
       const control=definition.controls.find(c=>c.key===key)
       const output=panel.querySelector(`[data-value="${key}"]`)
       if(output)output.textContent=`${state[key]} ${control.unit}`
       draw()
+    }
+    if (pointer) {
+      stage.addEventListener('pointerover',event=>{
+        const point=event.target.closest('[data-demo-reading]')
+        if(point)pointer.textContent='指向预览 · '+point.dataset.demoReading
+      })
+      stage.addEventListener('pointerout',event=>{
+        if(event.target.closest('[data-demo-reading]'))pointer.textContent=''
+      })
+    }
+    panel.addEventListener('input',event=>{
+      const key=event.target.dataset.key
+      if(!Object.hasOwn(state,key))return
+      if(pointer)pointer.textContent=''
+      select(key,event.target.value)
     })
     panel.addEventListener('click',event=>{
       if(event.target.closest('[data-play-echo]')){playing=!playing;updatePlayback()}
+      const point=event.target.closest('[data-demo-key]')
+      if(point){
+        const {demoKey,demoValue,demoReading}=point.dataset
+        panel.querySelector(`input[data-key="${demoKey}"]`).value=demoValue
+        pointer.textContent='已选 · '+demoReading
+        select(demoKey,demoValue)
+      }
     })
     element.replaceChildren(panel)
     draw()

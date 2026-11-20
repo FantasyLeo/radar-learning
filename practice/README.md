@@ -28,12 +28,37 @@ python radar_course.py score --out cart
 | `range_velocity.csv/.svg`、`range_slice.csv`、`velocity_slice.csv` | 快时间匹配滤波、慢时间频谱得到功率图及穿过估计峰的切片。 |
 | `estimate.json`、`score.json` | 单反射点最强峰估计与独立参考的有符号误差。纯背景也会有最高峰；需要对背景做判决时进入 C3、C4。 |
 
+## A2　用 Python 复现「从 I/Q 样本读频率」
+
+先运行默认例并用浏览器打开 `A2/iq_report.html`。报告内的时间图、复平面轨迹、复音双边频谱与只保留 I 的双边频谱全部随本次参数生成，可在离线环境阅读。
+
+```sh
+python radar_course.py iq --out A2 --frequency 125 --phase 0 --sample-rate 1000 --samples 40
+python radar_course.py iq --out A2-phase90 --phase 90
+python radar_course.py iq --out A2-negative --frequency -125
+python radar_course.py iq --out A2-leak --frequency 137
+python radar_course.py iq --out A2-alias --frequency 600
+python radar_course.py iq --out A2-folded --frequency -400
+```
+
+| 逐次只改一项 | 先预测，再打开相应目录内的 iq_report.html 核对 |
+| --- | --- |
+| +125 Hz，0° | 每毫秒旋转 +45°。首点 (1,0)，次点约 (0.7071,0.7071)。取 40 点得到 25 Hz 的频率网格，谱峰在 +125 Hz，归一化幅度为 1。 |
+| +125 Hz，+90° | 首点变为 (0,1)，整组样本相对默认例转过四分之一圈。复音谱峰仍在 +125 Hz。 |
+| −125 Hz，0° | 首点与默认例相同，次点 Q 约为 −0.7071。复音谱峰移到 −125 Hz。两次只取实部 I 得到同一串余弦，在 ±125 Hz 各有幅度 0.5 的谱线。 |
+| +137 Hz，0° | 40 点记录含 5.48 个周期，输入落在 125 和 150 Hz 两格之间。两格和更远频点都有非零幅度，可在 iq_spectrum.csv 读数。再用 `--samples 80` 运行，检查格距变为 12.5 Hz。 |
+| +600 与 −400 Hz，0° | 1 kHz 采样时，这两个频率每个间隔的相位差恰好相差一整圈，两组 I/Q 在数值精度内一致。改用 `--sample-rate 2000` 重新采集 +600 Hz，检查其有符号谱峰回到 +600 Hz。 |
+
+**读原始数值。** `iq_samples.csv` 列出样本编号、秒和毫秒、I、Q、模与 atan2 得到的有符号相位（度）。`iq_spectrum.csv` 按有符号频率递增排列，保留原始 DFT 索引、复谱实部与虚部，以及复数输入和仅取 I 的双边幅度。两者均取 DFT 的模并除以实际样本数 N，使用矩形窗。复平面中按时间顺序有 40 个样本，默认例每一圈有八个不同位置，其余点随后重合。
+
+**检验差值。** `iq_summary.json` 给出首点、格距、峰的有符号坐标与幅度、输入频率折返后的值和逆变换最大误差。默认例首末采样时刻相隔 39 ms，40 个采样间隔对应的记录长度为 40 ms。运行 `python radar_course.py iq --out A2` 可恢复网页默认参数。源码入口为 `radar_labs/iq_experiment.py`。
+
 ## A–B　从复数到物理回波
 
 | 课次 | 执行与观察 | 本课检查 |
 | --- | --- | --- |
 | A1 全景 | 运行 `python radar_course.py all --out A1`。打开 `A1/range_velocity.svg`，纵轴读距离，横轴读靠近为正的径向速度。 | 在 `estimate.json` 核对 `range_m` 约 12 m、`velocity_m_s` 约 +0.625 m/s。然后在 `score.json` 查看独立参考下的误差。将 `meta.json` 与 `iq.f32` 复制到空目录也能执行回放。 |
-| A2 复数 | 运行 signals，以样本时间分别绘制 rotating_iq.csv 的 I、Q，再用 I、Q 作平面坐标。 | 验证旋转 90° 后的新 I 等于原 −Q，模保持相等。 |
+| A2 复数 | 运行 `python radar_course.py iq --out A2`，对照「从 I/Q 样本读频率」的时间样本、复平面和有符号谱峰。 | 改变初相和频率符号，再以 +137 Hz、+600 Hz 两例解释泄漏与混叠。具体命令见上节。 |
 | A3 DFT | 运行 signals，手算 four_points.csv 的第 1 个频点（从 0 编号）。 | 得到频谱 [0,2,0,2]；逆变换恢复四个样本。 |
 | A4 采样与谱 | 以窗口、时长和 DFT 长度为组，绘制 two_tones.csv 的频率—幅度曲线。 | 32 个样本只补零与真实采集 128 个样本，对两根近邻谱线有何影响？另从 rotating_iq 的相位读出 600 Hz 在 1 kHz 采样下折返到 −400 Hz。 |
 | A5 滤波 | 运行 signals，叠画 correlation.csv 的两列结果。 | 相关峰的数组索引为 5，换成时延为 3 个样本。 |

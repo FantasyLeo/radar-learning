@@ -28,3 +28,9 @@
 .experiment-observations dd {margin:.15rem 0 0}
 .experiment-observations dl>div:last-child {padding-bottom:0}
 .worked .book-panel {background:rgba(255,255,255,.65)}
+.term-depth p {line-height:1.6}
+.term-source {color:#17634f;text-decoration:underline;text-underline-offset:.2em}
+.study-guide {margin:1rem 0}
+.study-guide h2 {margin:0 0 .55rem}
+.study-guide li {margin:.35rem 0}
+.study-guide .source-link {color:#17634f;text-decoration:underline;text-underline-offset:.2em}
