@@ -35,13 +35,25 @@ test('all designed sections, demonstrations, knowledge checks and downloads have
   }
 });
 
-test('every subsection has a closed reading and every lesson has a worked example, experiment and independent solution', () => {
-  for (const id of run('Course.ids')) {
+test('every lesson teaches foundations and directly answers each question before its closed reading', () => {
+  const ids = run('Course.ids');
+  for (const id of ids) {
     const lesson = run(`CourseCatalog.${id}`);
     const html = run(`Course.lesson('${id}')`);
     assert.equal((html.match(/class="book-panel theory-reading"/g)||[]).length,lesson.sections.length);
     assert.doesNotMatch(html, /<details[^>]*\sopen\b/);
-    assert.ok(lesson.sections.every(s => s.question && s.paragraphs.length >= 2),id);
+    assert.ok(lesson.foundations.length >= 3,id);
+    for (const item of lesson.foundations) {
+      assert.ok(item.term && item.explanation,id);
+      if (item.lesson) assert.ok(ids.includes(item.lesson) && ids.indexOf(item.lesson) < ids.indexOf(id),id);
+    }
+    assert.ok(html.indexOf('id="foundations"') < html.indexOf('id="topic-0"'),id);
+    assert.ok(lesson.sections.every(s => s.question && s.answer && s.paragraphs.length >= 2),id);
+    assert.equal((html.match(/class="lesson-answer"/g)||[]).length,lesson.sections.length,id);
+    for (const topic of html.split(/<section class="lesson-section" id="topic-\d+">/).slice(1)) {
+      assert.match(topic, /class="lesson-question"[\s\S]*?class="lesson-answer"[^<]*>[\s\S]*?<details class="book-panel theory-reading"/);
+      assert.match(topic.split('<details')[0], /class="lesson-answer"[^>]*>/);
+    }
     assert.ok(lesson.exercise.prompt && lesson.exercise.hint && lesson.exercise.steps.length >= 2,id);
     assert.ok(lesson.exampleSteps.length >= 2 && lesson.experiment.steps.length >= 3 && lesson.experiment.diagnosis,id);
     assert.ok(lesson.choiceFeedback.length === lesson.choices.length && lesson.choiceFeedback.every(Boolean),id);

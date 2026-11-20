@@ -15,26 +15,27 @@
     return `<div class="formula-card"><div class="formula">${escape(f.expression)}</div><details class="disclosure formula-details"><summary>查看符号、单位与适用条件</summary><div class="disclosure-body"><p>${escape(f.symbols)}</p><p>${escape(f.when)}</p></div></details></div>`;
   }
   function lesson(id) {
-    const item = CourseCatalog[id], note = CourseCatalog[id], index = ids.indexOf(id);
+    const note = CourseCatalog[id], index = ids.indexOf(id);
     const stage = stages.find(entry => entry[0] === id[0]);
-    const toc = item.sections.map(({title},i) => ['topic-'+i,title]).concat([['practice','动手与验收'],['check','本课测验']]);
-    const extras = {A1:['types','展开雷达分类对照表'],E1:['types','查看候选体制'],D2:['blocks','对照天线与处理模块接口'],E2:['models','对照建模选项与取舍'],E3:['blocks','查看详细仿真的模块接口'],E4:['models','核对仿真模型与适用条件']};
+    const toc = [['foundations','先备知识'], ...note.sections.map(({title},i) => ['topic-'+i,title]), ['practice','动手与验收'], ['check','本课测验']];
+    const extras = {E1:['types','查看候选体制'],D2:['blocks','对照天线与处理模块接口'],E2:['models','对照建模选项与取舍'],E3:['blocks','查看详细仿真的模块接口'],E4:['models','核对仿真模型与适用条件']};
     return `<div class="course-kicker"><a href="#overview">学习路径</a> / 阶段 ${stage[0]} · ${stage[1]}</div>
-      <div class="page-title"><div><h1>${id}　${escape(item.title)}</h1><p class="sub">第 ${index+1} 周${id[0] === 'F' ? ' · 硬件选修' : ''}　${index ? '前一课 · <a href="'+lessonLink(ids[index-1])+'">'+escape(CourseCatalog[ids[index-1]].title)+'</a>' : '从这里开始'}</p></div></div>
+      <div class="page-title"><div><h1>${id}　${escape(note.title)}</h1><p class="sub">第 ${index+1} 周${id[0] === 'F' ? ' · 硬件选修' : ''}　${index ? '前一课 · <a href="'+lessonLink(ids[index-1])+'">'+escape(CourseCatalog[ids[index-1]].title)+'</a>' : '从这里开始'}</p></div></div>
       <div class="reading-layout"><article class="article new-lesson"><div class="lesson-intro">${textWithTerms(note.explain[0])}</div>
+      ${foundations(note.foundations)}
       <div class="book-controls"><button type="button" data-toggle-reading aria-expanded="false">展开本课精读</button></div>
-      ${item.sections.map((section,i) => `<section class="lesson-section" id="topic-${i}"><h2>${i+1}. ${escape(section.title)}</h2><p>${textWithTerms(section.summary)}</p>${sectionReading(section)}</section>`).join('')}
+      ${note.sections.map((section,i) => lessonSection(section,i,id==='A1' && i===1 ? table('types','展开雷达分类对照表') : '')).join('')}
       ${note.explain.slice(1).map(p => '<p>'+textWithTerms(p)+'</p>').join('')}
       ${formula(note)}<div class="worked"><h3>算例与判断</h3><p>${textWithTerms(note.example)}</p>${readingPanel('逐步核算这个例子',steps(note.exampleSteps))}</div>
       ${extras[id] ? table(...extras[id]) : ''}${id==='A1' ? '<div class="signal-flow">'+flowHTML()+'</div>' : ''}
       <section id="practice" class="lesson-section"><h2>动手与验收</h2>
       ${experimentGuide(note.experiment)}
       ${CourseDemos.has(id) ? '<div id="course-demo"></div>' : ''}
-      <p>${textWithTerms(item.task)}</p><div class="course-actions">${labsFor(id).map(lab => `<a class="primary" href="#lab-${lab.id}~${id}">进入实验 · ${lab.title} →</a>`).join('')}<a class="secondary" href="practice/radar-practice.zip" download>下载离线实验包 ↓</a></div>
+      <p>${textWithTerms(note.task)}</p><div class="course-actions">${labsFor(id).map(lab => `<a class="primary" href="#lab-${lab.id}~${id}">进入实验 · ${lab.title} →</a>`).join('')}<a class="secondary" href="practice/radar-practice.zip" download>下载离线实验包 ↓</a></div>
       <details class="disclosure"><summary>运行本课的离线练习</summary><div class="disclosure-body">${practiceGuide(id)}</div></details></section>
       <section id="check" class="lesson-section"><h2>本课测验</h2><div id="course-question">${exercise(id)}</div>${writtenExercise(note.exercise)}</section>
       <details class="disclosure"><summary>本课术语</summary><dl class="course-glossary">${note.terms.map(([t,d]) => '<dt>'+escape(t)+'</dt><dd>'+escape(d)+'</dd>').join('')}</dl></details>
-      ${item.source ? `<p><a class="source-link" href="${item.source[1]}" target="_blank" rel="noopener noreferrer">${escape(item.source[0])} ↗</a></p>` : ''}
+      ${note.source ? `<p><a class="source-link" href="${note.source[1]}" target="_blank" rel="noopener noreferrer">${escape(note.source[0])} ↗</a></p>` : ''}
       <div class="lesson-foot"><a class="secondary" href="${index ? lessonLink(ids[index-1]) : '#overview'}">← ${index ? '上一课' : '学习概览'}</a><a class="primary" href="${index+1 < ids.length ? lessonLink(ids[index+1]) : '#assessment'}">${index+1 < ids.length ? '下一课 · '+ids[index+1] : '查看测验进度'} →</a></div></article>
       <aside class="toc"><h3>本课目录</h3>${toc.map(([key,t]) => `<a href="#${key}" data-scroll="${key}">${escape(t)}</a>`).join('')}<button class="primary" data-course-done>${completeText(id)}</button></aside></div>`;
   }

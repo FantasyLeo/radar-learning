@@ -6,9 +6,29 @@
     return '<ol>' + items.map(item => '<li>'+textWithTerms(item)+'</li>').join('') + '</ol>';
   }
 
+  function foundations(items) {
+    const rows = items.map(item => {
+      const review = item.lesson
+        ? ` <a class="source-link" href="${lessonLink(item.lesson)}">复习 ${escape(item.lesson)} · ${escape(CourseCatalog[item.lesson].title)}</a>`
+        : '';
+      return `<dt>${escape(item.term)}</dt><dd>${textWithTerms(item.explanation)}${review}</dd>`;
+    }).join('');
+    return `<section id="foundations" class="lesson-foundations" aria-labelledby="foundations-title">
+      <h2 id="foundations-title">先备知识</h2><dl>${rows}</dl></section>`;
+  }
+
   function sectionReading(section) {
-    return readingPanel(section.question,
-      section.paragraphs.map(text => '<p>'+textWithTerms(text)+'</p>').join(''), 'theory-reading');
+    const paragraphs = [...section.paragraphs, section.summary];
+    return readingPanel('展开推理与例证', paragraphs.map(text => '<p>'+textWithTerms(text)+'</p>').join(''), 'theory-reading');
+  }
+
+  function lessonSection(section, index, extra = '') {
+    return `<section class="lesson-section" id="topic-${index}">
+      <h2>${index+1}. ${escape(section.title)}</h2>
+      <h3 class="lesson-question">${escape(section.question)}</h3>
+      <p class="lesson-answer">${textWithTerms(section.answer)}</p>
+      ${sectionReading(section)}${extra}
+    </section>`;
   }
 
   function experimentGuide(guide) {

@@ -55,6 +55,14 @@
  .course-hero .hero-copy {padding:25px}
 }
 .book-controls {display:flex;justify-content:flex-end;margin:.5rem 0}
+.lesson-foundations {margin:1.35rem 0;padding:1rem clamp(.9rem,3vw,1.5rem);background:#f3f8f6;border:1px solid #dce9e4;border-radius:.45rem}
+.lesson-foundations h2 {margin:0 0 .65rem}
+.lesson-foundations dl {margin:0}
+.lesson-foundations dt {margin:.6rem 0 .15rem;font-weight:650;font-size:.95rem;color:#244d42}
+.lesson-foundations dd {margin:0;font-size:.95rem;line-height:1.65;color:#344d53}
+.lesson-foundations .source-link {display:inline-block;font-size:.875rem}
+.lesson-section .lesson-question {font-size:1rem;margin:.65rem 0 .35rem;color:#244d42}
+.article .lesson-answer {font-size:1rem;line-height:1.85;color:#344d53}
 .book-controls button {font:inherit;font-size:.875rem;background:transparent;color:#17634f;border:0;padding:.4rem .1rem;text-decoration:underline;text-underline-offset:.2em}
 .book-panel {margin:.65rem 0;border-left:2px solid #b5d6c8;background:#f5f9f7;border-radius:0 .35rem .35rem 0}
 .book-panel>summary {cursor:pointer;color:#245f50;font-size:.9375rem;padding:.55rem .9rem;line-height:1.6}
