@@ -2,17 +2,28 @@
 
 当前学习路径包含 6 阶段、24 课。直接打开 `dist/index.html` 可离线阅读、运行演示与作答。首页的课程卡、左侧目录和知识自测均使用 A1–F2 课号。新课链接形如 `#course-A3`，在实验室可按完整实验名称进入对应课程的操作区。原八个实验的独立地址和预备课仍可访问。
 
-课件由 `course-outline.js` 的 73 个小节、`course-notes.js` 的教学内容及测验、`course-demos.js` 的交互演示组成。离线材料位于 `dist/practice/`。下载并解压 `radar-practice.zip` 后，从 `python radar_course.py selftest` 开始，毕业项目用 `python cart_project.py selftest` 检查多通道回放。实测选修使用独立采集记录与尺量参考。
+## 编辑与构建
 
-## 教程阅读交互（v1.1）
+维护源在 `src/` 和 `practice/`。直接打开 `dist/index.html` 即可学习。发布和测试使用同一份静态输出。
 
-课程主线采用每小节一句结论，原始解释放在“深入理解”折叠区。虚线术语按钮可通过鼠标、触摸或键盘打开释义，弹窗支持 Esc 关闭并将焦点返回原按钮。公式下方可展开符号含义、单位、常量、约定、适用条件及代入示例。
+| 修改内容 | 维护位置 |
+| --- | --- |
+| 某一课的全部教材 | 如 `src/content/A/A3.json`，一课一文件，按阶段归档。小节的 `summary` 用于速读，`question` 与 `paragraphs` 用于精读。 |
+| 算例、实验、测验 | 同一课的 `exampleSteps`、`experiment`、`exercise`、`choiceFeedback`。关联实验时在 `labs` 填写实验 ID。 |
+| 八个独立实验 | `src/content/labs/` 保存导读，`src/labs/` 分别维护参数、图表、各领域计算、页面与控件。 |
+| 随课演示与信号模型 | `src/demos/` 按主题拆分，`src/simulation/` 保存复数采样与处理模型。 |
+| 目录、折叠阅读与路由 | `src/reader/` 和 `src/app/`。八课预备教材在 `src/primers/`，样式在 `src/styles/`。 |
+| 离线实验 | `practice/` 保存入口、实验手册与对照程序，Python 实现按主题分在 `practice/radar_labs/`。 |
 
-`dist/teaching-data.js` 维护术语词典、主线摘要和各课公式符号表；`dist/teaching.js` 负责安全文本标注及分层阅读渲染。每段首次出现的已收录术语会标记；课程无需按顺序阅读，也不依赖用户此前是否见过术语。补充公式的符号说明放在对应小节。
+在项目根目录用 Python 3.8+ 构建，用 Node.js 运行前端测试。两者均使用标准库。Windows 可将 `python` 换为 `py -3`。
 
-运行 `node --test tests/*.test.cjs` 检查物理模型、八节课程渲染、公式元数据完整性以及术语别名和内容转义。
+```sh
+python scripts/build.py
+node --test tests/*.test.cjs
+python scripts/build.py --check
+```
 
-纯前端静态项目，无框架、无依赖、无后端 API。核心功能离线可用，拓展资料为官方外链。直接打开 `dist/index.html` 即可使用；推荐用本地服务器以获得稳定的浏览器存储行为。
+构建器按课号生成独立静态课件，按顺序组合脚本与样式，同时生成可下载的离线实验 ZIP。更新源文件后重新构建并一并提交静态产物。`--check` 只读核对源码、静态文件和练习包。
 
 ## 启动
 
@@ -55,4 +66,3 @@
 每课实验链接直接定位对应模块，刷新及前进后退保留模块地址。切换模块保留本次参数，刷新恢复默认值。支持重置、更换噪声样本（适用模块）和下载 JSON 数据，全链路下载包含 I/Q 数据立方体。
 
 左侧导航采用独立滚动区域；低高度桌面与手机菜单均可访问最后一课。浏览器已验收第 7 课跳转 FMCW、滑块联动、刷新定位、实验重置、低信噪比未检出、1100×480 侧栏滚动和 390×520 手机菜单。
-

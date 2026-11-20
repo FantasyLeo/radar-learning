@@ -4,6 +4,8 @@
 
 ## 第一次运行
 
+解压后保留两个入口脚本旁边的 `radar_labs/` 目录。想对照课程阅读代码时，A、B 阶段可从 `signal_experiments.py` 开始，C 阶段的读入、距离–速度处理与检测分别在 `recordings.py` 和 `detection.py`，D、E 阶段的阵列与体制练习在 `radar_design.py`。这些模块都位于 `radar_labs/` 内。两个项目共用 `numerics.py` 中的波形和信号计算，以及 `files.py` 中的文件读写约定。
+
 ```sh
 python radar_course.py selftest
 python radar_course.py all --out first-run

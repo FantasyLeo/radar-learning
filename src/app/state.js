@@ -1,0 +1,2 @@
+const $=s=>document.querySelector(s);let progress={done:[],best:0};try{const p=JSON.parse(localStorage.getItem('radar-lab-v1'));if(p&&Array.isArray(p.done))progress={done:[...new Set(p.done.filter(n=>Number.isInteger(n)&&n>=0&&n<8))],best:Math.max(0,Math.min(8,Number(p.best)||0))}}catch{}function save(){try{localStorage.setItem('radar-lab-v1',JSON.stringify(progress))}catch{$('.sidebar-bottom').textContent='浏览器未允许保存；本次进度仍可使用。'}}
+let quizIndex=0,answers=[],submitted=false;

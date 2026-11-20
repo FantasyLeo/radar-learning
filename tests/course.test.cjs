@@ -7,7 +7,8 @@ const vm = require('node:vm');
 const dist = path.join(__dirname, '../dist');
 const context = vm.createContext({
   document: {addEventListener() {}}, window: {addEventListener() {}},
-  flowHTML: () => '<div>信号流程</div>'
+  flowHTML: () => '<div>信号流程</div>',
+  pageTitle: (_, title) => '<h1>'+title+'</h1>'
 });
 const run = source => vm.runInContext(source, context);
 const index = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -18,7 +19,7 @@ for (const [,name] of index.matchAll(/<script src="([^"]+)"/g)) {
 test('all designed sections, demonstrations, knowledge checks and downloads have working lesson routes', () => {
   const ids = run('Course.ids');
   assert.equal(ids.length,24);
-  assert.equal(run('Course.ids.reduce((sum,id) => sum + courseOutline[id].sections.length, 0)'),73);
+  assert.equal(run('Course.ids.reduce((sum,id) => sum + CourseCatalog[id].sections.length, 0)'),73);
   for (const id of ids) {
     const html = run(`Course.lesson('${id}')`);
     assert.ok(!html.includes('undefined'),id);
@@ -31,6 +32,25 @@ test('all designed sections, demonstrations, knowledge checks and downloads have
     for (const [,file] of html.matchAll(/href="(practice\/[^"]+)"/g)) {
       assert.ok(fs.existsSync(path.join(dist,file)),file);
     }
+  }
+});
+
+test('every subsection has a closed reading and every lesson has a worked example, experiment and independent solution', () => {
+  for (const id of run('Course.ids')) {
+    const lesson = run(`CourseCatalog.${id}`);
+    const html = run(`Course.lesson('${id}')`);
+    assert.equal((html.match(/class="book-panel theory-reading"/g)||[]).length,lesson.sections.length);
+    assert.doesNotMatch(html, /<details[^>]*\sopen\b/);
+    assert.ok(lesson.sections.every(s => s.question && s.paragraphs.length >= 2),id);
+    assert.ok(lesson.exercise.prompt && lesson.exercise.hint && lesson.exercise.steps.length >= 2,id);
+    assert.ok(lesson.exampleSteps.length >= 2 && lesson.experiment.steps.length >= 3 && lesson.experiment.diagnosis,id);
+    assert.ok(lesson.choiceFeedback.length === lesson.choices.length && lesson.choiceFeedback.every(Boolean),id);
+    assert.match(html,/核对分步解答/);
+  }
+  for (const {id} of run('Laboratory.definitions')) {
+    const html = run(`Laboratory.render('${id}', Course.labGuide('${id}'))`);
+    assert.match(html,/实验导读/);
+    assert.match(html,/读数不符合预期时/);
   }
 });
 

@@ -7,7 +7,8 @@ import struct
 import tempfile
 from pathlib import Path
 
-from radar_course import C, complex_noise, load_json, pulse, save_json, signed_bin, tone
+from radar_labs.files import load_json, save_json
+from radar_labs.numerics import C, complex_noise, pulse, signed_bin, tone
 
 
 # 模拟慢速小车上的点反射物。距离单位 m，靠近速度 m/s，方位角 °，最后一列为散射初相（周）。

@@ -1,0 +1,271 @@
+#sidebar {
+  height:100dvh;
+  overflow:hidden;
+  min-height:0}
+.brand {
+  flex-shrink:0}
+.sidebar-scroll {
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#bad1c8 transparent;
+  margin:10px -10px 0;
+  padding:0 10px 12px;
+  scrollbar-gutter:stable}
+.sidebar-scroll .nav-caption:first-child {
+  margin-top:22px}
+.sidebar-bottom {
+  flex-shrink:0;
+  margin-top:0;
+  padding-top:14px;
+  border-top:1px solid var(--line)}
+#chapters a {
+  white-space:normal}
+.experiment-tabs {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+  margin:0 0 18px}
+.experiment-tabs a {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:10px 11px;
+  color:#607b80;
+  font-size:11px;
+  background:white}
+.experiment-tabs a span {
+  font:10px monospace;
+  color:#9aaea8}
+.experiment-tabs a[aria-current=page] {
+  border-color:#65a990;
+  background:#e6f3ed;
+  color:#176e5d}
+.experiment-heading {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:11px;
+  margin:18px 0;
+  color:#91a29f}
+.experiment-heading a {
+  color:var(--green)}
+.experiment-grid {
+  align-items:start}
+.experiment-controls {
+  position:sticky;
+  top:18px}
+.experiment-controls .control {
+  margin:17px 0}
+.experiment-actions {
+  display:grid;
+  gap:8px;
+  margin-top:20px}
+.experiment-actions button {
+  width:100%}
+.experiment-metrics {
+  margin:0 0 18px;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.experiment-metrics .metric {
+  min-width:0}
+.experiment-metrics .metric b {
+  font-size:18px;
+  overflow-wrap:anywhere}
+.signal-chart {
+  margin:0 0 18px;
+  padding:19px;
+  background:#102e38;
+  border-radius:9px;
+  min-width:0}
+.signal-chart figcaption {
+  font-size:12px;
+  color:#c8e4de;
+  margin-bottom:12px}
+.signal-chart svg {
+  width:100%;
+  display:block;
+  height:auto}
+.chart-legend {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:10px;
+  color:#a5bfc4}
+.chart-legend span:before {
+  content:'';
+  width:12px;
+  height:3px;
+  display:inline-block;
+  background:var(--series);
+  vertical-align:middle;
+  margin-right:6px}
+.experiment-note {
+  font-size:12px;
+  line-height:1.9;
+  padding:16px;
+  background:#eef4f1;
+  border-radius:7px}
+.experiment-task {
+  margin-top:24px}
+.experiment-task p {
+  font-size:13px}
+.experiment-task .formula-card {
+  margin:12px 0}
+.detection-list {
+  font-size:12px;
+  overflow-wrap:anywhere}
+.distance-scene {
+  background:#eaf4ef;
+  padding:20px;
+  border:1px solid #d9e9df;
+  border-radius:9px;
+  margin-bottom:18px}
+.scene-labels,.scene-scale {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:#648575}
+.distance-track {
+  position:relative;
+  height:35px;
+  margin:12px 5px;
+  border-bottom:1px solid #9cbfad}
+.scene-radar,.scene-target {
+  position:absolute;
+  bottom:-5px;
+  width:10px;
+  height:10px;
+  background:#197a61;
+  border-radius:50%;
+  transform:translateX(-50%)}
+.scene-target {
+  background:#db9d48}
+.travelling-echo {
+  position:absolute;
+  bottom:5px;
+  left:0;
+  width:6px;
+  height:6px;
+  background:#2b9675;
+  border-radius:50%;
+  animation:travel var(--duration) linear infinite alternate}
+.scene-scale {
+  margin-top:7px}
+.distance-scene button {
+  font-size:10px;
+  padding:5px 10px;
+  margin-top:14px}
+.distance-scene small {
+  display:block;
+  font-size:10px;
+  color:#7b9386;
+  margin-top:8px}
+@keyframes travel {
+  from {
+  left:0}
+to {
+  left:var(--travel)}
+}
+.table-scroll {
+  overflow:auto;
+  margin-bottom:18px}
+.estimate-table {
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  font-size:12px}
+.estimate-table caption {
+  padding:12px;
+  text-align:left;
+  font-size:12px;
+  color:#59766b}
+.estimate-table th,.estimate-table td {
+  padding:11px;
+  border:1px solid var(--line);
+  text-align:left;
+  white-space:nowrap}
+.estimate-table th {
+  font-weight:500;
+  background:#f1f6f3}
+.pipeline-flow {
+  border-left:3px solid #599c83;
+  padding:13px 16px;
+  margin-bottom:18px;
+  background:#edf5f0;
+  font-size:12px;
+  line-height:2;
+  color:#57796b}
+#experiment-result {
+  min-width:0}
+#experiment-result[aria-busy=true] {
+  opacity:.65}
+@media(max-width:1100px) {
+  .experiment-controls {
+  position:static;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  order:-1}
+.experiment-controls .control {
+  margin:0}
+.experiment-actions {
+  grid-column:1/-1;
+  display:flex;
+  margin:0}
+.experiment-controls .empty-note {
+  grid-column:1/-1}
+.experiment-tabs {
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px) {
+  #sidebar {
+  padding-top:20px;
+  padding-bottom:12px}
+.sidebar-scroll .nav-caption {
+  margin-top:18px}
+.sidebar-bottom small {
+  display:none}
+.experiment-heading {
+  flex-direction:column}
+.experiment-controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:17px;
+  gap:16px}
+.experiment-controls .control label {
+  display:block}
+.experiment-controls output {
+  display:block}
+.experiment-actions {
+  flex-wrap:wrap;
+  gap:6px}
+.experiment-actions button {
+  width:auto;
+  flex:1 1 100px;
+  font-size:10px;
+  padding:8px}
+.signal-chart {
+  padding:12px}
+.experiment-tabs a {
+  font-size:10px;
+  padding:9px 7px;
+  gap:5px}
+.experiment-metrics {
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.experiment-metrics .metric b {
+  font-size:15px}
+}
+@media(max-height:550px) {
+  #sidebar {
+  padding-top:14px;
+  padding-bottom:10px}
+.brand {
+  font-size:16px}
+.sidebar-bottom {
+  font-size:10px}
+.sidebar-bottom small {
+  display:none}
+}

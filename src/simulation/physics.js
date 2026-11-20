@@ -1,0 +1,2 @@
+/* Educational analytic models; c rounded to 3e8 m/s. */
+(function(root){const c=3e8;const api={c,delay:r=>2*r/c,resolution:b=>c/(2*b),doppler:(v,fc)=>2*v*fc/c,alias:(f,prf)=>((f+prf/2)%prf+prf)%prf-prf/2,arrayPower:(theta,steer,n,d)=>{const p=2*Math.PI*d*(Math.sin(theta*Math.PI/180)-Math.sin(steer*Math.PI/180));let re=0,im=0;for(let k=0;k<n;k++){re+=Math.cos(k*p);im+=Math.sin(k*p)}return (re*re+im*im)/(n*n)}};root.Physics=api;if(typeof module!=='undefined')module.exports=api;})(globalThis);

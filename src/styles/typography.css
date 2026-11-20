@@ -1,0 +1,208 @@
+.term {
+  display:inline;
+  padding:0;
+  border:0;
+  border-bottom:1px dashed #519988;
+  border-radius:0;
+  background:transparent;
+  color:#176e5d;
+  font:inherit;
+  line-height:inherit;
+  cursor:pointer;
+  text-align:inherit}
+.term:hover {
+  background:#e6f2eb;
+  border-bottom-style:solid}
+.reading-help {
+  font-size:11px;
+  color:#7a8d91;
+  margin-bottom:20px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line)}
+.reading-help>span {
+  color:var(--green);
+  margin-right:9px}
+.formula-card {
+  border:1px solid #dceae2;
+  border-radius:8px;
+  background:#f5f9f6;
+  margin:24px 0}
+.formula-card>.formula {
+  border:0;
+  background:transparent;
+  margin:0;
+  padding:24px 20px 10px}
+.formula-card>.formula-reading {
+  font-size:12px;
+  text-align:center;
+  margin:0;
+  padding:0 20px 20px;
+  color:#51746a}
+.disclosure {
+  margin:14px 0;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#fff}
+.disclosure>summary {
+  padding:12px 16px;
+  font-size:12px;
+  cursor:pointer;
+  color:#44766b;
+  line-height:1.7}
+.disclosure>summary:hover {
+  background:#f0f6f3}
+.disclosure>summary:focus-visible {
+  outline:3px solid #d59337;
+  outline-offset:3px}
+.disclosure[open]>summary {
+  border-bottom:1px solid var(--line)}
+.disclosure-hint {
+  float:right;
+  color:#93a69e;
+  font-size:10px}
+.disclosure-body {
+  padding:5px 18px 17px}
+.article .disclosure-body p {
+  font-size:13px}
+.formula-details {
+  margin:0;
+  border:0;
+  border-top:1px solid #dceae2;
+  border-radius:0 0 8px 8px}
+.formula-context {
+  border-top:1px solid var(--line);
+  padding-top:15px;
+  font-size:12px}
+.formula-context b {
+  font-weight:600;
+  color:#496f61}
+.symbol-list {
+  margin:8px 0 16px}
+.symbol-row {
+  padding:12px 0;
+  border-bottom:1px solid #edf1ed}
+.symbol-row:last-child {
+  border:0}
+.symbol-row dt {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  font-size:12px;
+  color:#375c52}
+.symbol {
+  font-family:Georgia,"Microsoft YaHei",serif;
+  font-size:17px;
+  min-width:65px}
+.symbol-row dd {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin:5px 0 0;
+  font-size:12px;
+  color:#71847b;
+  line-height:1.85}
+.unit {
+  flex:0 0 100px;
+  font-size:10px;
+  color:#7d8f86}
+.lesson-section {
+  margin:28px 0}
+.article .lesson-section h2 {
+  margin:0 0 10px;
+  font-size:18px;
+  scroll-margin-top:24px}
+.section-takeaway {
+  margin-top:0}
+.section-details {
+  border:0;
+  border-left:2px solid #dde9e4;
+  border-radius:0}
+.section-details>summary {
+  padding:7px 13px;
+  color:#7b9188;
+  font-size:11px}
+.section-details[open] {
+  background:#f8faf9}
+.section-details .disclosure-body {
+  padding-left:14px}
+.boundary-details {
+  background:#fdfaf5;
+  border-color:#eee4d7}
+.boundary-details>summary {
+  color:#927249}
+.small-formula {
+  font-size:16px;
+  line-height:1.9}
+.term-dialog {
+  border:1px solid #dce7e1;
+  border-radius:14px;
+  padding:26px 28px;
+  width:min(480px,calc(100vw - 32px));
+  max-height:calc(100dvh - 40px);
+  overflow:auto;
+  color:var(--ink);
+  box-shadow:0 20px 80px #0c2b3230}
+.term-dialog::backdrop {
+  background:#0a263d66;
+  backdrop-filter:blur(2px)}
+.term-dialog-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between}
+.term-dialog h2 {
+  font-size:23px;
+  margin:17px 0 3px}
+.term-close {
+  border:0;
+  background:#f0f5f2;
+  border-radius:50%;
+  width:32px;
+  height:32px;
+  font-size:22px;
+  color:#657c71;
+  line-height:1}
+.term-dialog p {
+  font-size:14px;
+  line-height:1.9}
+.term-dialog .term-english {
+  font-size:11px;
+  color:#81968c;
+  margin:0 0 20px}
+.term-example {
+  padding:15px 18px;
+  background:#edf5f0;
+  border-radius:7px;
+  margin-top:20px}
+.term-example b {
+  font-size:11px;
+  color:#4c7c64}
+.term-example p {
+  font-size:13px;
+  margin:5px 0 0}
+.term-dialog .term-footnote {
+  font-size:10px;
+  color:#99a89f;
+  margin-top:17px}
+@media(max-width:720px) {
+  .symbol-row dd {
+  display:block}
+.unit {
+  display:block;
+  margin-bottom:4px}
+.symbol-row dt {
+  flex-wrap:wrap;
+  gap:6px 13px}
+.disclosure-body {
+  padding-left:13px;
+  padding-right:13px}
+.disclosure-hint {
+  display:none}
+.formula-card>.formula {
+  font-size:18px;
+  line-height:1.9;
+  padding:18px 12px 10px}
+.term-dialog {
+  padding:20px}
+.article .lesson-section h2 {
+  font-size:16px}
+}

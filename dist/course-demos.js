@@ -1,7 +1,5 @@
-/* Course demonstrations. All synthetic examples run locally in the browser. */
 (() => {
-  'use strict'
-
+'use strict';
   const mint = '#94e6c2', gold = '#ffbd74', blue = '#a6ccff'
   const tau = Math.PI * 2
   const series = (count, callback) => Array.from({ length: count }, (_, index) => callback(index))
@@ -41,7 +39,6 @@
     })
   }
   function wave(f, n, fs, phase) { return tau * f * n / fs + phase * Math.PI / 180 }
-
   const iqView = {
     title: '从 I/Q 样本读频率',
     task: '保持频率，旋转初相，再将频率从正值拨到负值。观察谱峰和相位箭头分别怎样变化。',
@@ -97,7 +94,6 @@
       return result(distance+times,`往返时延 ${fmt(delay)} μs · 接收窗内回波时长 ${fmt(overlap)} μs / ${width} μs`,'传播速度取 3 × 10⁸ m/s。时间图放大了脉冲包络，振幅用于区分曲线。接收窗口宽 1.5 μs。')
     }
   }
-
   function cartData(p) {
     const bins=24,pulses=16
     const data = series(pulses,m=>series(bins,r=>{
@@ -180,7 +176,6 @@
       return result(beams+ratio,`和 ${fmt(obs.sum,3)} · 差 ${fmt(obs.diff,3)} · 比值 ${fmt(obs.ratio,3)} · ${estimate===undefined?'和通道过弱或比值超域，估角无效':`标定反查角 ${fmt(estimate)}°`}`,'两条左右偏置的高斯接收响应在同一时刻取样，归一化差值采用右减左。用理想状态下的角度–比值表线性反查；中心范围外或失配时，这个结果可能偏离尺量方位。')
     }
   }
-
   const dft={
     title:'手算四点 DFT',
     task:'把序列循环右移一个样本，看被选频点的实部和虚部如何变化，再对照幅度。',
@@ -234,8 +229,6 @@
       return result(chart({title:'解码后的有符号幅度谱',xUnit:'频率（Hz）',yUnit:'幅度（ADC 计数）',xMin:-16,xMax:16,yMin:0,yMax:Math.ceil(max[1]*1.05),lines:[{points:spec}],dots:[max]}),`前 8 字节 ${hex} · 首点 I = ${iq[0][0]}，Q = ${iq[0][1]} · 最高幅度谱线 ${max[0]} Hz`,'测试源为 +4 Hz 复音，每秒采 32 点。写入格式固定为小端有符号 16 位 I/Q，16 点共 64 字节。调整控件只改变读取方式。')
     }
   }
-
-
   const movingChirp={
     title:'运动小车的扫频间相位',
     task:'停车时先读出差拍频率，再沿远离方向缓慢加速。比较只看一次扫频与同时观察一串扫频时的结果。',
@@ -314,4 +307,4 @@
     title:id=>byLesson[id]?.title,
     mount
   })
-})()
+})();

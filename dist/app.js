@@ -23,14 +23,14 @@ function render(){
   document.querySelectorAll('#main-nav a').forEach(a => a.classList.toggle('active', a.hash === '#'+nav));
   $('#crumb').textContent = ({overview:'学习概览',lesson:'实验预备课',course:'课程文档',workshops:'交互实验室',lab:'交互实验室',assessment:'知识自测',quiz:'综合自测',resources:'拓展资源'})[route] || '学习概览';
   const pages = {
-    course: () => Course.lesson(course.id), lesson: () => lesson(i), lab: () => Laboratory.render(labId),
+    course: () => Course.lesson(course.id), lesson: () => lesson(i), lab: () => Laboratory.render(labId, Course.labGuide(labId)),
     workshops: Course.workshops, assessment: Course.assessment, quiz, resources
   };
   $('#main').innerHTML = (Object.hasOwn(pages,route) ? pages[route] : Course.overview)();
   if (from) {
     const back = $('.experiment-heading a');
     back.href = '#course-'+from+'/practice';
-    back.textContent = '← 返回 '+from+' · '+courseOutline[from].title;
+    back.textContent = '← 返回 '+from+' · '+CourseCatalog[from].title;
   }
   if (course) Course.bindLesson(course.id, course.section);
   $('#sidebar').classList.remove('open');$('.menu-btn').setAttribute('aria-expanded','false');
@@ -44,7 +44,3 @@ function render(){
   if($('#reset'))$('#reset').onclick=()=>{if(confirm('清除本浏览器中的课程进度和测验记录？')){progress={done:[],best:0};answers=[];quizIndex=0;submitted=false;Course.reset();save();render();$('#reset-status').textContent='学习记录已清除。'}};
 }
 $('.menu-btn').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('.menu-btn').setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#sidebar').classList.remove('open');$('.menu-btn').setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{if(innerWidth<=720&&!e.target.closest('#sidebar')&&!e.target.closest('.menu-btn')){$('#sidebar').classList.remove('open');$('.menu-btn').setAttribute('aria-expanded','false')}});window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()});render();
-
-
-
-

@@ -1,0 +1,15 @@
+.book-controls {display:flex;justify-content:flex-end;margin:.5rem 0}
+.book-controls button {font:inherit;font-size:.875rem;background:transparent;color:#17634f;border:0;padding:.4rem .1rem;text-decoration:underline;text-underline-offset:.2em}
+.book-panel {margin:.65rem 0;border-left:2px solid #b5d6c8;background:#f5f9f7;border-radius:0 .35rem .35rem 0}
+.book-panel>summary {cursor:pointer;color:#245f50;font-size:.9375rem;padding:.55rem .9rem;line-height:1.6}
+.book-panel>summary:focus-visible {outline:2px solid #ae7631;outline-offset:2px}
+.book-panel[open]>summary {font-weight:600}
+.book-body {padding:.1rem clamp(.9rem,3vw,1.5rem) .85rem;max-width:78ch}
+.book-body p,.article .book-body p,.book-body li {font-size:1rem;line-height:1.95;color:#344d53;overflow-wrap:anywhere}
+.book-body p {margin:.5rem 0 .8rem}
+.book-body ol {padding-left:1.5em;margin:.6rem 0}
+.book-body li {padding-left:.2em;margin:.5em 0}
+.book-body h4 {margin:1em 0 .25em;font-size:1rem}
+.book-body .book-panel {background:white}
+.book-body .guide-location {font-weight:600}
+.worked .book-panel {background:rgba(255,255,255,.65)}

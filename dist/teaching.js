@@ -2,7 +2,7 @@
 const Teaching = (() => {
   // Share one glossary between the course reader and the original lab primers.
   const knownTerms = new Set(glossary.flatMap(entry => entry[0].split('|')));
-  for (const note of Object.values(globalThis.CourseNotes || {})) {
+  for (const note of Object.values(globalThis.CourseCatalog || {})) {
     for (const [term, definition] of note.terms) {
       if (knownTerms.has(term)) continue;
       glossary.push([term, '', definition, note.example]);
@@ -67,4 +67,3 @@ const Teaching = (() => {
   window.addEventListener('hashchange',()=>document.getElementById('term-dialog')?.close());
   return {annotate, renderLesson, formula};
 })();
-
