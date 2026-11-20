@@ -1,19 +1,20 @@
 const complexToneNaming = {
   title: '来龙去脉 · 「复音」为什么有个「音」字？',
   paragraphs: [
-    '工程文档用 complex tone 描述复数表示的单频振荡。这里 tone 的语义和「纯音」相通，表示一个频率的振荡。电压和程序生成的样本也可以用 tone 描述。中文若直接写「复音」，容易让人先想到音乐里的多个音，所以应同时写明信号含义和英文原词。',
-    '复正弦信号（complex sinusoid）把模型本身说清楚。复数形式为 z(t) = A·exp[j(2πft + φ)]。A 是幅度，t 是时间（s），f 是频率（Hz），φ 是初相（rad），j 是虚数单位。I、Q 来自同一个角度的余弦和正弦。',
-    'A2 把控件上的「复音频率」读作「复正弦信号的频率 f」。「复」修饰信号，f 是有符号的实数。「旋转频率」描述这支 I/Q 箭头的转动，也可以描述机械转动，因此在这里用作图解。'
+    '想一想 440 Hz 的理想纯音，它的声压每秒振荡 440 次。信号处理中也会用 tone 描述这样的单频振荡，即使它只是一串数值。complex tone 里的 tone 说的是单频振荡，complex 说的是用复数表示它。本课把这样的信号简称为「复音」。',
+    '这个信号也叫复正弦信号（complex sinusoid），写成 z(t) = A·exp[j(2πft + φ)]。z(t) 是时刻 t（秒）的复数值，A 是振幅，f 是频率（Hz），φ 是初相（弧度）。j 是虚数单位，满足 j² = −1。exp 表示自然指数函数，2π 弧度是一整圈。括号内的角度决定箭头的朝向，实部 I 和虚部 Q 分别是箭头在横轴和纵轴上的投影。',
+    '所以「复音频率」要读成「复音的频率」。其中「复」修饰整个信号，频率 f 仍是一个实数。如果省掉「音」，读成「复频率」，「复」就修饰了「频率」。这个一字之差引出了下面的术语辨析。'
   ],
   links: [
     ['MathWorks · complex sinusoid 的表达式与 Frequency 参数','https://www.mathworks.com/help/dsp/ref/sinewave.html'],
     ['MathWorks · complex tone 的工程用法','https://www.mathworks.com/help/soc/ug/repeated-waveform-transmitter.html']
   ],
   detail: {
-    title: '寻踪 · 「复频率」在信号与系统里是什么意思？',
+    title: '寻踪 · 为什么不能把「复音频率」简称为「复频率」？',
     paragraphs: [
-      '拉普拉斯变换使用复变量 s = σ + jω。观察指数模式 e^(st) 时，实部 σ 对应幅度的指数增长或衰减，虚部的系数 ω 是角频率，单位 rad/s。',
-      'A2 的箭头长度固定，幅度的指数变化率为零。滑块设置的是有符号的 f，单位 Hz。它和角频率的关系是 ω = 2πf。'
+      '想象两支箭头都每秒逆时针转 125 圈，一支长度固定，另一支每转一圈就缩短一半。两者的旋转频率都是 +125 Hz。要区分这两种运动，还需要描述箭头长度随时间怎样变化。',
+      '在拉普拉斯变换中，「复频率」（complex frequency）指 s = σ + jω。对形如 exp(st) 的信号，实部 σ 表示振幅的指数变化率（单位 s⁻¹），正值对应增长，负值对应衰减。虚部 ω 是角频率（弧度/秒），与每秒圈数的关系为 ω = 2πf。上面两支箭头的 ω 相同，第一支的 σ 为零，第二支的 σ 小于零。',
+      '回到实验，箭头的长度固定。输入 +125 Hz 给出的就是 f。用复频率来描述同一运动时，对应的是 σ = 0、ω = 250π 弧度/秒。'
     ],
     links: [['MIT《信号、系统与推断》 · 复变量 s','https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/4599f6cff8a3890477f4c4986db032a2_MIT6_011S10_chap02.pdf']]
   }
@@ -23,7 +24,7 @@ const conceptNotes = [
   {
     labels: '复音频率',
     english: 'Frequency of a complex sinusoid',
-    definition: 'A2 的控件名，指复正弦信号的频率 f，单位 Hz。在 I/Q 平面上，它表示相位每秒变化多少圈。本课约定正值逆时针，负值顺时针，0 Hz 表示相位保持固定。',
+    definition: '把「复音频率」读作「复音的频率」。这里的「复音」指用复数表示的单频振荡，也叫复正弦信号。它的频率 f 以赫兹（Hz）计。在横轴为 I、纵轴为 Q 的图上，|f| 表示箭头每秒转多少圈。按本课约定，正值对应逆时针，负值对应顺时针，0 Hz 时箭头保持原来的朝向。',
     example: '+125 Hz 时每 8 ms 逆时针转一圈。每隔 1 ms 取样，两个相邻样本的相位相差 45°。',
     deeper: complexToneNaming
   },
