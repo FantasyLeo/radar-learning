@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>图表浮层布局回归检查</title>
+<pre id="log" role="status">正在检查…</pre>
+<iframe id="course" title="课件测试窗口" style="height:700px;border:0"></iframe>
+<script type="module">
+// Serve the repository root over HTTP, then open tests/chart-readings.html.
+const frame = document.getElementById('course');
+const log = document.getElementById('log');
+const check = (ok, message) => { if (!ok) throw Error(message); };
+async function test(width, route, selector) {
+  frame.style.width = width+'px';
+  const loaded = new Promise(resolve => frame.addEventListener('load',resolve,{once:true}));
+  frame.src = '../dist/index.html?width='+width+'&case='+encodeURIComponent(route)+'#'+route;
+  await loaded;
+  const doc = frame.contentDocument, win = frame.contentWindow;
+  const target = doc.querySelector(selector);
+  check(target,route+' 缺少测试图');
+  const svg = target.closest('svg');
+  svg.scrollIntoView({block:'center'});
+  await new Promise(resolve => win.requestAnimationFrame(()=>win.requestAnimationFrame(resolve)));
+  const layout = () => Array.from(doc.querySelectorAll('figure'),fig=>{
+    const r = fig.getBoundingClientRect();
+    return [r.left,r.top,r.width,r.height];
+  });
+  const before = JSON.stringify(layout());
+  const r = target.getBoundingClientRect();
+  const event = new win.PointerEvent('pointermove',{bubbles:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2});
+  target.dispatchEvent(event);
+  const tip = doc.querySelector('.plot-tooltip');
+  check(tip && !tip.hidden && tip.textContent,route+' 缺少读数');
+  check(win.getComputedStyle(tip).position==='fixed' && win.getComputedStyle(tip).pointerEvents==='none','浮层参与排版或拦截输入');
+  check(JSON.stringify(layout())===before,route+' 悬停改变布局');
+  const bounds = tip.getBoundingClientRect();
+  check(bounds.left>=0 && bounds.right<=win.innerWidth && bounds.top>=0 && bounds.bottom<=win.innerHeight,'浮层越界');
+  if (target.dataset.demoReading) {
+    check(tip.textContent===target.dataset.demoReading,'样本读数不匹配');
+    target.dispatchEvent(new win.MouseEvent('click',{bubbles:true,clientX:event.clientX,clientY:event.clientY}));
+    check(doc.querySelector('[data-key="sample"]').value===target.dataset.demoValue,'点击未选定样本');
+  }
+  doc.dispatchEvent(new win.KeyboardEvent('keydown',{bubbles:true,key:'Escape'}));
+  check(tip.hidden,'Esc 未关闭浮层');
+  log.textContent += '\n通过 '+width+' px · '+route;
+}
+try {
+  for (const width of [375,1200]) {
+    await test(width,'course-A2/practice','rect[data-demo-key="sample"][data-demo-value="1"]');
+    await test(width,'course-C2/practice','.cd-figures figure:last-child svg');
+    await test(width,'lab-range','.signal-chart svg');
+  }
+  log.textContent += '\n全部通过';
+} catch (error) {
+  log.textContent += '\n失败 · '+error.message;
+  throw error;
+}
+</script>
+</html>

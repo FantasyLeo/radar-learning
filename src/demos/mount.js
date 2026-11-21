@@ -21,9 +21,8 @@
       return control.term ? `<div>${input}${Teaching.term(control.term,'术语说明')}</div>` : input
     }).join('')
     panel.innerHTML=`<h3>${definition.title}</h3>${definition.intro?.() || ''}<p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div>
-      ${id === 'A2' ? '<p class="cd-pointer" aria-hidden="true"></p>' : ''}<div class="cd-stage"></div>`
+      <div class="cd-stage"></div>`
     const stage=panel.querySelector('.cd-stage')
-    const pointer=panel.querySelector('.cd-pointer')
     let playing=false
     function updatePlayback(){
       const button=stage.querySelector('[data-play-echo]')
@@ -46,28 +45,17 @@
       if(output)output.textContent=`${state[key]} ${control.unit}`
       draw()
     }
-    if (pointer) {
-      stage.addEventListener('pointerover',event=>{
-        const point=event.target.closest('[data-demo-reading]')
-        if(point)pointer.textContent='指向预览 · '+point.dataset.demoReading
-      })
-      stage.addEventListener('pointerout',event=>{
-        if(event.target.closest('[data-demo-reading]'))pointer.textContent=''
-      })
-    }
     panel.addEventListener('input',event=>{
       const key=event.target.dataset.key
       if(!Object.hasOwn(state,key))return
-      if(pointer)pointer.textContent=''
       select(key,event.target.value)
     })
     panel.addEventListener('click',event=>{
       if(event.target.closest('[data-play-echo]')){playing=!playing;updatePlayback()}
       const point=event.target.closest('[data-demo-key]')
       if(point){
-        const {demoKey,demoValue,demoReading}=point.dataset
+        const {demoKey,demoValue}=point.dataset
         panel.querySelector(`input[data-key="${demoKey}"]`).value=demoValue
-        pointer.textContent='已选 · '+demoReading
         select(demoKey,demoValue)
       }
     })

@@ -3,12 +3,40 @@ const PlotReader = (() => {
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const cache = new WeakMap();
   const number = value => Number(value.toPrecision(6)).toString();
+  let tooltip;
+
+  function hideTooltip() {
+    if (tooltip) tooltip.hidden = true;
+  }
+
+  function showTooltip(event, description) {
+    if (!tooltip) {
+      tooltip = document.createElement('div');
+      tooltip.className = 'plot-tooltip';
+      // Keyboard readers get their values from the slider and the selection output.
+      tooltip.setAttribute('aria-hidden','true');
+      document.body.append(tooltip);
+    }
+    if (tooltip.textContent !== description) tooltip.textContent = description;
+    tooltip.hidden = false;
+    const margin = 8, gap = 14;
+    const {width,height} = tooltip.getBoundingClientRect();
+    const view = window.visualViewport;
+    const left = view?.offsetLeft || 0, top = view?.offsetTop || 0;
+    const right = left + (view?.width ?? document.documentElement.clientWidth);
+    const bottom = top + (view?.height ?? document.documentElement.clientHeight);
+    function place(cursor, size, start, end) {
+      const preferred = cursor + gap + size <= end - margin ? cursor + gap : cursor - gap - size;
+      return Math.max(start+margin,Math.min(preferred,end-margin-size));
+    }
+    tooltip.style.left = place(event.clientX,width,left,right)+'px';
+    tooltip.style.top = place(event.clientY,height,top,bottom)+'px';
+  }
 
   function controls(model) {
     const {series, xLabel, yLabel} = model;
     const options = series.map((row, i) => `<option value="${i}">${escape(row.name)}</option>`).join('');
     return `<div class="plot-reader"><script type="application/json">${JSON.stringify(model).replace(/</g,'\\u003c')}</script>
-      <output class="plot-value" aria-live="off">指向图中数据可读数，也可展开逐点查阅。</output>
       <details><summary>逐点查阅</summary>
         <label ${series.length === 1 ? 'hidden' : ''}>${model.zLabel ? escape(yLabel) : '数据系列'}<select data-series>${options}</select></label>
         <label>${escape(xLabel)} · 按方向键逐点查看<input data-point type="range" min="0" max="${series[0].points.length-1}" value="0"></label>
@@ -26,7 +54,6 @@ const PlotReader = (() => {
     const [x, y] = series.points[index];
     const value = y === null ? '无有效读数' : number(y);
     const description = `${series.name} · ${model.xLabel} ${number(x)} · ${model.zLabel || model.yLabel} ${value}`;
-    reader.querySelector('.plot-value').textContent = description;
     if (committed) {
       reader.querySelector('[data-series]').value = row;
       const input = reader.querySelector('[data-point]');
@@ -48,17 +75,23 @@ const PlotReader = (() => {
     marker.setAttribute('visibility',vertical === null ? 'hidden' : 'visible');
     marker.setAttribute('cx', left + (x-xMin)/(xMax-xMin)*(right-left));
     marker.setAttribute('cy', bottom - (Math.max(yMin,Math.min(yMax,vertical))-yMin)/(yMax-yMin)*(bottom-top));
+    return description;
   }
 
   function pick(event) {
+    const point = event.target.closest?.('[data-demo-reading]');
+    if (point) {
+      showTooltip(event,point.dataset.demoReading);
+      return;
+    }
     const svg = event.target.closest?.('svg');
     const reader = svg?.closest('figure')?.querySelector('.plot-reader');
-    if (!reader) return;
+    if (!reader) return hideTooltip();
     const model = modelFor(reader), b = model.bounds;
     const transform = svg.getScreenCTM();
-    if (!transform) return;
+    if (!transform) return hideTooltip();
     const cursor = new DOMPoint(event.clientX,event.clientY).matrixTransform(transform.inverse());
-    if (cursor.x < b.left || cursor.x > b.right || cursor.y < b.top || cursor.y > b.bottom) return;
+    if (cursor.x < b.left || cursor.x > b.right || cursor.y < b.top || cursor.y > b.bottom) return hideTooltip();
     const x = b.xMin + (cursor.x-b.left)/(b.right-b.left)*(b.xMax-b.xMin);
     const y = b.yMin + (b.bottom-cursor.y)/(b.bottom-b.top)*(b.yMax-b.yMin);
     let best = Infinity, rowIndex = 0, pointIndex = 0;
@@ -75,7 +108,8 @@ const PlotReader = (() => {
         if (distance < best) { best=distance; rowIndex=row; pointIndex=index; }
       });
     });
-    if (Number.isFinite(best)) read(reader,rowIndex,pointIndex,event.type==='click');
+    if (Number.isFinite(best)) showTooltip(event,read(reader,rowIndex,pointIndex,event.type==='click'));
+    else hideTooltip();
   }
 
   function readControls(reader) {
@@ -84,8 +118,20 @@ const PlotReader = (() => {
     read(reader,row,Math.min(point,modelFor(reader).series[row].points.length-1),true);
   }
   document.addEventListener('pointermove',pick);
-  document.addEventListener('click',pick);
+  // Capture the tapped I/Q sample before the lesson redraws its SVG on selection.
+  document.addEventListener('click',pick,true);
+  document.addEventListener('pointerout',event=>{
+    const plot = event.target.closest?.('svg');
+    if (plot && !plot.contains(event.relatedTarget)) hideTooltip();
+  });
+  document.addEventListener('pointercancel',hideTooltip);
+  document.addEventListener('scroll',hideTooltip,true);
+  document.addEventListener('keydown',hideTooltip);
+  window.addEventListener('resize',hideTooltip);
+  window.addEventListener('blur',hideTooltip);
+  window.addEventListener('hashchange',hideTooltip);
   document.addEventListener('input',event => {
+    hideTooltip();
     const reader = event.target.closest('.plot-reader');
     if (reader) readControls(reader);
   });

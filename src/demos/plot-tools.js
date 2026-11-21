@@ -21,10 +21,10 @@
     const targets = inspect ? inspect.points.map(({x,y,value,reading},i,points) => {
       const data = `class="cd-pick" data-demo-key="${inspect.key}" data-demo-value="${value}" data-demo-reading="${reading}"`;
       if (!inspect.columns) return `<circle cx="${sx(x)}" cy="${sy(y)}" r="2" fill="#c6dbd6" opacity=".55"/>
-        <circle ${data} cx="${sx(x)}" cy="${sy(y)}" r="8"><title>${reading}</title></circle>`;
+        <circle ${data} cx="${sx(x)}" cy="${sy(y)}" r="8"/>`;
       const start = i === 0 ? left : sx((points[i-1].x + x)/2);
       const end = i === points.length - 1 ? right : sx((points[i+1].x + x)/2);
-      return `<rect ${data} x="${start}" y="${top}" width="${end-start}" height="${bottom-top}"><title>${reading}</title></rect>`;
+      return `<rect ${data} x="${start}" y="${top}" width="${end-start}" height="${bottom-top}"/>`;
     }).join('') : '';
     const readings = lines.map(({name,points}) => ({name:name || title,points}));
     if (dots.length && !heatRows && !inspect) readings.push({name:'标记点',points:dots});

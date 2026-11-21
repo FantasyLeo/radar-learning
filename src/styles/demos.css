@@ -30,7 +30,13 @@
 .course-demo figcaption .term {margin-left:.45rem;color:#c6f2df}
 .cd-pick {fill:transparent;cursor:crosshair}
 .cd-pick:hover {fill:#f9d39b;fill-opacity:.18}
-.cd-pointer {min-height:1.7em;margin:.6rem 0 -.55rem;color:#244f45;font-weight:600;font-size:.875rem}
+.plot-tooltip {
+  position:fixed;top:0;left:0;z-index:1000;pointer-events:none;
+  box-sizing:border-box;width:max-content;max-width:min(24rem,calc(100vw - 16px));
+  padding:.45rem .7rem;border:1px solid #70948b;border-radius:6px;
+  background:#123b3b;color:#f4fff9;box-shadow:0 3px 12px #102f3833;
+  font:.875rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
 .cd-readout span {display:block}
 .cd-data {margin-top:.75rem;color:#244f45}
 .cd-data summary {cursor:pointer;font-weight:600}
