@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>分数采样时延 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>分数采样时延</h1><p class="english" lang="en">Fractional-sample delay</p>
+<p class="intro">分数时延表示两个时间轴之间的平移含有非整数个采样间隔。延迟模型必须决定如何在已有离散样本之间估计波形。</p>
+<section class="example"><h2>算例与观察</h2><p>一个周期内只采四点的复正弦，相邻两个样本间的中点仍在单位圆上。把端点直接平均会得到模小于 1 的值。</p></section>
+<h2 id="半个采样间隔为何会改变幅度">半个采样间隔为何会改变幅度</h2>
+<p>设连续复音频率 f 为采样率 fₛ 的四分之一，相邻样本为 1 与 j。它们中间时刻的真实值是 exp(jπ/4)，模为 1。线性插值给出 (1+j)/2，相位仍是 45°，模却约为 0.707。直线连接两个端点会切过单位圆内部。频率越靠近采样上限，相邻相量夹角越大，这个误差越明显。</p>
+<h2 id="对照三种时延模型">对照三种时延模型</h2>
+<ul>
+<li><strong>整点舍入</strong>容易核对索引，但把传播时间量化为一个采样间隔的整数倍。最近邻舍入的时间误差上限为半个采样间隔。</li>
+<li><strong>连续模型求值</strong>适用于已知解析波形。先用 t−τ 计算包络，并检查它是否仍在发射脉冲支持区内。</li>
+<li><strong>带限插值</strong>以采样定理为依据。有限长度的插值核还会带来幅度和相位误差，记录两端需要说明延拓方式。</li>
+</ul>
+<p>检验实现可先输入常数，再输入上述四分之一采样率的复音。前者检查直流增益，后者可以区分相位是否正确与幅度是否准确。</p>
+<h2 id="区分理想时移与可实现的滤波器">区分理想时移与可实现的滤波器</h2>
+<p>理想延迟 d 个样本的频率响应为 exp(−jωd)，幅度处处为 1，相位斜率恒为 −d。当 d 含小数时，理想带限插值通常需要无限支撑的核。选取有限阶滤波器时，应在实际使用的通带内检查幅度偏差和群延迟误差。</p>
+<p><a href="https://www.mathworks.com/help/dsp/ug/design-of-fractional-delay-fir-filters.html">MathWorks 对分数延迟 FIR 的建模与误差分析</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#半个采样间隔为何会改变幅度">半个采样间隔为何会改变幅度</a></li>
+    <li><a href="#对照三种时延模型">对照三种时延模型</a></li>
+    <li><a href="#区分理想时移与可实现的滤波器">区分理想时移与可实现的滤波器</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="decibel.html">分贝</a>
+
+<a href="radar-cross-section.html">雷达散射截面</a>
+
+<a href="pulse-compression.html">脉冲压缩</a>
+
+<a href="matched-filter.html">匹配滤波</a>
+
+<a href="linear-chirp.html">线性调频</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

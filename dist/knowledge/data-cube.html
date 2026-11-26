@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>数据立方体 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">仿真与性能</p><h1>数据立方体</h1><p class="english" lang="en">Radar data cube</p>
+<p class="intro">数据立方体为多维采样中的每个索引指定物理轴。理解一个文件需要把逻辑坐标、内存步长和实际字节位置对应起来。</p>
+<section class="example"><h2>算例与观察</h2><p>两个数组都含 48 个复数，一个按 [4,3,4] 排列，另一个按 [3,4,4] 排列。即使求和结果相同，同一索引也可能落在不同的物理通道。</p></section>
+<h2 id="由三个下标算到文件字节偏移">由三个下标算到文件字节偏移</h2>
+<p>设存储顺序为 [脉冲 p, 通道 q, 快时间 n]，三轴长分别为 32、8、192，最后一维连续，编号均从零开始。第 (p,q,n) 个复样本的平坦下标为 (p×8+q)×192+n。若 I、Q 各为 16 位，且无文件头，(1,2,3) 的字节偏移为 ((1×8+2)×192+3)×4=7692。若有帧头，再加上载荷的实际起点。</p>
+<h2 id="用一个有方向的标记检查-reshape">用一个有方向的标记检查 reshape</h2>
+<p>创建全零数组，只在该位置写入 1+j。读回后固定 p=1、q=2，快时间切片应在 n=3 出现标记。固定 q=2、n=3，慢时间切片应在 p=1 出现。若轴被交换，总样本数和总能量仍然正确，标记的位置却会改变。文件中的交织顺序、内存数组形状和期望的 FFT 轴需要分别记录。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/phased/gs/radar-data-cube.html">MathWorks：快时间、空间和慢时间轴的定义</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#由三个下标算到文件字节偏移">由三个下标算到文件字节偏移</a></li>
+    <li><a href="#用一个有方向的标记检查-reshape">用一个有方向的标记检查 reshape</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="resolution.html">分辨能力</a>
+
+<a href="absolute-tolerance.html">绝对容差</a>
+
+<a href="throughput.html">吞吐量</a>
+
+<a href="signal-simulation.html">信号级仿真</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

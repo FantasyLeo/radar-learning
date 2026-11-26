@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>字节序 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">采样数据与统计</p><h1>字节序</h1><p class="english" lang="en">Byte order · endianness</p>
+<p class="intro">字节序规定一个多字节字段在文件或链路上先放哪个字节。解释二进制读数还要独立确定字段宽度、符号、打包方式及通道次序。</p>
+<section class="example"><h2>算例与观察</h2><p>读到字节 01 02，按大端无符号整数得到 258，按小端得到 513。这两个值都合法，要靠格式约定或已知输入来判别。</p></section>
+<h2 id="用四个字节同时检验端序符号和通道顺序">用四个字节同时检验端序、符号和通道顺序</h2>
+<p>设一个复数由两个有符号 16 位整数构成，顺序为 I 后 Q，文件按小端连续存储，无头部或填充。读取十六进制字节 E8 03 18 FC，第一对给出 I=1000。第二对作为无符号数是 64536，最高位为 1，按补码减去 65536 得到 Q=−1000。首个相量应指向第四象限。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> struct
+</span></span><span style="display:flex;"><span>sample <span style="color:#f92672">=</span> bytes<span style="color:#f92672">.</span>fromhex(<span style="color:#e6db74">&#34;e8 03 18 fc&#34;</span>)
+</span></span><span style="display:flex;"><span>print(struct<span style="color:#f92672">.</span>unpack(<span style="color:#e6db74">&#34;&lt;hh&#34;</span>, sample))   <span style="color:#75715e"># (1000, -1000)</span>
+</span></span><span style="display:flex;"><span>print(struct<span style="color:#f92672">.</span>unpack(<span style="color:#e6db74">&#34;&gt;hh&#34;</span>, sample))   <span style="color:#75715e"># (-6141, 6396)</span>
+</span></span></code></pre></div><h2 id="从一个样本扩展到一帧">从一个样本扩展到一帧</h2>
+<p>在上述格式下，每个复样本占 4 字节。一个 384 字节的纯载荷可包含 96 个复数。若文件带 16 字节帧头，要先扣除帧头再检查整除关系。整除只验证了长度相容；交换 I/Q 后长度仍正确，应同时检查已知测试相量的象限和序列方向。显式写入端序还能避免程序跟随主机本地格式。<a href="https://docs.python.org/3/library/struct.html#byte-order-size-and-alignment">Python struct 的端序、长度和对齐规则</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#用四个字节同时检验端序符号和通道顺序">用四个字节同时检验端序、符号和通道顺序</a></li>
+    <li><a href="#从一个样本扩展到一帧">从一个样本扩展到一帧</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="ca-cfar.html">单元平均恒虚警</a>
+
+<a href="roc.html">接收机工作特性曲线</a>
+
+<a href="rmse.html">均方根误差</a>
+
+<a href="fast-time.html">快时间</a>
+
+<a href="slow-time.html">慢时间</a>
+
+<a href="coherent-integration.html">相干积累</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

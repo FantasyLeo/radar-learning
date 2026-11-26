@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>包络 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>包络</h1><p class="english" lang="en">Amplitude envelope</p>
+<p class="intro">瞬时幅度是在一个时刻取复信号的模。包络是这些幅度随时间形成的曲线，用来观察信号强弱和脉冲边缘。</p>
+<section class="example"><h2>算例与观察</h2><p>同一信号先后读到两个 I/Q 样本 (3,4) 和 (0,5)。两个时刻投影与相位不同，瞬时幅度都为 5。</p></section>
+<h2 id="从-iq-求瞬时幅度">从 I/Q 求瞬时幅度</h2>
+<p>令 $z(t)=I(t)+jQ(t)$，其中 $t$ 为时间，$j$ 为虚数单位。复基带信号 $z(t)$ 也称为复包络。它包含相位信息。对应的实值幅度包络为 $A(t)=|z(t)|=\sqrt{I(t)^2+Q(t)^2}$，单位与 I、Q 相同。按时间画 $A(t)$，可看出信号何时出现和消失。</p>
+<h2 id="恒幅时也可以变频">恒幅时也可以变频</h2>
+<p>令 $z(t)=2\exp(j2\pi\cdot 50t)$，$t$ 用秒。在 5 ms 处，I 为零、Q 为 2，包络仍为 2。若相位的转速随时间变化，例如线性扫频，仍可令包络保持 2。幅度由箭头长度给出，<a href="instantaneous-frequency.html">瞬时频率</a>由箭头方向的变化率给出。</p>
+<h2 id="只有一路实数波形时">只有一路实数波形时</h2>
+<p>若只有实信号 $x(t)$，直接取绝对值会把每次过零都变成包络上的零点。对于适合用单分量模型描述的实信号，可用希尔伯特变换构造解析信号，再取复数模。对于多分量记录，分量相加会影响合成包络。若要读单个分量的强弱，应先考虑是否需要滤出它。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html">SciPy 手册：解析信号及其幅度包络</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从-iq-求瞬时幅度">从 I/Q 求瞬时幅度</a></li>
+    <li><a href="#恒幅时也可以变频">恒幅时也可以变频</a></li>
+    <li><a href="#只有一路实数波形时">只有一路实数波形时</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

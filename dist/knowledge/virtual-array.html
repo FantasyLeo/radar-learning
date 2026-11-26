@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>虚拟阵列 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">阵列与通道</p><h1>虚拟阵列</h1><p class="english" lang="en">Virtual array · virtual element</p>
+<p class="intro">虚拟阵列用一组等效坐标表示可分离的收发组合。相同等效位置具有相同的理想空间相位，因此可用重复坐标检验模型与测量的一致性。</p>
+<section class="example"><h2>算例与观察</h2><p>若两发射端的位置为 0、3 cm，两接收端为 0、1 cm，则四个坐标和为 0、1、3、4 cm。坐标之间存在空缺，不能直接假定均匀间距。</p></section>
+<h2 id="为什么收发坐标可以相加">为什么收发坐标可以相加</h2>
+<p>在一维远场模型下，设发射端坐标为 xₜ，接收端坐标为 xᵣ，θ 从法线量。相对于参考收发组合，传播相位变化与 (xₜ+xᵣ)sin θ 成比例。若每个发射贡献可在接收端分离，便可按 xₜ+xᵣ 给每个组合标一个等效坐标。资料若用收发中点标坐标，则相位系数也要配合双程约定。</p>
+<table>
+	<thead>
+			<tr>
+					<th>发射位置 (cm)</th>
+					<th>接收位置 (cm)</th>
+					<th>坐标和 (cm)</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>0</td>
+					<td>0</td>
+					<td>0</td>
+			</tr>
+			<tr>
+					<td>0</td>
+					<td>2</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>0</td>
+					<td>2</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>2</td>
+					<td>4</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="重复位置提供了怎样的检验">重复位置提供了怎样的检验</h2>
+<p>让静止反射板保持同一姿态，比较中间两个组合。理想校准条件下，它们相对于参考的空间相位相同；两者的复数比值可用来检查相对通道误差。直接把四个组合当成四个等间距位置会编造一个空间采样点。分时发射时，两次发射之间的运动还会增加时间相位，因此重复坐标的相位差也可能来自观测时刻不同。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/phased/ug/increasing-angular-resolution-with-mimo-radars.html">MathWorks：发射与接收组合的虚拟阵列模型</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#为什么收发坐标可以相加">为什么收发坐标可以相加</a></li>
+    <li><a href="#重复位置提供了怎样的检验">重复位置提供了怎样的检验</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="monopulse.html">单脉冲测角</a>
+
+<a href="steering-vector.html">导向矢量</a>
+
+<a href="dechirp.html">去斜</a>
+
+<a href="grating-lobes.html">栅瓣</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

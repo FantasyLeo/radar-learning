@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="directory"><div class="directory-head"><div><h1>知识库</h1><p class="english">{{ len site.RegularPages }} 个词条</p></div>
+<label hidden id="search-label">查找知识点<input type="search" placeholder="中文、英文或别名" id="search"></label></div>
+<p id="missing" hidden>未找到该词条，可在下方目录查找。</p>
+<div class="groups">
+{{ range $key, $subject := site.Params.subjects }}
+<section class="topic-group" id="group-{{ upper $key }}"><h2>{{ $subject }}</h2><ul>
+{{ range site.RegularPages.ByTitle }}{{ if eq (lower .Section) $key }}
+<li data-terms="{{ lower (delimit (slice $subject .Title .Params.english (delimit .Params.synonyms " ")) " ") }}"><a href="{{ .File.ContentBaseName }}.html">{{ .Title }}</a><small lang="en">{{ .Params.english }}</small></li>
+{{ end }}{{ end }}</ul></section>
+{{ end }}</div><p role="status" id="empty" hidden>没有匹配的知识点。</p></div>
+<script src="search.js"></script>
+{{ end }}

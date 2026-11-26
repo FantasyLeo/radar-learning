@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>傅里叶变换 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>傅里叶变换</h1><p class="english" lang="en">Fourier transform</p>
+<p class="intro">连续傅里叶变换给出信号对各个频率的复指数的投影。投影的幅值和相位分别描述该频率的贡献和相对于时间原点的方向。</p>
+<section class="example"><h2>算例与观察</h2><p>持续 2 ms、幅度 3 V 的矩形脉冲，其频谱在零频处为 0.006 V·s。这个读数等于电压对时间的积分。</p></section>
+<h2 id="用一段矩形脉冲读懂连续频谱">用一段矩形脉冲读懂连续频谱</h2>
+<p>设电压为 A 的脉冲以零时刻为中心，持续 T 秒，其余时间电压为零。把积分限制在 −T/2 到 T/2，正负时刻贡献的虚部互相抵消。积分得到</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mi>T</mi><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mo stretchy="false">(</mo><mi>f</mi><mi>T</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi></mrow><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>u</mi><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><mi>u</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">X(f)=AT\,\mathrm{sinc}(fT),\qquad \mathrm{sinc}(u)=\frac{\sin(\pi u)}{\pi u}.</annotation></semantics></math></span><p>在零频处取极限，X(0) 等于脉冲面积 AT，单位是 V·s。第一个正零点位于 1/T。保持 A 不变，把持续时间从 2 ms 延长到 4 ms，零频值翻倍，第一个正零点从 500 Hz 移到 250 Hz。可以先凭这两个读数判断图的频率轴和归一化是否正确。</p>
+<h2 id="时间原点留下什么痕迹">时间原点留下什么痕迹</h2>
+<p>把同一脉冲推迟 τ 秒，在积分中令新变量等于 t−τ，会多出因子 exp(−j2πfτ)。它的模恒为 1。若 τ 为 1 ms，250 Hz 处的相位额外减少 90°。比较两次测量的频谱时，先对齐采样起点，再解释相位差。离散记录的循环移动还有末端绕回的约定，见<a href="time-domain.html">时域</a>。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">SciPy：连续时间信号的傅里叶变换与频谱标度</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#用一段矩形脉冲读懂连续频谱">用一段矩形脉冲读懂连续频谱</a></li>
+    <li><a href="#时间原点留下什么痕迹">时间原点留下什么痕迹</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

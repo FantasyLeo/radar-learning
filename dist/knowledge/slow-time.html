@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>慢时间 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">采样数据与统计</p><h1>慢时间</h1><p class="english" lang="en">Slow time</p>
+<p class="intro">在一系列重复观测中固定相同的通道和采样位置，再按发射时刻排列读数，就得到慢时间序列。其采样间隔由相邻观测的时刻决定。</p>
+<section class="example"><h2>算例与观察</h2><p>每 4 ms 取同一距离格的一次复数读数，慢时间采样率为 250 Hz。一次发射内部采了多少点，不改变这个间隔。</p></section>
+<h2 id="从发射编号换算成相位步进">从发射编号换算成相位步进</h2>
+<p>设相邻发射间隔为 Tᵣ，固定一个距离格和一个接收通道。若每次采到同一稳定反射体，慢时间序列可写为 z[m]=A exp(j2πfᴅmTᵣ+jφ₀)，m 是发射编号。重复频率为 160 Hz 时，+20 Hz 成分每次前进 45°；连续 32 次共覆盖 DFT 意义上的 0.2 s，该成分落在第 4 格。平均幅度会抹去转向，运算应保留每次的复数值。</p>
+<h2 id="一次漏帧会在谱上留下什么">一次漏帧会在谱上留下什么</h2>
+<p>若第 9 次发射的数据丢失，直接挤紧其后的数组，相当于把一个 12.5 ms 的间隔写成 6.25 ms。在上述算例中，跨缺口的相位应前进 90°。先从发射序号或时间戳找出缺口，再决定采用缺测模型、保留空位加权处理，或分段分析。填零会引入一个观测窗缺口，报告中应保留该信息。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/phased/gs/radar-data-cube.html">MathWorks：快时间、空间和慢时间轴的定义</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从发射编号换算成相位步进">从发射编号换算成相位步进</a></li>
+    <li><a href="#一次漏帧会在谱上留下什么">一次漏帧会在谱上留下什么</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="ca-cfar.html">单元平均恒虚警</a>
+
+<a href="roc.html">接收机工作特性曲线</a>
+
+<a href="rmse.html">均方根误差</a>
+
+<a href="fast-time.html">快时间</a>
+
+<a href="coherent-integration.html">相干积累</a>
+
+<a href="byte-order.html">字节序</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

@@ -19,16 +19,23 @@ def fourier(p, out):
     spec = dft(seq)
     restored = dft(spec, inverse=True)
     k = p["k"]
+    frequency = signed_bin(k, 4)
+    bins = [(k, signed_bin(k, 4), v.real, v.imag, abs(v),
+             math.degrees(math.atan2(v.imag, v.real)) if abs(v) >= 1e-9 else None)
+            for k, v in enumerate(spec)]
     products = [x*tone(-k*n/4) for n, x in enumerate(seq)]
     out.values = {"频点编号":k, "复系数实部":spec[k].real, "复系数虚部":spec[k].imag,
                   "复系数的模":abs(spec[k]), "逆变换最大绝对误差":max(abs(a-b) for a,b in zip(restored,seq))}
     out.chart("有限长输入序列", "样本编号", "样本值", [("输入", enumerate(seq))])
-    out.chart("正变换幅度（无缩放）", "频点编号", "幅度",
-              [("幅度", enumerate(map(abs,spec)))], markers=[("当前频点",k,abs(spec[k]))])
+    out.chart("幅度谱（未缩放）", "频率（Hz）", "DFT 幅度", [],
+              markers=[("当前频点" if f == frequency else "幅度", f, magnitude)
+                       for _, f, _, _, magnitude, _ in bins])
+    out.chart("相位谱", "频率（Hz）", "频点相位（°）", [],
+              markers=[("当前频点" if f == frequency else "频点相位", f, phase)
+                       for _, f, _, _, _, phase in bins if phase is not None])
     out.table("samples", "输入、选中频点的逐项乘积与逆变换", ["n","x","term_I","term_Q","IDFT_I","IDFT_Q"],
               [(n,x,t.real,t.imag,r.real,r.imag) for n,(x,t,r) in enumerate(zip(seq,products,restored))])
-    out.table("spectrum", "四个有符号频点", ["k","frequency_Hz","DFT_I","DFT_Q","abs"],
-              [(k,signed_bin(k,4),v.real,v.imag,abs(v)) for k,v in enumerate(spec)])
+    out.table("spectrum", "四个有符号频点", ["k","frequency_Hz","DFT_I","DFT_Q","abs","phase_deg"], bins)
     out.notes.append("把 samples.csv 中 term_I 和 term_Q 分别求和，与选中频点的复系数核对。拓展用全谱逆变换重建输入，查看各行 IDFT_I、IDFT_Q 和报告的最大误差。")
 
 

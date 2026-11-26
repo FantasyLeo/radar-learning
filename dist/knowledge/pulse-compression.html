@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>脉冲压缩 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>脉冲压缩</h1><p class="english" lang="en">Pulse compression</p>
+<p class="intro">脉冲压缩利用已知调制波形的自相关，把分散在整个脉冲时长中的回波能量集中到较短的时延区间。峰宽和旁瓣共同决定其可读性。</p>
+<section class="example"><h2>算例与观察</h2><p>两个处理器显示相同高度的归一化峰，一条主瓣更窄，另一条远旁瓣更低。比较两者时需要记录峰宽判据及是否各自按峰值归一化。</p></section>
+<h2 id="从匹配滤波器到压缩峰">从匹配滤波器到压缩峰</h2>
+<p>设离散模板为 s[n]，长度 L；滤波器系数取 h[n]=s*[L−1−n]，星号表示共轭。理想点回波是模板的延迟副本，卷积输出便是平移后的自相关。以未缩放的模板为例，完全对齐时每一项都成为 |s[n]|²，峰值等于模板能量。若一张图在每次出图时都将最高点归一到 1，就只能从它读相对形状。</p>
+<h2 id="怎样解释带宽脉宽和采样率">怎样解释带宽、脉宽和采样率</h2>
+<p>取理想矩形包络线性调频脉冲，带宽 B=10 MHz、脉宽 T=10 μs，时宽带宽积 BT=100。自相关主峰到一侧首零点的时延尺度约为 1/B=0.1 μs，折合单基地距离约 15 m。主瓣两侧首零点之间的全宽约为这个数的两倍。写报告时应标明使用的是半宽、全宽还是半功率宽度。</p>
+<p>将采样率由 40 提到 80 MHz，距离网格由 3.75 变为 1.875 m，而由原波形带宽确定的尺度仍约为 15 m。用两份波形采样时，应在同一物理距离轴上比较峰宽。两个不等强反射点能否读出两个峰，还取决于弱峰相对强峰旁瓣的高度。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/signal/ug/radar-pulse-compression.html">MathWorks · 比较发射波形和匹配输出</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从匹配滤波器到压缩峰">从匹配滤波器到压缩峰</a></li>
+    <li><a href="#怎样解释带宽脉宽和采样率">怎样解释带宽、脉宽和采样率</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="decibel.html">分贝</a>
+
+<a href="fractional-delay.html">分数采样时延</a>
+
+<a href="radar-cross-section.html">雷达散射截面</a>
+
+<a href="matched-filter.html">匹配滤波</a>
+
+<a href="linear-chirp.html">线性调频</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

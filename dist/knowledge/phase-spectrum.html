@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>相位谱 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>相位谱</h1><p class="english" lang="en">Phase spectrum</p>
+<p class="intro">相位谱以频率为横轴，以傅里叶复系数的方向角为纵轴。它记录各频率成分相对于时间参考点的相位。</p>
+<section class="example"><h2>算例与观察</h2><p>实序列 [1,0,−1,0] 循环右移一格后，第 1 号 DFT 频点从 2 变为 −2j。模保持 2，相位从 0° 变为 −90°。</p></section>
+<h2 id="从复系数读相位">从复系数读相位</h2>
+<p>若 DFT 复系数 $X[k]=a+jb$，其中 $k$ 为频点编号，$j$ 为虚数单位，$a,b$ 分别为实部和虚部，那么 <a href="dft-magnitude.html">DFT 幅度</a>为 $\sqrt{a^2+b^2}$，相位为 $\operatorname{atan2}(b,a)$，通常用弧度或度表示。系数恰为零时没有方向角。系数接近零且可能由噪声或舍入误差主导时，通常将相位置空。</p>
+<h2 id="用相位谱识别循环时移">用相位谱识别循环时移</h2>
+<p>采用负指数正变换时，将 $N$ 点记录循环右移 $m$ 点，第 $k$ 个频点会乘以 $\exp(-j2\pi km/N)$。这个乘数的模为 1，相位随 $k$ 改变。以每秒 4 点采到的 [1,0,−1,0] 为例，右移一格后，+1 Hz 的相位减少 90°，−1 Hz 的相位增加 90°。两条谱线的幅度都保持 2，逆 DFT 使用完整复系数可重建两个不同的<a href="time-domain.html">时域</a>序列。</p>
+<h2 id="先确认横轴">先确认横轴</h2>
+<p>相位谱中的一个点取自整段观测在某个频率上的系数。瞬时相位曲线上的一个点取自某一时刻的复信号。时间零点、循环时移和记录的截断方式都会影响相位的解释。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 手册：DFT 系数、幅度谱和相位谱</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从复系数读相位">从复系数读相位</a></li>
+    <li><a href="#用相位谱识别循环时移">用相位谱识别循环时移</a></li>
+    <li><a href="#先确认横轴">先确认横轴</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

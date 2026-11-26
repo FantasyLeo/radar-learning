@@ -41,7 +41,9 @@ def verify_lesson(case,directory):
             compare_trace([r for r in edges if r["trace"]==name],"time_us","height",line["points"])
     elif id=="A3":
         trace(0,0,"samples","n","x")
-        trace(1,0,"spectrum","k","abs")
+        bins = sorted(csv_rows(directory,"spectrum"), key=lambda row:float(row["frequency_Hz"]))
+        compare_trace(bins,"frequency_Hz","abs",series[1][0]["points"])
+        compare_trace([row for row in bins if row["phase_deg"]],"frequency_Hz","phase_deg",series[2][0]["points"])
     elif id=="A4":
         trace(0,0,"spectrum","frequency_Hz","amplitude")
     elif id in ("A5","B3"):
@@ -87,6 +89,42 @@ def check_report(directory):
     return json.loads((directory/"summary.json").read_text(encoding="utf-8"))
 
 
+def verify_sweep(cases, directory):
+    samples = csv_rows(directory,"chirp_samples")
+    whole = csv_rows(directory,"chirp_spectrum")
+    cells = {}
+    for row in csv_rows(directory,"chirp_spectrogram"):
+        key = (int(row["window_samples"]), float(row["frequency_Hz"]))
+        cells.setdefault(key, []).append(row)
+    widths, peaks = {}, {}
+    for case in cases:
+        size = case["windowSize"]
+        envelope, instantaneous, spectrum, heat = (plot["series"] for plot in case["plots"])
+        compare_trace(samples,"time_ms","envelope",envelope[0]["points"])
+        frequency_points = instantaneous[0]["points"]
+        assert len(samples) == len(frequency_points)
+        for row, (time, frequency) in zip(samples, frequency_points):
+            close(float(row["time_ms"]), time)
+            if row["instantaneous_Hz"]:
+                close(float(row["instantaneous_Hz"]), frequency)
+            else:
+                assert frequency is None
+        compare_trace(whole,"frequency_Hz","amplitude",spectrum[0]["points"])
+        center = []
+        for row in heat:
+            freq = row["coordinate"]
+            compare_trace(cells[size,freq],"center_ms","normalized_power",row["points"])
+            time, power = row["points"][25]
+            assert time == 200
+            center.append((freq, power))
+        peak, power = max(center, key=lambda point:point[1])
+        assert peak == 0 and power > 0
+        widths[size] = sum(value >= 0.5*power for _, value in center)
+        peaks[size] = power
+    assert widths[17] > widths[97]
+    assert peaks[17] > peaks[97]
+
+
 def main():
     reference = subprocess.check_output(["node",str(ROOT/"tests"/"experiment-reference.cjs")],cwd=ROOT)
     cases = json.loads(reference)
@@ -96,6 +134,8 @@ def main():
             package.extractall(directory)
         run(directory,"radar_course.py","iq","--out","A2")
         assert (directory/"A2/iq_report.html").is_file()
+        run(directory,"radar_course.py","signals","--out","A4-sweep")
+        verify_sweep(cases["sweep"],directory/"A4-sweep")
         for case in cases["lessons"]:
             folder = directory/case["id"]
             args = [a for k,v in case["parameters"].items() for a in ("--set",f"{k}={v}")]

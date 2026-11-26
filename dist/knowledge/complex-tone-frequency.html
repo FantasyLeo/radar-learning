@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>复音频率 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>复音频率</h1><p class="english" lang="en">Frequency of a complex sinusoid</p>
+<p class="intro">复正弦的频率是相量每秒转过的有符号圈数。记录包含实部与虚部时，相邻样本的相位变化还保留了转向信息。</p>
+<section class="example"><h2>算例与观察</h2><p>一个相量每隔 2 ms 顺时针转 36°。在每步的真实转角介于 −180° 和 &#43;180° 的条件下，它的频率是 −50 Hz。</p></section>
+<p>复音是用复数表示的单频振荡，频率 f 是实数。它与拉普拉斯变量 s=σ+jω 有不同的量纲表达：σ 描述指数包络的增长或衰减率，ω=2πf 描述每秒转过的弧度。即使模长随时间衰减，转动速度仍可保持恒定。</p>
+<h2 id="从相邻复样本直接读一个频率">从相邻复样本直接读一个频率</h2>
+<p>若 z[n]=A exp[j(2πfn/fₛ+φ)] 且 A 恒定，则 z[n+1]z[n]* 的相角恰好消去初相 φ。用主值相角 Δφ（弧度）计算 f̂=fₛΔφ/(2π)。以 1000 Hz 采样，从 1 走到 (1+j)/√2 时，乘积相角为 π/4，得到 +125 Hz。</p>
+<h2 id="判断读数何时失去意义">判断读数何时失去意义</h2>
+<p>若某一个样本的模接近零，噪声可以大幅改变它的方向。对稳定单音可先累加多个相邻乘积，再取总和的相角。若把两种音调相加，相邻乘积还会产生随时间变化的交叉项，此时一个角度难以代表两个频率。若真实频率为 +625 Hz，主值算法会返回 −375 Hz；这是采样造成的等价，见<a href="aliasing.html">频率混叠</a>。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/soc/ug/repeated-waveform-transmitter.html">MathWorks · complex tone 的工程用法</a></li>
+<li><a href="https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/4599f6cff8a3890477f4c4986db032a2_MIT6_011S10_chap02.pdf">MIT《信号、系统与推断》 · 复变量 s</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从相邻复样本直接读一个频率">从相邻复样本直接读一个频率</a></li>
+    <li><a href="#判断读数何时失去意义">判断读数何时失去意义</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

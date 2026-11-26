@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>去斜 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">阵列与通道</p><h1>去斜</h1><p class="english" lang="en">Dechirping</p>
+<p class="intro">去斜将接收扫频与已知参考相乘，利用相位差消去共同的二次相位项。在两者斜率相同且时延固定的区间内，剩余相位近似线性。</p>
+<section class="example"><h2>算例与观察</h2><p>扫频斜率为 10¹² Hz/s 时，固定延迟 20 ns 给出 20 kHz 拍频。其正负取决于混频器对哪一路取共轭。</p></section>
+<h2 id="相位相减为什么产生稳定的拍频">相位相减为什么产生稳定的拍频</h2>
+<p>设基带参考相位 φ(t)=2πf₀t+πKt²，K 为扫频斜率，静止反射体产生固定延迟 τ。用参考乘以回波的共轭，在两段扫频重叠的时间内，相位差为</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>π</mi><mi>K</mi><mi>τ</mi><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub><mi>τ</mi><mo>−</mo><mi>π</mi><mi>K</mi><msup><mi>τ</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\phi(t)-\phi(t-\tau)=2\pi K\tau t+2\pi f_0\tau-\pi K\tau^2.</annotation></semantics></math></span><p>后两项对时间为常数。相位每秒增加的圈数为 Kτ，即拍频 fᵦ。采用回波乘以参考共轭时符号相反。检验正负频率应先记录混频顺序。<a href="https://www.mathworks.com/help/phased/ref/dechirp.html">MathWorks 的 dechirp 输入和混频约定</a></p>
+<h2 id="短记录中的峰应落在哪里">短记录中的峰应落在哪里</h2>
+<p>以斜率 10¹² Hz/s 照射 3 m 处的静止反射板，取光速 3×10⁸ m/s，往返时延为 20 ns，理论拍频为 20 kHz。若取重叠区中 50 μs 的有效记录，原始频格相隔 1/(50 μs)=20 kHz，理想复拍频在第一正频格。有效时长改为 40 μs，格距变为 25 kHz，同一延迟便偏离频格。读距离时应区分理论拍频、离散最高格和插值估计。运动物体另有频移，仅从单次扫频的一个拍频难以区分两种贡献。</p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#相位相减为什么产生稳定的拍频">相位相减为什么产生稳定的拍频</a></li>
+    <li><a href="#短记录中的峰应落在哪里">短记录中的峰应落在哪里</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="monopulse.html">单脉冲测角</a>
+
+<a href="steering-vector.html">导向矢量</a>
+
+<a href="virtual-array.html">虚拟阵列</a>
+
+<a href="grating-lobes.html">栅瓣</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

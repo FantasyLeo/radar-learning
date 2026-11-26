@@ -1,0 +1,115 @@
+{
+  "A1": [
+    "active-radar"
+  ],
+  "A2": [
+    "complex-sinusoid",
+    "complex-tone-frequency",
+    "dft-magnitude",
+    "frequency-bin",
+    "spectral-peak",
+    "downconversion",
+    "signal-envelope",
+    "time-domain",
+    "decibel"
+  ],
+  "A3": [
+    "dft",
+    "fourier-transform",
+    "frequency-bin",
+    "frequency-domain",
+    "phase-spectrum",
+    "power-spectral-density",
+    "time-domain"
+  ],
+  "A4": [
+    "aliasing",
+    "frequency-bin",
+    "hann-window",
+    "instantaneous-frequency",
+    "spectrogram",
+    "power-spectral-density"
+  ],
+  "A5": [
+    "cross-correlation",
+    "fourier-transform",
+    "matched-filter"
+  ],
+  "B1": [
+    "far-field"
+  ],
+  "B2": [
+    "decibel",
+    "radar-cross-section"
+  ],
+  "B3": [
+    "fractional-delay"
+  ],
+  "B4": [
+    "linear-chirp",
+    "matched-filter",
+    "pulse-compression"
+  ],
+  "C1": [
+    "byte-order",
+    "downconversion"
+  ],
+  "C2": [
+    "dft",
+    "fast-time",
+    "slow-time",
+    "coherent-integration"
+  ],
+  "C3": [
+    "power-spectral-density",
+    "decibel",
+    "roc"
+  ],
+  "C4": [
+    "ca-cfar"
+  ],
+  "C5": [
+    "spectral-peak",
+    "rmse",
+    "uncertainty"
+  ],
+  "D1": [
+    "grating-lobes",
+    "steering-vector"
+  ],
+  "D2": [
+    "monopulse",
+    "steering-vector"
+  ],
+  "D3": [
+    "dechirp"
+  ],
+  "D4": [
+    "grating-lobes",
+    "virtual-array"
+  ],
+  "E1": [
+    "resolution"
+  ],
+  "E2": [
+    "data-cube",
+    "throughput"
+  ],
+  "E3": [
+    "signal-simulation"
+  ],
+  "E4": [
+    "absolute-tolerance",
+    "throughput",
+    "uncertainty"
+  ],
+  "F1": [
+    "point-cloud",
+    "timestamp"
+  ],
+  "F2": [
+    "repeatability",
+    "timestamp",
+    "uncertainty"
+  ]
+}

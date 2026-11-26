@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>功率谱密度 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>功率谱密度</h1><p class="english" lang="en">Power spectral density</p>
+<p class="intro">功率谱密度描述单位频宽内的平均功率或均方值。若输入以伏特计，常用单位是 V²/Hz。对一个频带积分，可以估计该带内的均方电压。</p>
+<section class="example"><h2>算例与观察</h2><p>一段频宽为 100 Hz 的频带中，若单边电压谱密度近似为 0.002 V²/Hz，则该带均方电压约为 0.2 V²，均方根值约为 0.447 V。</p></section>
+<h2 id="从离散谱到带内均方值">从离散谱到带内均方值</h2>
+<p>取一段零均值记录 x[n]，采样率 fₛ，窗权重 w[n]。对加窗序列作未缩放 DFT 得到 Xw[k]。常见的双边周期图写为</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>w</mi></msub><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><mrow><msub><mi>f</mi><mi>s</mi></msub><munder><mo>∑</mo><mi>n</mi></munder><mi>w</mi><mo stretchy="false">[</mo><mi>n</mi><msup><mo stretchy="false">]</mo><mn>2</mn></msup></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">S[k]=\frac{|X_w[k]|^2}{f_s\sum_n w[n]^2}.</annotation></semantics></math></span><p>累加频带内各格 S[k] 再乘格距 Δf，可得到该带均方值估计。若输入为实信号，构造单边谱时将共轭成对的正负频率贡献合并，直流和偶数长度记录的奈奎斯特格分别只计一次。<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.periodogram.html">SciPy 对周期图 density、spectrum 和单双边标度的说明</a></p>
+<h2 id="用四个样本检验单位">用四个样本检验单位</h2>
+<p>取 fₛ=4 Hz、矩形窗、x=[1,0,−1,0] V。未缩放 DFT 在 ±1 Hz 的模都是 2，窗平方和为 4。两格的双边 PSD 各为 4/(4×4)=0.25 V²/Hz，格距为 1 Hz，积分得到 0.5 V²。直接把四个电压平方取平均也得到 0.5 V²。若只保留正频格，单边密度在该格应为 0.5 V²/Hz。</p>
+<h2 id="怎样比较两次噪声测量">怎样比较两次噪声测量</h2>
+<p>较长记录会改变格距，逐格功率随格宽变化。先把两份数据换成相同的密度标度，再在相同物理频带内积分。单次随机周期图的起伏可能很大，可比较多段谱的线性平均，并注明分段长度、重叠比例、窗及去均值方式。重叠段之间的估计一般相关。</p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从离散谱到带内均方值">从离散谱到带内均方值</a></li>
+    <li><a href="#用四个样本检验单位">用四个样本检验单位</a></li>
+    <li><a href="#怎样比较两次噪声测量">怎样比较两次噪声测量</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

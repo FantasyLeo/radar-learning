@@ -6,7 +6,7 @@
   const fmt = (v, places = 2) => Number(v.toFixed(places)).toString()
   const slider = (key, label, min, max, step, initial, unit = '') => ({ key, label, min, max, step, initial, unit })
   const menu = (key, label, entries, initial = entries[0][0]) => ({ key, label, entries, initial })
-  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, heatRows, square = false, captionHelp = ''}) {
+  function chart({title, xUnit, yUnit, xMin, xMax, yMin, yMax, lines = [], dots = [], extra = () => '', legend = '', inspect, heatRows, heatUnit = '线性幅度', square = false, captionHelp = ''}) {
     const top = 25, bottom = 133
     const left = square ? 133 : 46, right = square ? left + bottom - top : 329
     const sx = v => left + (v - xMin) / (xMax - xMin) * (right - left)
@@ -15,8 +15,15 @@
       const x = xMin + i * (xMax - xMin) / 4, y = yMin + i * (yMax - yMin) / 4
       return `<path class="cd-grid" d="M${sx(x)} ${top}V${bottom} M${left} ${sy(y)}H${right}"/><text x="${sx(x)}" y="${bottom + 13}" text-anchor="middle">${fmt(x)}</text><text x="${left-4}" y="${sy(y)+3}" text-anchor="end">${fmt(y)}</text>`
     }).join('')
-    const traces = lines.map(({points, color = mint, dashed = false}) => {
-      const path = points.map(([x,y], i) => `${i ? 'L' : 'M'}${sx(x).toFixed(2)} ${sy(y).toFixed(2)}`).join(' ')
+    const traces = lines.map(({points, color = mint, dashed = false, pointsOnly = false}) => {
+      if (pointsOnly) return points.map(([x,y]) => `<circle cx="${sx(x)}" cy="${sy(y)}" r="3" fill="${color}"/>`).join('')
+      let next = 'M'
+      const path = points.map(([x,y]) => {
+        if (y === null) {next = 'M'; return ''}
+        const point = `${next}${sx(x).toFixed(2)} ${sy(y).toFixed(2)}`
+        next = 'L'
+        return point
+      }).join(' ')
       return `<path fill="none" stroke="${color}" ${dashed ? 'stroke-dasharray="4 3"' : ''} stroke-width="1.6" d="${path}"/>`
     }).join('')
     const marks = dots.map(([x,y]) => `<circle cx="${sx(x)}" cy="${sy(y)}" r="3.8" fill="${gold}" stroke="#15363e"/>`).join('')
@@ -32,7 +39,7 @@
     if (dots.length && !heatRows && !inspect) readings.push({name:'标记点',points:dots});
     const reader = inspect ? '' : PlotReader.controls({
       xLabel:xUnit, yLabel:yUnit, series:heatRows || readings,
-      zLabel:heatRows ? '线性幅度' : undefined,
+      zLabel:heatRows ? heatUnit : undefined,
       bounds:{left,right,top,bottom,xMin,xMax,yMin,yMax}
     });
     return `<figure><figcaption>${title} ${captionHelp}</figcaption><svg class="cd-chart" viewBox="0 0 350 166" role="img" aria-label="${title}，横轴${xUnit}，纵轴${yUnit}"><text x="${left}" y="13">${yUnit}</text>${ticks}${extra(sx,sy)}${traces}${marks}${targets}<text x="${right}" y="163" text-anchor="end">${xUnit}</text></svg>${legend ? `<div class="cd-legend">${legend}</div>` : ''}${reader}</figure>`
@@ -40,7 +47,7 @@
   function result(figures, reading, note) {
     return `<div class="cd-figures">${figures}</div><div class="cd-readout" role="status">${reading}</div><div class="cd-note">${note}</div>`
   }
-  function spectrum(iq, fs, size, hann = false) {
+  function frequencyCoefficients(iq, fs, size, hann = false) {
     const window = iq.map((_, n) => hann ? .5 - .5 * Math.cos(tau * n / (iq.length - 1)) : 1)
     const scale = window.reduce((a,b) => a+b,0)
     return series(size, k => {
@@ -51,8 +58,15 @@
         real += window[n] * (i*c - q*s)
         imaginary += window[n] * (i*s + q*c)
       })
-      return [bin * fs / size, Math.hypot(real,imaginary)/scale]
+      return [bin * fs / size, real / scale, imaginary / scale]
     })
+  }
+  function spectrum(iq, fs, size, hann = false) {
+    return frequencyCoefficients(iq, fs, size, hann).map(([frequency, real, imaginary]) =>
+      [frequency, Math.hypot(real, imaginary)])
+  }
+  function spectralPhase(real, imaginary) {
+    return Math.hypot(real, imaginary) < 1e-9 ? null : Math.atan2(imaginary, real) * 180 / Math.PI
   }
   function wave(f, n, fs, phase) { return tau * f * n / fs + phase * Math.PI / 180 }
   const sampling = {
@@ -82,10 +96,10 @@
   }
   const iqView = {
     title: '从 I/Q 样本读频率',
-    task: '先保持 +125 Hz 与 0°，读第 0、1、2 个样本，再比较 −125 Hz 与初始相位 90° 两种变化。',
+    task: '先读 +125 Hz、初相 0° 的第 0、1、2 个样本。只把初相调到 90°，比较时域波形、包络、幅度谱和相位谱。',
     intro: () => `<p class="cd-intro">${Teaching.term('复音频率')}是${Teaching.term('复正弦信号')}（complex sinusoid）的频率 f。在 I/Q 图上可以读成箭头每秒转过的圈数。正值逆时针，负值顺时针。频谱把整段记录与各个${Teaching.term('频点')}比较，纵轴显示归一化的 ${Teaching.term('DFT 幅度')}。先读最高${Teaching.term('谱峰')}的频率和幅度。</p>`,
     controls: [
-      {...slider('f','复音频率',-400,400,25,125,'Hz'),term:'复音频率'},
+      slider('f','复音频率',-400,400,25,125,'Hz'),
       slider('phase','初始相位',-180,180,15,0,'°'),
       slider('sample','采样点',0,39,1,0,'号'),
       slider('bin','查看频点',-500,475,25,125,'Hz')
@@ -96,25 +110,33 @@
         const angle = wave(p.f, n, fs, p.phase);
         const i = Math.cos(angle), q = Math.sin(angle);
         const phase = ((p.phase + 360 * p.f * n / fs + 180) % 360 + 360) % 360 - 180;
-        return {n, time:n * 1000 / fs, i, q, phase};
+        return {n, time:n * 1000 / fs, i, q, phase, amplitude:Math.hypot(i,q)};
       });
       const iq = samples.map(({i,q}) => [i,q]);
-      const spec = spectrum(iq, fs, count);
+      const coefficients = frequencyCoefficients(iq, fs, count);
+      const spec = coefficients.map(([frequency, i, q]) => [frequency, Math.hypot(i,q)]);
+      const phases = coefficients.map(([frequency, i, q]) => [frequency, spectralPhase(i,q)]);
       const peak = spec.reduce((a,b) => a[1] >= b[1] ? a : b);
       const current = samples[p.sample];
       const bin = spec.find(([frequency]) => frequency === p.bin);
-      const sampleReading = s => `样本 ${s.n} · ${s.time} ms · I=${fmt(s.i,4)} · Q=${fmt(s.q,4)} · 相位 ${fmt(s.phase)}°`;
-      const binReading = ([frequency, amplitude]) => `频点 ${frequency} Hz · 幅度 ${fmt(amplitude,6)}`;
+      const selectedPhase = phases.find(([frequency]) => frequency === p.bin);
+      const phaseReading = phase => phase === null ? '相位无有效读数' : `相位 ${fmt(phase)}°`;
+      const sampleReading = s => `样本 ${s.n} · ${s.time} ms · I=${fmt(s.i,4)} · Q=${fmt(s.q,4)} · 模 ${fmt(s.amplitude,4)} · 瞬时相位 ${fmt(s.phase)}°`;
+      const binReading = ([frequency, amplitude], phase) => `频点 ${frequency} Hz · 幅度 ${fmt(amplitude,6)} · ${phaseReading(phase)}`;
+      const binInspection = {key:'bin',columns:true,points:spec.map((pair,index) => ({
+        x:pair[0], value:pair[0], reading:binReading(pair,phases[index][1])
+      }))};
 
       const time = chart({
-        title:'I/Q 随时间变化', xUnit:'时间（ms）', yUnit:'归一化振幅',
-        xMin:0, xMax:39, yMin:-1, yMax:1,
+        title:'I/Q 时域波形与包络', xUnit:'时间（ms）', yUnit:'归一化振幅',
+        xMin:0, xMax:39, yMin:-1.1, yMax:1.1,
         lines:[
           {points:samples.map(s => [s.time,s.i])},
-          {points:samples.map(s => [s.time,s.q]),color:gold}
+          {points:samples.map(s => [s.time,s.q]),color:gold},
+          {points:samples.map(s => [s.time,s.amplitude]),color:blue,dashed:true}
         ],
         dots:[[current.time,current.i],[current.time,current.q]],
-        legend:'绿线 I · 橙线 Q · 两个亮点标出同一采样时刻',
+        legend:'绿线 I · 橙线 Q · 蓝虚线为包络 |I + jQ|。',
         inspect:{key:'sample',columns:true,points:samples.map(s => ({
           x:s.time, value:s.n, reading:sampleReading(s)
         }))}
@@ -138,24 +160,30 @@
         inspect:{key:'sample',points:[...positions.values()]}
       });
       const freq = chart({
-        title:'DFT 归一化幅度', xUnit:'频率（Hz）', yUnit:'归一化幅度',
+        title:'幅度谱', xUnit:'基带频率（Hz）', yUnit:'归一化幅度',
         captionHelp:Teaching.term('DFT 幅度','幅度说明'),
         xMin:-500, xMax:500, yMin:0, yMax:1.05,
         lines:[{points:spec}],
         dots:[bin],
         extra:(x,y) => `<circle cx="${x(peak[0])}" cy="${y(peak[1])}" r="6" fill="none" stroke="#e6f4ef" stroke-width="1.5"/>`,
         legend:'白圈标出最高谱峰，橙点是当前选择。线条连接实际计算的频点。',
-        inspect:{key:'bin',columns:true,points:spec.map(pair => ({
-          x:pair[0], value:pair[0], reading:binReading(pair)
-        }))}
+        inspect:binInspection
       });
-      const readings = `<span>${sampleReading(current)}</span><span>选中${binReading(bin)}</span>
+      const phase = chart({
+        title:'相位谱', xUnit:'基带频率（Hz）', yUnit:'频点相位（°）',
+        xMin:-500, xMax:500, yMin:-180, yMax:180,
+        lines:[{points:phases.filter(([, angle]) => angle !== null),pointsOnly:true}],
+        dots:selectedPhase[1] === null ? [] : [selectedPhase],
+        legend:'只绘制有可读幅度的频点。相位按一整圈重复。',
+        inspect:binInspection
+      });
+      const readings = `<span>${sampleReading(current)}</span><span>选中${binReading(bin,selectedPhase[1])}</span>
         <span>最高谱峰 ${peak[0]} Hz · 幅度 ${fmt(peak[1],6)}</span>`;
-      const output = result(time+plane+freq,readings,'每隔 1 ms 取一个复样本，共 40 点。可点图选点，也可用滑块配合方向键。');
-      const sampleRows = samples.map(s => [s.n,s.time,fmt(s.i,6),fmt(s.q,6),fmt(s.phase)]);
-      const frequencyRows = spec.map(([frequency,amplitude]) => [frequency,fmt(amplitude,8)]);
-      return output + observationTable('查看采样点表',['编号','时间（ms）','I','Q','相位（°）'],sampleRows)
-        + observationTable('查看频点表',['频率（Hz）','归一化幅度'],frequencyRows);
+      const output = result(time+plane+freq+phase,readings,'每隔 1 ms 取一个复样本，共 40 点。可点图选点，也可用滑块配合方向键。');
+      const sampleRows = samples.map(s => [s.n,s.time,fmt(s.i,6),fmt(s.q,6),fmt(s.amplitude,6),fmt(s.phase)]);
+      const frequencyRows = spec.map(([frequency,amplitude],index) => [frequency,fmt(amplitude,8),phases[index][1] === null ? '—' : fmt(phases[index][1])]);
+      return output + observationTable('查看采样点表',['编号','时间（ms）','I','Q','幅度','瞬时相位（°）'],sampleRows)
+        + observationTable('查看频点表',['基带频率（Hz）','归一化幅度','频点相位（°）'],frequencyRows);
     }
   };
 
@@ -269,18 +297,97 @@
   }
   const dft={
     title:'手算四点 DFT',
-    task:'把序列循环右移一个样本，看被选频点的实部和虚部如何变化，再对照幅度。',
+    task:'把序列循环右移一个样本，并排比较时域样本、幅度谱和相位谱。',
     controls:[slider('shift','循环右移',0,3,1,0,'点'),slider('k','计算的频点编号',0,3,1,1)],
     draw(p){
       const base=[1,0,-1,0], samples=series(4,n=>base[(n-p.shift+4)%4])
       const terms=(n,k)=>[samples[n]*Math.cos(-tau*k*n/4),samples[n]*Math.sin(-tau*k*n/4)]
       const transform=series(4,k=>series(4,n=>terms(n,k)).reduce(([re,im],[a,b])=>[re+a,im+b],[0,0]))
-      const point=transform[p.k], powers=transform.map(([a,b],k)=>[k,Math.hypot(a,b)])
+      const point=transform[p.k]
+      const frequency = k => k < 2 ? k : k - 4
+      const powers = [2,3,0,1].map(k => [frequency(k),Math.hypot(...transform[k])])
+      const phases = [2,3,0,1].map(k => [frequency(k),spectralPhase(...transform[k])])
+        .filter(([, angle]) => angle !== null)
+      const frequencyHz = frequency(p.k)
+      const selectedPhase = phases.find(([hz]) => hz === frequencyHz)
       const sequence=chart({title:'有限长输入序列',xUnit:'样本编号',yUnit:'样本值',xMin:0,xMax:3,yMin:-1,yMax:1,lines:[{points:samples.map((a,n)=>[n,a])}],dots:samples.map((a,n)=>[n,a])})
-      const bins=chart({title:'正变换幅度（无缩放）',xUnit:'频点编号',yUnit:'幅度',xMin:0,xMax:3,yMin:0,yMax:2,lines:[{points:powers}],dots:[powers[p.k]]})
+      const bins=chart({title:'幅度谱（未缩放）',xUnit:'频率（Hz）',yUnit:'DFT 幅度',xMin:-2,xMax:2,yMin:0,yMax:2.2,lines:[{points:powers,pointsOnly:true}],dots:[powers.find(([hz]) => hz === frequencyHz)]})
+      const phase=chart({title:'相位谱',xUnit:'频率（Hz）',yUnit:'频点相位（°）',xMin:-2,xMax:2,yMin:-180,yMax:180,lines:[{points:phases,pointsOnly:true}],dots:selectedPhase ? [selectedPhase] : [],legend:'系数为零的频点留空。'})
       const contributions=series(4,n=>{const [a,b]=terms(n,p.k);return `(${fmt(a)}, ${fmt(b)})`}).join(' + ')
-      return result(sequence+bins,`X[${p.k}] 各项的（实部，虚部）相加　${contributions} = (${fmt(point[0])}, ${fmt(point[1])})`,'正变换的旋转参考取负号。每秒采 4 点时，编号 0、1、2、3 分别表示 0、1、−2、−1 Hz。逆变换将四个频点乘正向旋转参考、求和后除以 4。')
+      const reading=`<span>X[${p.k}] 各项的（实部，虚部）相加　${contributions} = (${fmt(point[0])}, ${fmt(point[1])})</span><span>所选频点 ${frequencyHz} Hz · 幅度 ${fmt(Math.hypot(...point))} · ${selectedPhase ? `相位 ${fmt(selectedPhase[1])}°` : '相位无有效读数'}</span>`
+      return result(sequence+bins+phase,reading,'正变换的旋转参考取负号。每秒采 4 点时，编号 0、1、2、3 分别表示 0、1、−2、−1 Hz。逆变换将四个频点乘正向旋转参考、求和后除以 4。')
     }
+  }
+  const chirpViews = {
+    title: '同一个扫频脉冲的四种图',
+    task: '先读 200 ms 时的包络、瞬时频率和时频亮带，再切换短窗与长窗，比较亮带的厚度与脉冲边界。',
+    controls: [menu('windowSize', 'STFT 的 Hann 窗长度', [[17,'17 点 · 短窗'],[33,'33 点'],[97,'97 点 · 长窗']], 33)],
+    draw({windowSize}) {
+      const fs = 1000, count = 400, start = 40, end = 360;
+      const initialFrequency = -160, slope = 1000;
+      const iq = series(count, n => {
+        if (n < start || n >= end) return [0,0];
+        const elapsed = (n-start)/fs;
+        const phase = tau * (initialFrequency*elapsed + slope*elapsed**2/2);
+        return [Math.cos(phase),Math.sin(phase)];
+      });
+      const timeAxis = {xUnit:'时间（ms）',xMin:0,xMax:400};
+      const frequencyUnit = '基带频率（Hz）';
+      const envelope = chart({
+        ...timeAxis, title:'脉冲包络',yUnit:'归一化幅度',yMin:0,yMax:1.2,
+        lines:[{points:iq.map(([i,q],n) => [n,Math.hypot(i,q)])}],
+        legend:'脉内的 I/Q 箭头保持单位长度。'
+      });
+      const instantaneous = chart({
+        ...timeAxis, title:'瞬时频率曲线',yUnit:frequencyUnit,yMin:-200,yMax:200,
+        lines:[{points:iq.map((_,n) => [n,n >= start && n < end ? initialFrequency+slope*(n-start)/fs : null])}],
+        legend:'由模型相位求导得到。脉冲以外相位无定义，曲线留空。'
+      });
+      const wholeSpectrum = chart({
+        title:'整段记录的幅度谱',xUnit:frequencyUnit,yUnit:'归一化幅度',xMin:-250,xMax:250,yMin:0,yMax:.12,
+        lines:[{points:spectrum(iq,fs,count).filter(([f]) => Math.abs(f) <= 250)}],
+        legend:'400 个样本一起做 DFT，按样本数归一化。有限脉冲在扫频范围外也有谱尾。'
+      });
+
+      const hop = 8, transformSize = 128;
+      const halfWindow = (windowSize-1)/2;
+      const centers = series(count/hop+1, index => index*hop);
+      const frames = centers.map(center => {
+        const samples = series(windowSize, n => iq[center-halfWindow+n] || [0,0]);
+        return spectrum(samples,fs,transformSize,true);
+      });
+      const heatRows = frames[0].flatMap(([f],bin) => Math.abs(f) > 250 ? [] : [{
+        name:`基带频率 ${fmt(f,4)} Hz`, coordinate:f,
+        points:centers.map((center,frame) => [center,frames[frame][bin][1]**2])
+      }]);
+      const halfBin = fs/transformSize/2;
+      const timeFrequency = chart({
+        ...timeAxis, title:'时频图（STFT 模平方）',yUnit:frequencyUnit,yMin:-250,yMax:250,
+        heatRows, heatUnit:'归一化模平方',
+        extra:(x,y) => heatRows.map(({coordinate:f,points}) => {
+          const top = y(Math.min(250,f+halfBin));
+          const bottom = y(Math.max(-250,f-halfBin));
+          return points.map(([time,power]) => {
+            const left = x(Math.max(0,time-hop/2));
+            const right = x(Math.min(count,time+hop/2));
+            const color = chirpPowerColor(power);
+            return `<rect x="${fmt(left,3)}" y="${fmt(top,3)}" width="${fmt(right-left,3)}" height="${fmt(bottom-top,3)}" fill="${color}"/>`;
+          }).join('');
+        }).join(''),
+        legend:'<div class="cd-color-scale"><span>0</span><span class="cd-color-ramp" aria-hidden="true"></span><span>1</span><span>归一化模平方</span></div>每列对应一个窗中心。每窗先按 Hann 窗系数之和归一化，再取模平方。'
+      });
+      return result(envelope+instantaneous+wholeSpectrum+timeFrequency,
+        `窗长 ${windowSize} ms · 步长 ${hop} ms · STFT 频点间隔 ${fmt(fs/transformSize,2)} Hz`,
+        '采样率 1 kHz。窗内含脉冲外的零样本时，亮带可以延伸到包络边缘外。换窗长时，色标、步长和频点间隔固定。');
+    }
+  };
+
+  function chirpPowerColor(power) {
+    const level = Math.min(1,power);
+    const red = Math.round(18+229*level);
+    const green = Math.round(44+177*level);
+    const blue = Math.round(61+85*level);
+    return `rgb(${red},${green},${blue})`;
   }
   const pathPower={
     title:'距离变化时的回波功率账本',
@@ -354,8 +461,8 @@
     E1:recorder, E2:recorder, E3:unpack, E4:detection,
     F1:unpack, F2:recorder
   }
-  function mount(id,element,onChange) {
-    const definition=byLesson[id]
+  const supplements={A4:chirpViews}
+  function mountPanel(definition,element,onChange) {
     if(!definition||!element)return
     const panel=document.createElement('section')
     panel.className='course-demo'
@@ -365,8 +472,7 @@
       if(control.entries){
         return `<label><span>${control.label}</span><select data-key="${control.key}">${control.entries.map(([value,text])=>`<option value="${value}" ${value===control.initial?'selected':''}>${text}</option>`).join('')}</select></label>`
       }
-      const input=`<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
-      return control.term ? `<div>${input}${Teaching.term(control.term,'术语说明')}</div>` : input
+      return `<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
     }).join('')
     panel.innerHTML=`<h3>${definition.title}</h3>${definition.intro?.() || ''}<p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div>
       <div class="cd-stage"></div>`
@@ -413,6 +519,8 @@
   globalThis.CourseDemos=Object.freeze({
     has:id=>Object.hasOwn(byLesson,id),
     title:id=>byLesson[id]?.title,
-    mount
+    mount:(id,element,onChange)=>mountPanel(byLesson[id],element,onChange),
+    hasSupplement:id=>Object.hasOwn(supplements,id),
+    mountSupplement:(id,element)=>mountPanel(supplements[id],element)
   })
 })();

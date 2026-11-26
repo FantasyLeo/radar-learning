@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>线性调频 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>线性调频</h1><p class="english" lang="en">Linear frequency modulation</p>
+<p class="intro">线性调频波形的瞬时频率对时间呈一次关系。相位是瞬时角频率的积分，因此它含有二次项。</p>
+<section class="example"><h2>算例与观察</h2><p>一段 4 ms 的音频从 1 kHz 匀速扫到 3 kHz，平均频率为 2 kHz，整个过程累积 8 圈相位。</p></section>
+<h2 id="从频率曲线积分得到可采样的相位">从频率曲线积分得到可采样的相位</h2>
+<p>令 K=(f₁−f₀)/T 为扫频斜率，单位 Hz/s，T 为扫频时长。频率是相位对时间的导数除以 2π。于是瞬时频率 f₀+Kt 对应的相位为 φ(t)=φ₀+2πf₀t+πKt²。常见的错误是把瞬时频率直接乘以 2πt，结果二次项多出一倍。</p>
+<p>取从零开始的基带扫频，K=10¹² Hz/s。到 1 μs 时，瞬时频率为 1 MHz，已累积的圈数是频率曲线下三角形面积，即 0.5 圈；到 2 μs 时已累积 2 圈。端点的复数样本会再次朝向起始方向，中间经历的转动仍然可由更密的采样观察。</p>
+<h2 id="用相位差检验斜率">用相位差检验斜率</h2>
+<p>对相邻样本计算相位增量，除以 2π 和采样间隔。线性扫频在一个间隔内的平均频率等于间隔中点的瞬时频率。画这组读数时将横坐标放在中点，可消除半个采样间隔的系统错位。相位步进超出主值范围时还要考虑<a href="aliasing.html">频率混叠</a>。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.chirp.html">SciPy：扫频函数的瞬时频率与相位积分</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从频率曲线积分得到可采样的相位">从频率曲线积分得到可采样的相位</a></li>
+    <li><a href="#用相位差检验斜率">用相位差检验斜率</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="decibel.html">分贝</a>
+
+<a href="fractional-delay.html">分数采样时延</a>
+
+<a href="radar-cross-section.html">雷达散射截面</a>
+
+<a href="pulse-compression.html">脉冲压缩</a>
+
+<a href="matched-filter.html">匹配滤波</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

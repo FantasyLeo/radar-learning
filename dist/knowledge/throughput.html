@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>吞吐量 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">仿真与性能</p><h1>吞吐量</h1><p class="english" lang="en">Throughput</p>
+<p class="intro">吞吐量用单位时间完成的有效工作量描述传输或处理能力。要定位瓶颈，还需同时观察短时输入速率、队列积压与停顿。</p>
+<section class="example"><h2>算例与观察</h2><p>采集板每 20 ms 送出 12 kB，平均速率为 0.60 MB/s。若它在每次周期的前 2 ms 内集中发送，突发速率可达 6 MB/s。</p></section>
+<h2 id="从帧结构算到链路载荷">从帧结构算到链路载荷</h2>
+<p>设每帧 32 次采样组、8 个通道、每通道每组 128 个复数。I 和 Q 各用 16 位，因此每个复数占 4 字节。相乘得 131072 B/帧。在 10 帧/s 时是 1.31072 MB/s 或 10.48576 Mbit/s。若每帧还有 64 B 自定义头，应先加到每帧字节数再乘帧率；线上分包开销还需根据接口另算。</p>
+<h2 id="为什么平均速率合格仍会丢帧">为什么平均速率合格仍会丢帧</h2>
+<p>假设每 100 ms 产生一帧，并在前 10 ms 内均匀送出。突发输入速率为约 13.11 MB/s。下游持续以 2 MB/s 消费，在这 10 ms 内可处理 20000 B，缓冲区净增加 111072 B。后续 90 ms 足以清空积压，但若起初缓冲可用空间不足，仍会溢出。可用帧序号找丢帧，用入队与出队的时间差检查积压，用峰值占用验证缓冲估算。</p>
+<h2 id="怎样记录可重复的基准测试">怎样记录可重复的基准测试</h2>
+<p>给出输入帧长、试验持续时间、源端送入的帧数、末端完整接收的帧数，以及超时或校验失败的计数。若只在发送端统计排队成功的字节，积压在缓冲区的帧也会被算作完成。网络设备基准测试还有专门的无丢帧吞吐量定义，跨报告比较时应说明采用哪种定义。</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc1242.html">RFC 1242 对吞吐量和帧丢失的术语定义</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从帧结构算到链路载荷">从帧结构算到链路载荷</a></li>
+    <li><a href="#为什么平均速率合格仍会丢帧">为什么平均速率合格仍会丢帧</a></li>
+    <li><a href="#怎样记录可重复的基准测试">怎样记录可重复的基准测试</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="resolution.html">分辨能力</a>
+
+<a href="absolute-tolerance.html">绝对容差</a>
+
+<a href="data-cube.html">数据立方体</a>
+
+<a href="signal-simulation.html">信号级仿真</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

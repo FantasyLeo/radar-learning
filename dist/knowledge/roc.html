@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>接收机工作特性曲线 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">采样数据与统计</p><h1>接收机工作特性曲线</h1><p class="english" lang="en">Receiver operating characteristic</p>
+<p class="intro">ROC 曲线刻画判决门限变化时，两类条件概率如何同时变化。每个点把同一门限的虚警概率与检出概率配对。</p>
+<section class="example"><h2>算例与观察</h2><p>两个算法在 1% 虚警率处的检出率分别为 0.80 和 0.87。比较这一工作点需要相同的真值标记、样本单位和空场条件。</p></section>
+<h2 id="从五个分数手算一小段-roc">从五个分数手算一小段 ROC</h2>
+<p>假设三次空场得分分别为 1、2、4，两次有反射板时为 3、5，规定得分大于等于门限即判有板。分母始终是各自条件下的试验次数。</p>
+<table>
+	<thead>
+			<tr>
+					<th>门限</th>
+					<th>空场超限 / 空场次数</th>
+					<th>有板超限 / 有板次数</th>
+					<th>ROC 坐标</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>5</td>
+					<td>0/3</td>
+					<td>1/2</td>
+					<td>(0, 0.5)</td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>1/3</td>
+					<td>1/2</td>
+					<td>(0.333, 0.5)</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>1/3</td>
+					<td>2/2</td>
+					<td>(0.333, 1)</td>
+			</tr>
+	</tbody>
+</table>
+<p>从 4 降到 3，多收入一个有板样本，横坐标保持不变。改变门限重复使用同一批分数，才能把曲线的台阶归因于判决规则。两个样本同分时应一起跨过门限。</p>
+<h2 id="怎样解释零次虚警">怎样解释零次虚警</h2>
+<p>若 n 次独立空场试验均未虚警，假设真实虚警概率为 p，则观察到零次的概率为 (1−p)ⁿ。令它等于 0.05，得到单侧 95% 上限 1−0.05^(1/n)。例如 n=1000 时约为 0.003。相邻帧若来自同一段强相关记录，直接当作独立试验会低估不确定性。</p>
+<h2 id="软件实现中的门限等号">软件实现中的门限等号</h2>
+<p>复现同一条经验 ROC 时，要固定哪一类算阳性、得分增大是否更像阳性、以及等于门限的样本如何处理。若比较器一边用大于、一边用大于等于，恰在取样门限处的点就会变动。可用上表五个得分逐个核对软件输出。</p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_curve.html">scikit-learn 的 ROC 定义、阈值与得分方向</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从五个分数手算一小段-roc">从五个分数手算一小段 ROC</a></li>
+    <li><a href="#怎样解释零次虚警">怎样解释零次虚警</a></li>
+    <li><a href="#软件实现中的门限等号">软件实现中的门限等号</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="ca-cfar.html">单元平均恒虚警</a>
+
+<a href="rmse.html">均方根误差</a>
+
+<a href="fast-time.html">快时间</a>
+
+<a href="slow-time.html">慢时间</a>
+
+<a href="coherent-integration.html">相干积累</a>
+
+<a href="byte-order.html">字节序</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

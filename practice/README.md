@@ -81,7 +81,7 @@ python radar_course.py iq --out A2-folded --frequency -400
 | A1 全景 | 运行 `python radar_course.py all --out A1`。打开 `A1/range_velocity.svg`，纵轴读距离，横轴读靠近为正的径向速度。 | 在 `estimate.json` 核对 `range_m` 约 12 m、`velocity_m_s` 约 +0.625 m/s。然后在 `score.json` 查看独立参考下的误差。将 `meta.json` 与 `iq.f32` 复制到空目录也能执行回放。 |
 | A2 复数 | 运行 `python radar_course.py iq --out A2`，对照「从 I/Q 样本读频率」的时间样本、复平面和有符号谱峰。 | 改变初相和频率符号，再以 +137 Hz、+600 Hz 两例解释泄漏与混叠。具体命令见上节。 |
 | A3 DFT | 运行 signals，手算 four_points.csv 的第 1 个频点（从 0 编号）。 | 得到频谱 [0,2,0,2]；逆变换恢复四个样本。 |
-| A4 采样与谱 | 以窗口、时长和 DFT 长度为组，绘制 two_tones.csv 的频率—幅度曲线。 | 32 个样本只补零与真实采集 128 个样本，对两根近邻谱线有何影响？另从 rotating_iq 的相位读出 600 Hz 在 1 kHz 采样下折返到 −400 Hz。 |
+| A4 采样与谱 | 运行 signals。用 two_tones.csv 比较补零和延长记录。用 chirp_samples.csv、chirp_spectrum.csv、chirp_spectrogram.csv 核对本课扫频的包络、瞬时频率、整段幅度谱和时频图。 | 到 200 ms 时，包络为 1，瞬时频率为 0 Hz。比较 chirp_spectrogram.csv 中同一窗中心的 17 点与 97 点频谱，看看频率方向的亮带谁更宽。 |
 | A5 滤波 | 运行 signals，叠画 correlation.csv 的两列结果。 | 相关峰的数组索引为 5，换成时延为 3 个样本。 |
 | B1 传播 | 运行 paths，查看 12 m 和 24 m 两组回波。 | 往返时延分别是 80 ns 和 160 ns，对应 8 个和 16 个样本间隔。 |
 | B2 散射 | 固定波形比较上述两组的完整 echo_abs 峰高。 | 在整数时延基准上验证幅度比 1/4、接收功率比 1/16。 |

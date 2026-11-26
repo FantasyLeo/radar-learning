@@ -1,0 +1,40 @@
+baseURL = 'https://example.invalid/'
+title = '雷达知识库'
+defaultContentLanguage = 'zh'
+locale = 'zh-CN'
+hasCJKLanguage = true
+contentDir = 'src/knowledge'
+layoutDir = 'src/knowledge-layout'
+staticDir = 'src/knowledge-assets'
+publishDir = 'dist/knowledge'
+disableKinds = ['section', 'taxonomy', 'term', 'rss', 'sitemap', 'robotsTXT', '404']
+disableAliases = true
+uglyURLs = true
+
+[permalinks.page]
+  a = '/:contentbasename'
+  b = '/:contentbasename'
+  c = '/:contentbasename'
+  d = '/:contentbasename'
+  e = '/:contentbasename'
+  f = '/:contentbasename'
+
+[outputs]
+  home = ['HTML', 'JSON']
+
+[params.subjects]
+  a = '雷达基础与信号分析'
+  b = '传播、散射与波形'
+  c = '采样数据与统计'
+  d = '阵列与通道'
+  e = '仿真与性能'
+  f = '实测与验证'
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3

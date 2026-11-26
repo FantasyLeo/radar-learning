@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>时频图 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>时频图</h1><p class="english" lang="en">Spectrogram</p>
+<p class="intro">时频图把各个时间窗的频谱依次排开，横轴为时间，纵轴为频率，颜色为该窗、该频点的谱强度。以 STFT 的模平方着色是常用定义。</p>
+<section class="example"><h2>算例与观察</h2><p>每秒采 1000 点。取 33 点 Hann 窗，每次前进 8 点。图上每列用 33 个带权样本计算，相邻两列的中心间隔为 8 ms。上扫频在图中形成向右上延伸的亮带。</p></section>
+<h2 id="从一段记录得到多列频谱">从一段记录得到多列频谱</h2>
+<p>对每个短窗将样本乘以窗权重，再作 DFT。这组短窗的复系数叫短时傅里叶变换（STFT）。画图时在各窗中心标出时间，并用系数的模平方着色。一些工具也会提供幅度或功率谱密度图。遇到简称为“频谱图”的图，先看坐标轴和色标。整段<a href="dft-magnitude.html">幅度谱</a>的横轴只有频率，时频图同时显示时间和频率。</p>
+<h2 id="窗长步长与频点间隔">窗长、步长与频点间隔</h2>
+<p>短窗通常能较好定位突然变化的时刻，长窗有利于拉开相邻的稳定音调。对于扫频，长窗内跨过的频率也更多，因此实际亮带宽度还取决于扫频斜率。步长控制两列窗中心相隔多久，DFT 点数控制频点间隔。加大 DFT 点数可以加密频率网格，实际可分开的频率还受样本数和窗形影响。</p>
+<h2 id="怎样和瞬时频率对照">怎样和瞬时频率对照</h2>
+<p>对于干净的单分量扫频，可把某个窗中心的<a href="instantaneous-frequency.html">瞬时频率</a>和这列最亮处的频率比较。窗包含这一时刻周围的一段数据，且最亮频点只能落在有限的网格上，二者可能稍有偏差。若同一时段有多个可分辨的分量，同一列可以出现多个亮区。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.ShortTimeFFT.spectrogram.html">SciPy 手册：STFT 模平方时频图</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从一段记录得到多列频谱">从一段记录得到多列频谱</a></li>
+    <li><a href="#窗长步长与频点间隔">窗长、步长与频点间隔</a></li>
+    <li><a href="#怎样和瞬时频率对照">怎样和瞬时频率对照</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

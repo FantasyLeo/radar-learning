@@ -21,6 +21,8 @@
 .cd-chart text { fill: #c6dbd6; font: 10px system-ui, sans-serif }
 .cd-chart .cd-grid { stroke: #35545b; stroke-width: 1 }
 .cd-legend { font-size: 11px; padding: 1px 8px 4px; line-height: 1.5; color: #bdd6cd }
+.cd-color-scale { display: flex; align-items: center; gap: .45rem; margin-bottom: .25rem; font-variant-numeric: tabular-nums }
+.cd-color-ramp { width: 5rem; height: .55rem; border: 1px solid #bdd6cd; border-radius: .15rem; background: linear-gradient(90deg, #122c3d, #f7dd92) }
 .cd-readout { margin: 10px 0 4px; font-size: 13px; color: #224e42; font-weight: 600; font-variant-numeric: tabular-nums }
 .cd-note { margin: .3rem 0; color: #536c63; font-size: 12px }
 .course-demo button { font: inherit; font-size: 12px; border: 1px solid #a5c5b8; background: white; color: #216353; border-radius: 5px; padding: 4px 10px; cursor: pointer }

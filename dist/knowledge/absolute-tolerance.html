@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>绝对容差 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">仿真与性能</p><h1>绝对容差</h1><p class="english" lang="en">Absolute tolerance</p>
+<p class="intro">绝对容差为两个可比结果的差值规定上限。制定判据时要明确比较量的单位、标度，以及复数或数组所采用的误差度量。</p>
+<section class="example"><h2>算例与观察</h2><p>把 2 mV 的容差用于以伏特保存的数组，需要先换算为 0.002 V。单位写错会使同一门限宽松或严格一千倍。</p></section>
+<h2 id="先选择比较量和尺度">先选择比较量和尺度</h2>
+<p>两份复数结果分别为 1+0j 与 0.999+0.001j。若定义误差为复差的模，读数约 0.001414；若分别比较实部、虚部，两项差的绝对值都约 0.001。设容差为 0.0012，两个判据将给出不同结论。应在运行实验前约定比较的是复数、幅度还是功率，并写清楚容差单位。</p>
+<h2 id="接近零和大数值怎样共用检查">接近零和大数值怎样共用检查</h2>
+<p>常用的不对称规则是 |x−r| ≤ a+b|r|，其中 r 为参考值，a 有原量的单位，b 是无量纲相对容差。取 a=0.001 V、b=0.01，参考值为零时允许 0.001 V，参考值为 2 V 时允许 0.021 V。若把 x 和 r 对调，允许差可能改变。对数组逐项应用时记录最大超限位置；轴顺序和数组形状应在数值比较之前核对，以免广播或重排掩盖错误。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://numpy.org/doc/stable/reference/generated/numpy.isclose.html">NumPy：isclose 的绝对容差、相对容差和参考值</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#先选择比较量和尺度">先选择比较量和尺度</a></li>
+    <li><a href="#接近零和大数值怎样共用检查">接近零和大数值怎样共用检查</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="resolution.html">分辨能力</a>
+
+<a href="data-cube.html">数据立方体</a>
+
+<a href="throughput.html">吞吐量</a>
+
+<a href="signal-simulation.html">信号级仿真</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

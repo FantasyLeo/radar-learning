@@ -16,10 +16,63 @@ for (const [,name] of index.matchAll(/<script src="([^"]+)"/g)) {
   if (name !== 'app.js') run(fs.readFileSync(path.join(dist,name), 'utf8'));
 }
 
+test('knowledge articles are reachable from the index, aliases and their lessons', () => {
+  const directory = fs.readFileSync(path.join(dist, 'knowledge/index.html'), 'utf8');
+  const indexed = new Set([...directory.matchAll(/<li data-terms="[^"]+"><a href="([^"]+)"/g)]
+    .map(match => 'knowledge/' + match[1]));
+  const linked = new Set();
+  for (const id of run('Course.ids')) {
+    const entries = [...run(`Course.lesson('${id}')`).matchAll(/href="(knowledge\/[^"]+\.html)"/g)]
+      .map(match => match[1]);
+    assert.ok(entries.length, id);
+    for (const href of entries) {
+      linked.add(href);
+      const article = fs.readFileSync(path.join(dist, href), 'utf8');
+      assert.ok(indexed.has(href), href);
+      assert.doesNotMatch(article, /#course-[A-F]\d|课程中的应用|本课演示/);
+      assert.ok(article.includes('<article>') && article.includes('<h2 id="'), href);
+    }
+  }
+  assert.deepEqual(indexed, new Set(run('knowledgeArticles').map(note => 'knowledge/' + note.file)));
+  assert.ok(linked.size > 0);
+  for (const note of run('knowledgeArticles')) {
+    for (const alias of [note.title, ...note.aliases]) {
+      const expected = 'knowledge/' + note.file;
+      assert.equal(run('Course.knowledgeHref(' + JSON.stringify(alias) + ')'), expected);
+      const hash = '#knowledge/' + encodeURIComponent(alias);
+      assert.equal(run('Course.legacyKnowledgeHref(' + JSON.stringify(hash) + ')'), expected);
+    }
+  }
+  assert.equal(run("Course.legacyKnowledgeHref('#knowledge/%xx')"), 'knowledge/index.html#missing');
+  assert.equal(run("Course.legacyKnowledgeHref('#knowledge')"), 'knowledge/index.html');
+  assert.match(directory, /未找到/);
+  assert.match(directory, /name="generator" content="Hugo /);
+});
+
+test('offline knowledge pages resolve local resources, cross-references and section anchors', () => {
+  const base = path.join(dist, 'knowledge');
+  const files = fs.readdirSync(base).filter(name => name.endsWith('.html'));
+  const pages = new Map(files.map(name => [name, fs.readFileSync(path.join(base, name), 'utf8')]));
+  for (const [name, html] of pages) {
+    for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      if (/^https?:\/\//.test(url)) continue;
+      const [file, anchor] = url.split('#');
+      const target = file || name;
+      assert.ok(fs.existsSync(path.join(base, target)), name + ' → ' + url);
+      if (anchor && pages.has(target)) {
+        assert.ok(pages.get(target).includes('id="' + decodeURIComponent(anchor) + '"'), name + ' → ' + url);
+      }
+      if (file === '../index.html' && anchor) {
+        assert.ok(run('Course.parseRoute(' + JSON.stringify('#' + anchor) + ')'), name + ' → ' + url);
+      }
+    }
+  }
+});
+
 test('all designed sections, demonstrations, knowledge checks and downloads have working lesson routes', () => {
   const ids = run('Course.ids');
   assert.equal(ids.length,24);
-  assert.equal(run('Course.ids.reduce((sum,id) => sum + CourseCatalog[id].sections.length, 0)'),73);
+  assert.equal(run('Course.ids.reduce((sum,id) => sum + CourseCatalog[id].sections.length, 0)'),75);
   for (const id of ids) {
     const html = run(`Course.lesson('${id}')`);
     assert.ok(!html.includes('undefined'),id);
@@ -99,7 +152,7 @@ test('each companion lesson exposes its own terminology, reasoning, prediction a
     const index=term.match(/data-term="(\d+)"/)[1];
     assert.ok(html.includes(`data-term="${index}"`),id);
     const detail=run(`glossary[${index}][4]`);
-    assert.ok(detail?.paragraphs.length && detail.detail?.paragraphs.length,id);
+    assert.ok(detail.length >= 2 && detail.every(section => section.heading && section.body.includes('<p>')),id);
   }
 });
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>频域 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>频域</h1><p class="english" lang="en">Frequency domain</p>
+<p class="intro">频域表示为每个频率保留一个复系数。幅值说明成分大小，相位则与波形对齐方式有关。只看幅度图会漏掉后者。</p>
+<section class="example"><h2>算例与观察</h2><p>一段周期信号延迟四分之一周期，基频的幅值相同，相位减少 90°。两张幅度谱完全重合仍容许不同的时域读数。</p></section>
+<h2 id="读幅度谱之前先看纵轴的定义">读幅度谱之前先看纵轴的定义</h2>
+<p>设复系数 X[k] 的模为 2。按未缩放的四点 DFT 出图，纵轴读 2；若除以 N=4 则读 0.5；若画归一化后的模方则读 0.25。这三种图的峰位相同。单位为 V²/Hz 的功率谱密度还涉及采样率、窗能量和单边或双边约定，需要对频率积分才能得到均方电压。</p>
+<h2 id="怎样从两条谱线重建波形">怎样从两条谱线重建波形</h2>
+<p>取四点 DFT，令 X[1]=3+4j、X[3]=3−4j，其余为零。两格互为共轭，各自的模为 5。逆变换的首样本为 (3+4j+3−4j)/4=1.5，次样本为 −2。若改为 X[1]=X[3]=5，幅度谱未动，首样本却变为 2.5，次样本变为 0。幅度数据能描述各成分的强弱，重建相对时序还需保存复系数。</p>
+<p><a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 手册：DFT 定义和频率排列</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#读幅度谱之前先看纵轴的定义">读幅度谱之前先看纵轴的定义</a></li>
+    <li><a href="#怎样从两条谱线重建波形">怎样从两条谱线重建波形</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

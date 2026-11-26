@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>单脉冲测角 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">阵列与通道</p><h1>单脉冲测角</h1><p class="english" lang="en">Monopulse angle estimation</p>
+<p class="intro">单脉冲测角从同一次回波的多个通道中构造有符号差异，经标定推断偏离波束中心的角度。精度依赖局部斜率和通道一致性。</p>
+<section class="example"><h2>算例与观察</h2><p>两路同相幅度均为 0.5 时，归一化差为零。若右通道实际增益高 10%，即使反射板还在中心，也会读出约 0.048 的虚假偏移比值。</p></section>
+<h2 id="从两路读数得到局部标定曲线">从两路读数得到局部标定曲线</h2>
+<p>设左右通道为 L、R，同一次观测构成和通道 Σ=R+L 与差通道 Δ=R−L。在同相实幅度模型中，取有符号比值 q=Δ/Σ。两路同时乘以相同非零系数，比值保持不变。对复通道，应先说明比较器和标定使用的是比值的哪个分量。</p>
+<p>用室内转台在 −2°、0°、+2° 记录 q=−0.20、0、+0.20，中心附近的斜率约为每度 0.10。读得 q=0.12 时，线性插值得 +1.2°。如果通道交换，三个标定点的比值符号全部反转。用已知正角的板做一次读数即可检查这种接线差异。</p>
+<h2 id="一次读数的不确定性从哪里来">一次读数的不确定性从哪里来</h2>
+<p>在上述斜率下，比值的随机波动若为 0.02，对应角度波动约 0.2°。若和通道接近零，微小测量误差就能引起很大的比值变化。实际报告应注明校准时的有效角区和和通道幅度范围。线性插值超出校准区间后，斜率甚至单调性都需重新验证。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/phased/ref/monopulsefeed.html">MathWorks · 和通道与差通道</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从两路读数得到局部标定曲线">从两路读数得到局部标定曲线</a></li>
+    <li><a href="#一次读数的不确定性从哪里来">一次读数的不确定性从哪里来</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="steering-vector.html">导向矢量</a>
+
+<a href="dechirp.html">去斜</a>
+
+<a href="virtual-array.html">虚拟阵列</a>
+
+<a href="grating-lobes.html">栅瓣</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

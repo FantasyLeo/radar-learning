@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>雷达散射截面 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>雷达散射截面</h1><p class="english" lang="en">Radar cross section</p>
+<p class="intro">雷达散射截面以面积量纲刻画物体把入射波散向某一接收方向的强度。报告数值时要固定频率、照射和观测方向及极化。</p>
+<section class="example"><h2>算例与观察</h2><p>同一金属板在转台上旋转，接收功率可能改变几个数量级。板的物理面积固定，变化的是朝接收方向叠加后的散射场。</p></section>
+<h2 id="等效面积怎样进入一次相对测量">等效面积怎样进入一次相对测量</h2>
+<p>在自由空间、单基地远场、孤立散射体条件下，目标处的入射功率密度随距离平方衰减，回程再经历一次平方衰减。固定频率、发射功率和天线方向时，接收功率可写为 Pᵣ=Kσ/R⁴，其中 σ 为给定方向和极化下的雷达散射截面，K 汇集两次观测共用的系统常数。</p>
+<p>用同一位置的参考反射体标定：若参考 σ 为 1 m²，换上样品后回波功率变为四分之一，则在模型条件下推得 0.25 m²，约 −6.02 dBsm。用复数电压测量时，应先取模平方；幅度减半才对应这个功率比。</p>
+<h2 id="判断相对测量是否可比">判断相对测量是否可比</h2>
+<p>若两次摆放距离分别为 R₁、R₂，估算截面比时要将功率比乘以 (R₂/R₁)⁴，其中分子读数取自位置 2。保持散射体姿态再改变距离，可以检查房间反射是否显著影响结果。若厘米级移动便导致功率反复起伏，应把多径和背景回波列入解释，再给出单个截面数值。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/radar/ug/modeling-target-radar-cross-section.html">MathWorks · 雷达散射截面的定义与模型</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#等效面积怎样进入一次相对测量">等效面积怎样进入一次相对测量</a></li>
+    <li><a href="#判断相对测量是否可比">判断相对测量是否可比</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="decibel.html">分贝</a>
+
+<a href="fractional-delay.html">分数采样时延</a>
+
+<a href="pulse-compression.html">脉冲压缩</a>
+
+<a href="matched-filter.html">匹配滤波</a>
+
+<a href="linear-chirp.html">线性调频</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

@@ -90,3 +90,6 @@
 .study-guide h2 {margin:0 0 .55rem}
 .study-guide li {margin:.35rem 0}
 .study-guide .source-link {color:#17634f;text-decoration:underline;text-underline-offset:.2em}
+.knowledge-links {display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem 1rem;margin:1rem 0;line-height:1.7}
+.knowledge-links strong {color:#344d53}
+.knowledge-links a {color:#17634f;text-decoration:underline;text-underline-offset:.2em}

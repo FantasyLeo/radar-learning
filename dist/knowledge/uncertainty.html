@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>测量不确定度 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">实测与验证</p><h1>测量不确定度</h1><p class="english" lang="en">Measurement uncertainty</p>
+<p class="intro">测量结果依赖若干输入，包括重复读数、参考量和校正量。标准不确定度用标准差量级表示对输入或结果的分散程度的评估。给读数加上已知修正后，修正量本身也可能带有不确定度。</p>
+<section class="example"><h2>算例与观察</h2><p>同一摆位做四次独立读数，单次读数的样本标准差为 0.020 m，则均值的重复测量标准不确定度估计为 0.010 m。若独立参考校正的标准不确定度为 0.015 m，两项合成约为 0.018 m。</p></section>
+<h2 id="从测量方程开始列预算">从测量方程开始列预算</h2>
+<p>设所报告的距离为 y=平均读数−零点校正。两项灵敏度系数分别为 +1 和 −1，即输入变化一个单位时结果变化的方向和比例。若两项不相关，合成方差为 0.010²+0.015²=0.000325 m²。已应用的零点校正值决定报告的中心位置，其标准不确定度决定预算中的一个分量。<a href="https://physics.nist.gov/cuu/Uncertainty/combination.html">NIST 合成标准不确定度与灵敏度系数</a></p>
+<h2 id="共用参考时哪部分会抵消">共用参考时，哪部分会抵消</h2>
+<p>若报告量改为同一装置先后两次读数之差，使用同一固定零点校正时，该校正会在差值方程中抵消。若两次之间重新校准，两次校正的相关性就需要重新说明。一般的差值方差含有 −2cov(x₁,x₂) 项，忽略共同来源有时会高估差值的不确定度。</p>
+<h2 id="自查报告中的">自查报告中的“±”</h2>
+<p>“2.04 ± 0.02 m”可能表示单次读数的标准差、均值的标准不确定度、扩展不确定度，或一个最大允许误差。应写明被测量、样本数、重复条件、预算包含的来源，以及“±”对应的量。若把标准不确定度乘覆盖因子 k 报出扩展不确定度，应同时给出 k 与所用覆盖假设。</p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从测量方程开始列预算">从测量方程开始列预算</a></li>
+    <li><a href="#共用参考时哪部分会抵消">共用参考时，哪部分会抵消</a></li>
+    <li><a href="#自查报告中的">自查报告中的“±”</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="point-cloud.html">点云</a>
+
+<a href="timestamp.html">时间戳</a>
+
+<a href="repeatability.html">重复性</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

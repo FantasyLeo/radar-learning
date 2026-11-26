@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="columns"><article>
+<p class="subject">{{ index site.Params.subjects (lower .Section) }}</p><h1>{{ .Title }}</h1><p class="english" lang="en">{{ .Params.english }}</p>
+<p class="intro">{{ .Params.abstract }}</p>
+<section class="example"><h2>算例与观察</h2><p>{{ .Params.example }}</p></section>
+{{ .Content }}
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2>{{ .TableOfContents }}</nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+{{ range where site.RegularPages.ByTitle "Section" .Section }}{{ if ne . $ }}
+<a href="{{ .File.ContentBaseName }}.html">{{ .Title }}</a>
+{{ end }}{{ end }}</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+{{ end }}

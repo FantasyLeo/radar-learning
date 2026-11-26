@@ -1,0 +1,5 @@
+{{- $records := slice -}}
+{{- range site.RegularPages.ByTitle -}}
+  {{- $records = $records | append (dict "title" .Title "file" (printf "%s.html" .File.ContentBaseName) "english" .Params.english "aliases" .Params.synonyms "summary" .Params.abstract "example" .Params.example) -}}
+{{- end -}}
+{{- $records | jsonify -}}

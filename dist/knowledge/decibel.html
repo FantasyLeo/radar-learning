@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>分贝 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>分贝</h1><p class="english" lang="en">Decibel</p>
+<p class="intro">分贝用对数表达同类量的比值。功率比用 10 log₁₀(P₂/P₁)。当功率与某幅度的平方成比例且比例常数相同时，可以从幅度比用 20 log₁₀(A₂/A₁) 得到同一结果。</p>
+<section class="example"><h2>算例与观察</h2><p>同一负载上，电压有效值从 2 V 减至 1 V，功率变为原来的四分之一，两种算法均给出 −6.02 dB。</p></section>
+<h2 id="参考量决定一个数能回答什么问题">参考量决定一个数能回答什么问题</h2>
+<p>把功率 P 与 1 mW 比较，得到以 dBm 表示的功率电平。1 mW、10 mW、100 mW 分别对应 0、10、20 dBm。把散射截面与 1 m² 比较，用 dBsm 表示。图上若写“相对峰值 0 dB”，每个点的参考是该图的峰值；只看两张各自归一化的图，无法比较两次测量的绝对功率。</p>
+<h2 id="功率何时可以相加">功率何时可以相加</h2>
+<p>两个互不相关的分量各有 1 mW，在线性域相加得到 2 mW，即约 3.01 dBm。相干分量还需考虑相位：两个同幅同相的电压相加，合成电压翻倍，在同一负载上功率变成单个分量的四倍。若相位相反，两者可以抵消。记录平均方法时，应写清是先加复数、先算功率，还是对数域取均值。</p>
+<h2 id="读图练习">读图练习</h2>
+<p>某图把功率除以本帧最大值再取对数，弱峰读 −20 dB。弱峰功率是强峰的 0.01 倍，相应幅度比为 0.1。若下一帧强弱峰都同时衰减一半幅度，这两个相对读数仍相同。要看整体衰减，需要保存固定参考的谱或原始接收标度。</p>
+<h2 id="怎样写出可以复算的电平">怎样写出可以复算的电平</h2>
+<p>记录一个电压电平时应同时给出有效值或峰值约定、参考电压以及测量带宽。若要由电压推回 dBm，还需知道负载阻抗。例如同为 1 V 有效值，在 50 Ω 纯电阻上耗散 20 mW，在 100 Ω 上则为 10 mW。</p>
+<p><a href="https://www.nist.gov/pml/special-publication-330/sp-330-section-4">NIST 关于分贝、对数量和参考值的说明</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#参考量决定一个数能回答什么问题">参考量决定一个数能回答什么问题</a></li>
+    <li><a href="#功率何时可以相加">功率何时可以相加</a></li>
+    <li><a href="#读图练习">读图练习</a></li>
+    <li><a href="#怎样写出可以复算的电平">怎样写出可以复算的电平</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="fractional-delay.html">分数采样时延</a>
+
+<a href="radar-cross-section.html">雷达散射截面</a>
+
+<a href="pulse-compression.html">脉冲压缩</a>
+
+<a href="matched-filter.html">匹配滤波</a>
+
+<a href="linear-chirp.html">线性调频</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

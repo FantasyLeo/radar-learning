@@ -76,6 +76,30 @@ const Course = (() => {
         return withDemos.length ? `<section class="stage-card"><h2>${stage} · ${title}</h2><ul>${withDemos.map(id => `<li><a href="${workshopLink(id)}"><span>${id}</span>${escape(CourseDemos.title(id))}<i>›</i></a></li>`).join('')}</ul></section>` : '';
       }).join('')}</div>`;
   }
+  const topicFiles = new Map();
+  for (const article of knowledgeArticles) {
+    for (const name of [article.title, ...article.aliases]) {
+      topicFiles.set(name, 'knowledge/' + article.file);
+    }
+  }
+  function knowledgeHref(name) {
+    return topicFiles.get(name) || '';
+  }
+  function legacyKnowledgeHref(hash) {
+    if (hash === '#knowledge') return 'knowledge/index.html';
+    try {
+      const name = decodeURIComponent(hash.slice('#knowledge/'.length));
+      return knowledgeHref(name) || 'knowledge/index.html#missing';
+    } catch {
+      return 'knowledge/index.html#missing';
+    }
+  }
+  function knowledgeLinks(id) {
+    const links = knowledgeArticles.filter(note => note.lessons.includes(id))
+      .map(note => '<a href="' + knowledgeHref(note.title) + '">' + escape(note.title) + '</a>');
+    return '<nav class="knowledge-links" aria-label="本课知识库"><strong>本课知识库</strong>' +
+      links.join('') + '</nav>';
+  }
   function readingPanel(label, body, type = '') {
     return `<details class="book-panel ${type}"><summary>${escape(label)}</summary><div class="book-body">${body}</div></details>`;
   }
@@ -211,10 +235,11 @@ python radar_course.py iq --out A2-negative --frequency -125</code></pre>
     const note = CourseCatalog[id], index = ids.indexOf(id);
     const stage = stages.find(entry => entry[0] === id[0]);
     const toc = [['foundations','先备知识'], ...note.sections.map(({title},i) => ['topic-'+i,title]), ['practice','动手与验收'], ['check','本课测验']];
-    const extras = {E1:['types','查看候选体制'],D2:['blocks','对照天线与处理模块接口'],E2:['models','对照建模选项与取舍'],E3:['blocks','查看详细仿真的模块接口'],E4:['models','核对仿真模型与适用条件']};
+    const extras = {A4:['signalViews','对照各图的坐标和用途'],E1:['types','查看候选体制'],D2:['blocks','对照天线与处理模块接口'],E2:['models','对照建模选项与取舍'],E3:['blocks','查看详细仿真的模块接口'],E4:['models','核对仿真模型与适用条件']};
     return `<div class="course-kicker"><a href="#overview">学习路径</a> / 阶段 ${stage[0]} · ${stage[1]}</div>
       <div class="page-title"><div><h1>${id}　${escape(note.title)}</h1><p class="sub">第 ${index+1} 周${id[0] === 'F' ? ' · 硬件选修' : ''}　${index ? '前一课 · <a href="'+lessonLink(ids[index-1])+'">'+escape(CourseCatalog[ids[index-1]].title)+'</a>' : '从这里开始'}</p></div></div>
       <div class="reading-layout"><article class="article new-lesson"><div class="lesson-intro">${textWithTerms(note.explain[0])}</div>
+      ${knowledgeLinks(id)}
       ${foundations(note.foundations)}
       <div class="book-controls"><button type="button" data-toggle-reading aria-expanded="false">展开本课精读</button></div>
       ${note.sections.map((section,i) => lessonSection(section,i,id==='A1' && i===1 ? table('types','展开雷达分类对照表') : '')).join('')}
@@ -225,6 +250,7 @@ python radar_course.py iq --out A2-negative --frequency -125</code></pre>
       ${experimentGuide(note.experiment)}
       ${note.offlineReading ? readingPanel('预测与核对 · '+CourseDemos.title(id),'<p>'+textWithTerms(note.offlineReading.question)+'</p>'+readingPanel('核对读数与理由','<p>'+textWithTerms(note.offlineReading.baseline)+'</p>')) : ''}
       ${CourseDemos.has(id) ? '<div id="course-demo"></div>' : ''}
+      ${CourseDemos.hasSupplement(id) ? '<div id="course-demo-supplement"></div>' : ''}
       <p>${textWithTerms(note.task)}</p><div class="course-actions">${labsFor(id).map(lab => `<a class="primary" href="#lab-${lab.id}~${id}">进入实验 · ${lab.title} →</a>`).join('')}<a class="secondary" href="practice/radar-practice.zip" download>下载离线实验包 ↓</a></div>
       <details class="disclosure"><summary>运行本课的离线练习</summary><div class="disclosure-body">${practiceGuide(id)}</div></details></section>
       <section id="check" class="lesson-section"><h2>本课测验</h2><div id="course-question">${exercise(id)}</div>${writtenExercise(note.exercise)}</section>
@@ -243,6 +269,8 @@ python radar_course.py iq --out A2-negative --frequency -125</code></pre>
       const options = Object.entries(params).map(([k,v]) => '--set '+k+'='+v);
       command.textContent = ['python radar_course.py lesson',id,'--out',id+'-compare',...options].join(' ');
     });
+    const supplement = document.getElementById('course-demo-supplement');
+    if (supplement) CourseDemos.mountSupplement(id,supplement);
     const holder = document.getElementById('course-question');
     holder.onclick = event => {
       const button = event.target.closest('[data-choice]');
@@ -260,5 +288,5 @@ python radar_course.py iq --out A2-negative --frequency -125</code></pre>
     };
     if (section) document.getElementById(section)?.scrollIntoView({block:'start'});
   }
-return {ids, valid, parseRoute, side, overview, lesson, assessment, workshops, bindLesson, reset, labsFor, labGuide};
+return {ids, valid, parseRoute, side, overview, lesson, assessment, workshops, bindLesson, reset, labsFor, labGuide, legacyKnowledgeHref, knowledgeHref};
 })();

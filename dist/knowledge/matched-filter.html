@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>匹配滤波 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">传播、散射与波形</p><h1>匹配滤波</h1><p class="english" lang="en">Matched filtering</p>
+<p class="intro">在给定时刻，把一段接收记录投影到已知模板上。在白噪声、模板已知的模型中，与模板同方向的权重使该时刻的输出信噪比达到最大。</p>
+<section class="example"><h2>算例与观察</h2><p>已知两点模板 [1, j]。若接收记录恰为原模板，将第二点乘以 −j 再与第一点相加，两项同向，输出为 2。</p></section>
+<h2 id="从投影推导匹配权重">从投影推导匹配权重</h2>
+<p>把模板看作向量 s，接收向量为 x=s+v，v 是零均值噪声。用权重 w 计算 y=wᴴx，上标 H 表示共轭转置。若噪声各项互不相关且方差都为 σ²，输出噪声功率为 σ²‖w‖²，信号功率为 |wᴴs|²。柯西–施瓦茨不等式给出 |wᴴs|²≤‖w‖²‖s‖²；w 与 s 成比例时取等号。因此整体放大权重也会放大噪声，不能靠改变增益继续提高信噪比。<a href="https://www.mathworks.com/help/phased/ug/matched-filtering.html">MathWorks 匹配滤波器的定义和假设</a></p>
+<h2 id="为什么软件里还出现时间反转">为什么软件里还出现“时间反转”</h2>
+<p>对齐窗口上做内积时，模板与记录按同一时间方向配对。实现为卷积时，卷积运算本身会反向滑动系数；为了得到同一内积，系数须取模板的共轭反转。在 [1,j] 例中，因果滤波器系数是 [−j,1]。完整卷积为 [−j,2,j]，峰下标 1 对应模板起点 0。模板长 L 时要扣除 L−1 个点。</p>
+<h2 id="核对失配损失">核对失配损失</h2>
+<p>将同一记录与权重 [1,1] 比较。信号输出为 1+j，模方为 2；与匹配权重所得的模方 4 相比，只剩一半。两种权重的模方和均为 2，因此输出噪声功率相同，损失约为 3.01 dB。若噪声存在时间相关性，输出噪声要用协方差矩阵计算，前述白噪声最优条件也需重新检查。</p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从投影推导匹配权重">从投影推导匹配权重</a></li>
+    <li><a href="#为什么软件里还出现时间反转">为什么软件里还出现“时间反转”</a></li>
+    <li><a href="#核对失配损失">核对失配损失</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="decibel.html">分贝</a>
+
+<a href="fractional-delay.html">分数采样时延</a>
+
+<a href="radar-cross-section.html">雷达散射截面</a>
+
+<a href="pulse-compression.html">脉冲压缩</a>
+
+<a href="linear-chirp.html">线性调频</a>
+
+<a href="far-field.html">远场</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

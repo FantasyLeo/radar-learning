@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>频率混叠 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>频率混叠</h1><p class="english" lang="en">Frequency aliasing</p>
+<p class="intro">均匀采样只保留每个采样时刻的相位。连续频率若相差采样率的整数倍，每一步的额外转动都是整圈，离散序列便无法区分它们。</p>
+<section class="example"><h2>算例与观察</h2><p>采样率为 800 Hz 时，&#43;500 Hz 与 −300 Hz 的复音在同一初相下逐点重合。两次采样之间，前者比后者多转了一整圈。</p></section>
+<h2 id="写出整族产生同样读数的频率">写出整族产生同样读数的频率</h2>
+<p>取复采样 x[n] = exp(j2πfn/fₛ)，其中 fₛ 是采样率，n 是整数。把 f 换成 f+m fₛ，多出的因子 exp(j2πmn) 恒等于 1。以零频为中心显示频谱时，通常选择 [−fₛ/2, fₛ/2) 内的代表值。取 fₛ = 1 kHz，+1600、+600 和 −400 Hz 的复样本逐项相同。</p>
+<p>只保存实部时，还会失去区分旋转方向的线索，因为余弦在正负角度处相等。记录 I、Q 能区分区间内部的正负频率，但频率相差整数个采样率的等价关系仍成立。</p>
+<h2 id="重采样前该做什么">重采样前该做什么</h2>
+<p>把采样率从 1 kHz 降到 500 Hz，原先可表示的 +300 Hz 会折到 −200 Hz。用相同初相分别生成两音，隔点保留原数据并比较输出，相邻保留样本的相位差模 360° 完全相等。若任务只关心低频，应在抽取之前衰减新通带之外的信号，并为实际滤波器留出过渡带。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/tutorial/signal.html">SciPy · 采样、频谱与混叠</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#写出整族产生同样读数的频率">写出整族产生同样读数的频率</a></li>
+    <li><a href="#重采样前该做什么">重采样前该做什么</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

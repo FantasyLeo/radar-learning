@@ -10,11 +10,11 @@ for (const [,file] of fs.readFileSync(path.join(dist,'index.html'),'utf8').match
 }
 const lessons = vm.runInContext('Course.ids',context).filter(id=>id!=='A2');
 const labDefs = vm.runInContext('Laboratory.definitions',context);
-const output = {lessons:[],labs:[]};
+const output = {lessons:[],sweep:[],labs:[]};
 const changes = {A1:{range:105,gate:.9},A3:{shift:1,k:3},A4:{f:600,second:1,window:1,pad:4},
   A5:{lag:7,delay:7},B2:{r:300,rcs:.5},C1:{swap:1,big:1},C2:{range:16,channel:2,pulse:5},
   C3:{threshold:4,n:128},D2:{angle:30,gain:2},D3:{speed:1},D4:{spacing:1,tx:1,v:2},F2:{rate:20,channels:4,fast:256}};
-for (const id of lessons) {
+function mountDemo(call) {
   const stage = {querySelectorAll:()=>[],querySelector:()=>null};
   const panel = {setAttribute(){},querySelector:key=>key==='.cd-stage'?stage:null,
     addEventListener(name,cb){this[name]=cb;}};
@@ -22,13 +22,23 @@ for (const id of lessons) {
   let parameters;
   context.mount = {replaceChildren() {}};
   context.changed = p=>{parameters={...p};};
-  vm.runInContext(`CourseDemos.mount('${id}',mount,changed)`,context);
-  for (const edits of changes[id] ? [{},changes[id]] : [{}]) {
+  vm.runInContext(call,context);
+  return edits => {
     for (const [key,value] of Object.entries(edits)) panel.input({target:{dataset:{key},value}});
     const plots = [...stage.innerHTML.matchAll(/<script type="application\/json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
-    output.lessons.push({id,title:vm.runInContext(`CourseDemos.title('${id}')`,context),parameters,
-      readout:stage.innerHTML.match(/class="cd-readout" role="status">(.*?)<\/div>/s)[1],plots});
+    const readout = stage.innerHTML.match(/class="cd-readout" role="status">(.*?)<\/div>/s)[1];
+    return {parameters,readout,plots};
+  };
+}
+for (const id of lessons) {
+  const demo = mountDemo(`CourseDemos.mount('${id}',mount,changed)`);
+  for (const edits of changes[id] ? [{},changes[id]] : [{}]) {
+    output.lessons.push({id,title:vm.runInContext(`CourseDemos.title('${id}')`,context),...demo(edits)});
   }
+}
+const sweep = mountDemo("CourseDemos.mountSupplement('A4',mount)");
+for (const windowSize of [17,33,97]) {
+  output.sweep.push({windowSize,plots:sweep({windowSize}).plots});
 }
 const variants = {range:{range:305},compression:{gap:10,bandwidth:60},velocity:{velocity:40,prf:2000},
   detection:{training:4,exponent:3},angle:{angle:-23},beamforming:{steer:20},

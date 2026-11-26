@@ -2,6 +2,7 @@
 import math
 
 from .files import write_table
+from .lesson_signals import centered_spectrum
 from .numerics import C, TAU, dft, pulse, signed_bin, tone
 
 
@@ -30,6 +31,7 @@ def signals(directory):
                     for k, z in enumerate(spectrum[:size//2]))
     write_table(directory, "two_tones", ["samples", "duration_s", "DFT_size", "window",
                                           "frequency_Hz", "amplitude"], rows)
+    sweep_tables(directory)
     template = [1, 1j, -1]
     received = [0]*3 + template + [0]*2
     impulse = [z.conjugate() for z in reversed(template)]
@@ -44,6 +46,29 @@ def signals(directory):
     write_table(directory, "correlation", ["index", "lag_samples", "direct_abs", "DFT_abs"],
                 ((n, n-len(template)+1, abs(x), abs(y))
                  for n, (x, y) in enumerate(zip(direct, via_spectrum))))
+
+
+def sweep_tables(directory):
+    fs, count, start_ms, end_ms = 1000, 400, 40, 360
+    start_hz, slope = -160, 1000
+    iq = [0j] * count
+    frequency = [None] * count
+    for n in range(start_ms, end_ms):
+        elapsed = (n-start_ms)/fs
+        iq[n] = tone(start_hz*elapsed + slope*elapsed**2/2)
+        frequency[n] = start_hz + slope*elapsed
+    write_table(directory, "chirp_samples", ["time_ms", "I", "Q", "envelope", "instantaneous_Hz"],
+                [(n, z.real, z.imag, abs(z), frequency[n]) for n, z in enumerate(iq)])
+    write_table(directory, "chirp_spectrum", ["frequency_Hz", "amplitude"],
+                [(f, a) for f, a in centered_spectrum(iq, fs, count) if abs(f) <= 250])
+    powers = []
+    for size in (17, 33, 97):
+        half = size//2
+        for center in range(0, count+1, 8):
+            frame = [iq[n] if 0 <= n < count else 0j for n in range(center-half, center+half+1)]
+            powers.extend((size, center, f, a*a) for f, a in centered_spectrum(frame, fs, 128, True)
+                          if abs(f) <= 250)
+    write_table(directory, "chirp_spectrogram", ["window_samples", "center_ms", "frequency_Hz", "normalized_power"], powers)
 
 
 def paths(directory):

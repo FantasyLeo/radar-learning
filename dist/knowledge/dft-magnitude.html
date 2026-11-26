@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>DFT 幅度 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>DFT 幅度</h1><p class="english" lang="en">DFT magnitude</p>
+<p class="intro">DFT 幅度是复频谱系数的模。它与输入波形幅度之间的比例依赖窗、正变换的归一化，以及单边或双边表示。</p>
+<section class="example"><h2>算例与观察</h2><p>对 16 个恒为 0.25 V 的样本做未缩放 DFT，零频模为 4。除以 16 后得到 0.25 V，与时域均值相符。</p></section>
+<h2 id="同一个峰能代表几种幅度">同一个峰能代表几种幅度</h2>
+<p>把各频点的 DFT 幅度按频率排列，就得到幅度谱。保留同一频率轴并改画系数的角度，就得到<a href="phase-spectrum.html">相位谱</a>。</p>
+<p>矩形窗下取 N=40，样本单位为伏特。幅度为 1 V 的整格复正弦在对应格得到 |X|=40；幅度也是 1 V 的实余弦分成两支各为 0.5 V 的旋转分量，双边谱得到两个模为 20 的系数。除以 N 后分别是 1 和 0.5。实信号的单边峰值幅度谱可把成对的正负频率合并，偶数长度记录的直流和奈奎斯特格各自只有一项。</p>
+<h2 id="从读数反查标度">从读数反查标度</h2>
+<p>把样本全置为 1 V。若双边直流格显示 40，图画的是未归一化模；若显示 1，则与除以 N 相符。再试整格实余弦，若正频峰为 1，负频格省略，检查实现是否使用单边幅度校正。宽带噪声分散于多个频点，单一峰值难以反映其总功率。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://ocw.mit.edu/courses/hst-582j-biomedical-signal-and-image-processing-spring-2007/65956b1f5c262e9118b195b077811d70_ch4_dft.pdf">MIT · 离散傅里叶变换定义</a></li>
+<li><a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 手册：DFT 定义、顺序与归一化</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#同一个峰能代表几种幅度">同一个峰能代表几种幅度</a></li>
+    <li><a href="#从读数反查标度">从读数反查标度</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

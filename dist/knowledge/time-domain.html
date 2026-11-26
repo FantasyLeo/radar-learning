@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>时域 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>时域</h1><p class="english" lang="en">Time domain</p>
+<p class="intro">时域记录将数值与采样时刻配对。解释事件的先后、持续时间和边界时，需要同时知道起始时刻、采样间隔和有效样本范围。</p>
+<section class="example"><h2>算例与观察</h2><p>采样率为 2 kHz 的传感器在第 18 至 21 号样本持续超限。首末超限读数相隔 1.5 ms，四个相邻采样单元覆盖 2 ms。</p></section>
+<h2 id="一份记录有两种容易混淆的时长">一份记录有两种容易混淆的时长</h2>
+<p>均匀采样时，第 n 点的时刻为 t₀+n/fₛ。若 fₛ=4 Hz，N=4，末点相对首点的时差是 0.75 s。把这四点用于 DFT 周期延拓时，下一周期的首点在 1.00 s；用来计算频点间隔的记录长度是 N/fₛ。读文件首末时间戳与给频率轴定刻度时，两种时长各有用途。</p>
+<h2 id="用脉冲检查平移和截断">用脉冲检查平移和截断</h2>
+<p>在四点数组 [0, 0, 0, 1] 上做两种实验。循环右移一格得到 [1, 0, 0, 0]，总能量仍是 1；让事件在固定接收窗口中晚到一格，四个可见样本则都为零。频域平移定理在有限 DFT 中描述前一种操作。用它解释第二种记录前，需要先交代窗外信号如何处理。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 手册：DFT 定义、顺序与归一化</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#一份记录有两种容易混淆的时长">一份记录有两种容易混淆的时长</a></li>
+    <li><a href="#用脉冲检查平移和截断">用脉冲检查平移和截断</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

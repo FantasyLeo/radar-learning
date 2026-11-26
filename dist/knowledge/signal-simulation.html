@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>信号级仿真 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">仿真与性能</p><h1>信号级仿真</h1><p class="english" lang="en">Signal-level simulation</p>
+<p class="intro">信号级仿真通过构造已知物理条件下的波形或复采样，检验处理结果是否与可推导的预期相符。估计器可以使用的输入应与实际测量接口一致。</p>
+<section class="example"><h2>算例与观察</h2><p>给整个采样记录乘上同一个单位复数，相当于修改相位参考。理想相关峰的位置不变，复峰的方向应同步旋转。</p></section>
+<h2 id="为一个延迟估计器建立可以证伪的输入">为一个延迟估计器建立可以证伪的输入</h2>
+<p>从模板 s=[1,2,1] 开始，把它放进零背景记录的下标 3 至 5，再将整段记录乘以 j。处理器只得到记录与模板。按共轭相关约定，正确起点仍为 3，复峰值应为 6j。该算例同时验证时延、模板能量和相位约定；只检查最后一个距离数字会放过取模过早的问题。</p>
+<p>按顺序改变单个条件：先把模板向右平移一格，检查峰位是否随之平移；再固定位置，把幅度乘 2，检查复峰值是否翻倍；最后再引入有记录种子的噪声，统计多次读数的离散程度。每次保留原始复样本和相关输出，就能定位第一个偏离预期的处理步骤。</p>
+<h2 id="何时需要更换信号模型">何时需要更换信号模型</h2>
+<p>同一个无噪声样本的通过，只说明实现与这个生成器相容。若待验证的误差来自时钟漂移，就需要使采样时刻随时间偏移；若来自量化，还要规定满量程、舍入和溢出方式。给实验结论标上已经建模的误差源，使读者能判断它是否能解释实际观测。</p>
+<h2 id="实现核验与模型确认各需什么证据">实现核验与模型确认各需什么证据</h2>
+<p>给定解析输入、独立实现和固定参考答案，可以检查程序是否正确实现了方程。要确认方程能否代表房间中的真实测量，还需在已知条件下采集独立数据，观察残差是否随距离、时间或姿态系统变化。两项试验回答的问题不同，报告中宜分别保留证据。</p>
+<p><a href="https://www.grc.nasa.gov/www/wind/valid/tutorial/overview.html">NASA 关于计算模型 verification 与 validation 的方法说明</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#为一个延迟估计器建立可以证伪的输入">为一个延迟估计器建立可以证伪的输入</a></li>
+    <li><a href="#何时需要更换信号模型">何时需要更换信号模型</a></li>
+    <li><a href="#实现核验与模型确认各需什么证据">实现核验与模型确认各需什么证据</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="resolution.html">分辨能力</a>
+
+<a href="absolute-tolerance.html">绝对容差</a>
+
+<a href="data-cube.html">数据立方体</a>
+
+<a href="throughput.html">吞吐量</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>下变频 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>下变频</h1><p class="english" lang="en">Downconversion</p>
+<p class="intro">接收机用已知频率的本振把选定的射频频带搬到较低频率。如果把频带中心搬到 0 Hz，得到的 I/Q 基带就以本振为参考，描述原信号的幅度和相位。</p>
+<section class="example"><h2>算例与观察</h2><p>射频分量比 10 GHz 本振高 100 Hz，经正交下变频后得到 &#43;100 Hz 的复单音。比本振低 100 Hz 则得到 −100 Hz。本振频率本身在基带上对应 0 Hz。</p></section>
+<h2 id="为什么-iq-箭头转得比载波慢">为什么 I/Q 箭头转得比载波慢</h2>
+<p>射频（RF）指无线电收发所用的频率范围，也可指处在该频段的信号。载频是发射调制选用的参考频率，调制后的信号可以占据它周围的一段频带。本振频率是接收机选择的混频参考。发射载频和接收本振可以相同，也可以分别设置。</p>
+<p>想象两支从同一方向起步的箭头。一支表示收到的射频单音，每秒转 fᵣ 圈。另一支表示接收机本振，每秒转 fₗₒ 圈。跟着本振箭头转动去观察回波，过了 t 秒，两支箭头相差 (fᵣ−fₗₒ)t 圈。正交混频再滤去高频项，就能得到表示这一相对转动的 I/Q。这里 fᵣ、fₗₒ 的单位都是 Hz，t 的单位是秒，采用比本振频率高时逆时针转动的约定。</p>
+<p>射频前端先选择要接收的频带。混频把它搬到低频，后续滤波限制实际送去采样的带宽。例如射频通过范围为 10 GHz 上下各 1 MHz，若本振为 10 GHz，这段射频在基带上对应 −1 MHz 到 +1 MHz。还要用足以覆盖所选基带的采样率，才能保留整个频带。实际接收机也可以先搬到非零的中频，再转换到基带。</p>
+<h2 id="频谱横轴的参考和间隔">频谱横轴的参考和间隔</h2>
+<p>若一段已滤波的基带 I/Q 以 4800 样本/秒采集，取 96 点做 DFT，<a href="frequency-bin.html">频点</a>间隔为 50 Hz。把 +50 Hz 与 +100 Hz 两个基带频点换回射频，就分别得到 10 GHz + 50 Hz 和 10 GHz + 100 Hz。整条横轴加上同一个本振频率，相邻频点仍相差 50 Hz。</p>
+<p>拿到雷达文件时，先确认 I/Q 在哪一级取得。直接下变频的 I/Q 可以按上述关系换回射频。线性调频连续波雷达常保存<a href="dechirp.html">去斜</a>后的差拍数据，此时参考频率随时间改变，要按差拍的含义解释频谱。沿同一距离单元跨脉冲处理时，横轴表示<a href="slow-time.html">慢时间</a>上的相位转速。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.analog.com/en/resources/analog-dialogue/articles/mirror-mirror-on-the-wall-understanding-image-rejection-and-its-impact-on-desired-signals.html">Analog Devices · 正交混频与射频、基带的对应关系</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#为什么-iq-箭头转得比载波慢">为什么 I/Q 箭头转得比载波慢</a></li>
+    <li><a href="#频谱横轴的参考和间隔">频谱横轴的参考和间隔</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

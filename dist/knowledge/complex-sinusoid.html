@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>复正弦信号 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>复正弦信号</h1><p class="english" lang="en">Complex sinusoid · complex tone</p>
+<p class="intro">复正弦用一个复数同时记录余弦投影与正交的正弦投影。理想单音的模恒定，相位随时间线性变化。</p>
+<section class="example"><h2>算例与观察</h2><p>幅度 3、初相 90° 的单音从 3j 出发。经过正向四分之一圈后读数为 −3。只记录实部会丢失这种运动的部分信息。</p></section>
+<p>在 I/Q 平面内，设 z(t)=A exp[j(2πft+φ)]。实部 I=A cos(2πft+φ)，虚部 Q=A sin(2πft+φ)。A 是幅度，φ 是以弧度计的初相，t 以秒计，f 以 Hz 计。这个表达式将恒定半径和均匀转动分开描述。</p>
+<h2 id="用模长与相邻比值检查一段-iq">用模长与相邻比值检查一段 I/Q</h2>
+<p>理想单音的两个可检验条件是 |z[n]|=A 和 z[n+1]/z[n]=exp(j2πf/fₛ)，其中 A&gt;0。前者约束半径，后者约束每一步转角。单看一幅圆形的点迹没有保留访问顺序，无法判断频率的符号，也难以识别缺样。</p>
+<p>取 A=2，f=250 Hz，fₛ=1000 Hz，初相为零。前四点应为 [2, 2j, −2, −2j]。把 Q 取反后，半径仍为 2，步进从 +90° 变为 −90°。让 Q 通道增益减半，点变为 [2, j, −2, −j]，半径在 2 和 1 之间交替。</p>
+<h2 id="一个可复核的通道诊断">一个可复核的通道诊断</h2>
+<p>将上述四点的 I、Q 各自平方取平均。原记录两路均为 2；Q 增益减半后，其均方值变为 0.5。这个诊断依赖等相位覆盖和已去直流，记录不足一圈时，两路均方不同也可能只是观测区间选择的结果。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://www.mathworks.com/help/dsp/ref/sinewave.html">MathWorks · complex sinusoid 的表达式与 Frequency 参数</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#用模长与相邻比值检查一段-iq">用模长与相邻比值检查一段 I/Q</a></li>
+    <li><a href="#一个可复核的通道诊断">一个可复核的通道诊断</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

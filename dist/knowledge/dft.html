@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>离散傅里叶变换 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>离散傅里叶变换</h1><p class="english" lang="en">Discrete Fourier transform</p>
+<p class="intro">离散傅里叶变换把 N 个等间隔样本表示成 N 个离散复指数的加权和。每个系数都由整段样本共同决定。</p>
+<section class="example"><h2>算例与观察</h2><p>六个交替读数 [1,−1,1,−1,1,−1] 的均值为零，却有一个频率成分能让六项完全同向相加。用这个序列可同时检查零频和边界频格。</p></section>
+<h2 id="用正交性解释频点为什么能分开">用正交性解释频点为什么能分开</h2>
+<p>令 N 表示样本数，n 表示时间下标，k 表示频点编号。取负指数作分析、正指数作合成，变换对为</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>n</mi><mi mathvariant="normal">/</mi><mi>N</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>X</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mi>k</mi><mi>n</mi><mi mathvariant="normal">/</mi><mi>N</mi></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N},\qquad x[n]=\frac1N\sum_{k=0}^{N-1}X[k]e^{j2\pi kn/N}.</annotation></semantics></math></span><p>若输入是第 m 格的单位复正弦，乘上第 k 格的参考后，相邻项的比为 exp[j2π(m−k)/N]。在同一格，每一项都等于 1，和为 N。在不同格，这些项构成等比数列，绕整数圈后相互抵消。这说明“某一格为零”依赖整段等间隔观测和整数格条件。</p>
+<h2 id="一次计算的三个独立核对点">一次计算的三个独立核对点</h2>
+<p>对六点交替记录，样本和为零，故 X[0]=0。第 3 格的参考每一步变号，与样本相乘后六项全为 +1，故 X[3]=6。时域能量为 6，频域模方和除以 N 得到 36/6=6。三个量可以分别检查零频、边界频格和归一化。若要检验正负频率排列，还应补测一个非边界的复单音。<a href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy 的 DFT 定义和归一化约定</a></p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/tutorial/fft.html">SciPy · 离散傅里叶变换与 FFT</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#用正交性解释频点为什么能分开">用正交性解释频点为什么能分开</a></li>
+    <li><a href="#一次计算的三个独立核对点">一次计算的三个独立核对点</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

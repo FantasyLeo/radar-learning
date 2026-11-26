@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>互相关 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>互相关</h1><p class="english" lang="en">Cross-correlation</p>
+<p class="intro">互相关把两段记录放在不同的相对时移下做内积。它既可用来估计重复事件相隔多久，也可用来检查同一波形在两个通道间的相位差。</p>
+<section class="example"><h2>算例与观察</h2><p>两个温度传感器沿水管布置。下游的温度脉冲整体晚 6 个样本到达，采样间隔为 0.2 s，波形相似时相关峰应给出约 1.2 s 的延迟。</p></section>
+<h2 id="从复数内积推导匹配读数">从复数内积推导匹配读数</h2>
+<p>设模板 s[n] 长 L，记录为 x[n]，定义滞后 ℓ 处的相关为 Σ x[n+ℓ]s[n]*，求和覆盖模板，星号表示共轭。若记录在该处恰为 a·s[n]，读数等于 a 乘以模板能量 Σ|s[n]|²。因此峰的模随模板能量缩放；复峰的相位还能保留常数相位偏移。</p>
+<p>用模板 [1, j] 检查实现。完全对齐时，共轭后累加得到 1+1=2。把记录整体乘 j，读数变成 2j，峰高仍为 2。若原模板自相关在零滞后处得 0，检查是否把 j 与 j 直接相乘。</p>
+<h2 id="完整卷积与周期相关">完整卷积与周期相关</h2>
+<p>若用 FFT 计算两段有限记录的线性相关，变换长度至少应为两段长度之和减一，再按实现的规则排列正负滞后。长度不足时，末端贡献会绕回开头。用一个只在记录末端出现的短模板核对峰位，可比在居中位置放模板更容易看出边界处理错误。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html">SciPy · correlate 的滞后和复数约定</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#从复数内积推导匹配读数">从复数内积推导匹配读数</a></li>
+    <li><a href="#完整卷积与周期相关">完整卷积与周期相关</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="instantaneous-frequency.html">瞬时频率</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

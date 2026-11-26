@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>瞬时频率 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">雷达基础与信号分析</p><h1>瞬时频率</h1><p class="english" lang="en">Instantaneous frequency</p>
+<p class="intro">对有明确相位的波形，瞬时频率等于连续相位对时间的导数除以 2π。相位用弧度、时间用秒时，频率单位为 Hz。</p>
+<section class="example"><h2>算例与观察</h2><p>一支复箭头在 1 ms 内正转 45°，这段间隔内的平均频率为 125 Hz。若箭头一直匀速转动，它的瞬时频率也恒为 125 Hz。</p></section>
+<h2 id="角度与转速的区别">角度与转速的区别</h2>
+<p>将复波形写作 $z(t)=A(t)\exp(j\phi(t))$，$t$ 为秒，$A(t)$ 为<a href="signal-envelope.html">瞬时幅度</a>，$\phi(t)$ 为连续追踪的相位，单位为弧度。每转一圈增加 $2\pi$ 弧度，因此每秒转过的圈数为 $f_i(t)=\frac{1}{2\pi}\frac{d\phi(t)}{dt}$。当 $A(t)=0$ 时，样本没有方向，相位与瞬时频率都不能从该点读出。</p>
+<h2 id="从采样记录估算转速">从采样记录估算转速</h2>
+<p>取相邻样本的相位差，除以 $2\pi$ 和采样间隔。这给出间隔内的平均频率。跨过相位刻度的 ±180° 边界时要补回整圈，例如从 179° 到 −179° 的正向小步为 +2°。若样本之间实际转过半圈以上，仅凭相邻样本可能无法知道转了多少圈。幅度很小时，相位也更容易受噪声影响。</p>
+<h2 id="多个成分同时存在时">多个成分同时存在时</h2>
+<p>单分量<a href="linear-chirp.html">线性扫频</a>的相位斜率可追踪其频率。多个音调叠加后，合成相位的斜率在每个时刻仍只有一个值。若要同时看见多个成分的频率轨迹，可查看<a href="spectrogram.html">时频图</a>。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html">SciPy 手册：由连续相位估算瞬时频率</a></li>
+</ul>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#角度与转速的区别">角度与转速的区别</a></li>
+    <li><a href="#从采样记录估算转速">从采样记录估算转速</a></li>
+    <li><a href="#多个成分同时存在时">多个成分同时存在时</a></li>
+    <li><a href="#参考资料">参考资料</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="dft-magnitude.html">DFT 幅度</a>
+
+<a href="hann-window.html">Hann 窗</a>
+
+<a href="signal-envelope.html">包络</a>
+
+<a href="complex-tone-frequency.html">复音频率</a>
+
+<a href="complex-sinusoid.html">复正弦信号</a>
+
+<a href="fourier-transform.html">傅里叶变换</a>
+
+<a href="power-spectral-density.html">功率谱密度</a>
+
+<a href="cross-correlation.html">互相关</a>
+
+<a href="dft.html">离散傅里叶变换</a>
+
+<a href="frequency-bin.html">频点</a>
+
+<a href="aliasing.html">频率混叠</a>
+
+<a href="frequency-domain.html">频域</a>
+
+<a href="spectral-peak.html">谱峰</a>
+
+<a href="spectrogram.html">时频图</a>
+
+<a href="time-domain.html">时域</a>
+
+<a href="downconversion.html">下变频</a>
+
+<a href="phase-spectrum.html">相位谱</a>
+
+<a href="active-radar.html">主动雷达</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Hugo 0.166.0">
+<title>分辨能力 · Radar Lab</title>
+<link rel="stylesheet" href="library.css">
+</head><body>
+<a class="skip" href="#main">跳到正文</a>
+<header><nav aria-label="学习空间"><a class="brand" href="../index.html">RADAR / LAB</a><a href="index.html">知识库目录</a></nav></header>
+<main id="main">
+<div class="columns"><article>
+<p class="subject">仿真与性能</p><h1>分辨能力</h1><p class="english" lang="en">Resolving power · resolution</p>
+<p class="intro">分辨能力描述相邻的多个物理响应在指定条件和判据下能否分别读出。可复现的结论要给出双点强度、间距以及判定分开的规则。</p>
+<section class="example"><h2>算例与观察</h2><p>若一幅图在一个宽峰顶上有相邻两格几乎等高，自动选出的两个高点未必代表两个物体。双点试验需要检查两峰之间是否形成了满足判据的谷。</p></section>
+<h2 id="用同一批数据区分格距精度和双点分辨">用同一批数据区分格距、精度和双点分辨</h2>
+<p>假设距离轴每格 0.05 m，孤立反射板位于 2.02 m，最高格在 2.00 m。这次单点误差为 −0.02 m。仅从这一读数可以说明距离轴和这次估计的偏差；要判断两板相隔 0.10 m 时能否分开，还要同时放置两板并规定读峰方法。单点定位可以优于主瓣宽度，相邻弱点也可能被强点的响应淹没。</p>
+<h2 id="明确一个可执行的双点判据">明确一个可执行的双点判据</h2>
+<p>在两块板的参考位置附近各寻找一个局部峰，要求两峰之间有谷，并预先规定谷的功率至少比两者中较低的峰低 3 dB。若两个峰的线性功率为 1 和 0.8，谷为 0.35，则谷相对弱峰为 10 log₁₀(0.35/0.8)≈−3.59 dB，本例通过。谷为 0.50 时只低约 2.04 dB。3 dB 是这个试验选定的判据，结论应附上幅度比、相对相位或重复条件，以及采用的窗。</p>
+<h2 id="把理论尺度和实测判据写在同一份记录里">把理论尺度和实测判据写在同一份记录里</h2>
+<p>若输入是带宽 B 的理想线性调频信号，可先用 c/(2B) 估计单基地距离分辨的数量级，再用给定窗和相对强度的双点响应检查所选谷深判据。理论尺度用于选取试验间距，单个间距上的通过结果还需要多组重复观测来描述稳定性。</p>
+<p><a href="https://www.mathworks.com/help/phased/ref/bw2rangeres.html">MathWorks 的带宽、距离分辨与展宽系数</a></p>
+
+</article><aside>
+<nav aria-label="本页目录"><h2>本页目录</h2><nav id="TableOfContents">
+  <ul>
+    <li><a href="#用同一批数据区分格距精度和双点分辨">用同一批数据区分格距、精度和双点分辨</a></li>
+    <li><a href="#明确一个可执行的双点判据">明确一个可执行的双点判据</a></li>
+    <li><a href="#把理论尺度和实测判据写在同一份记录里">把理论尺度和实测判据写在同一份记录里</a></li>
+  </ul>
+</nav></nav>
+<nav aria-label="同主题词条"><h2>同主题词条</h2>
+
+<a href="absolute-tolerance.html">绝对容差</a>
+
+<a href="data-cube.html">数据立方体</a>
+
+<a href="throughput.html">吞吐量</a>
+
+<a href="signal-simulation.html">信号级仿真</a>
+</nav><a class="back" href="index.html">← 知识库目录</a>
+</aside></div>
+</main>
+</body></html>

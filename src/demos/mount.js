@@ -6,8 +6,8 @@
     E1:recorder, E2:recorder, E3:unpack, E4:detection,
     F1:unpack, F2:recorder
   }
-  function mount(id,element,onChange) {
-    const definition=byLesson[id]
+  const supplements={A4:chirpViews}
+  function mountPanel(definition,element,onChange) {
     if(!definition||!element)return
     const panel=document.createElement('section')
     panel.className='course-demo'
@@ -17,8 +17,7 @@
       if(control.entries){
         return `<label><span>${control.label}</span><select data-key="${control.key}">${control.entries.map(([value,text])=>`<option value="${value}" ${value===control.initial?'selected':''}>${text}</option>`).join('')}</select></label>`
       }
-      const input=`<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
-      return control.term ? `<div>${input}${Teaching.term(control.term,'术语说明')}</div>` : input
+      return `<label><span>${control.label}<output data-value="${control.key}">${control.initial} ${control.unit}</output></span><input type="range" data-key="${control.key}" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.initial}" aria-label="${control.label}${control.unit?`（${control.unit}）`:''}"></label>`
     }).join('')
     panel.innerHTML=`<h3>${definition.title}</h3>${definition.intro?.() || ''}<p class="cd-task">${definition.task}</p><div class="cd-controls">${fields}</div>
       <div class="cd-stage"></div>`
@@ -65,5 +64,7 @@
   globalThis.CourseDemos=Object.freeze({
     has:id=>Object.hasOwn(byLesson,id),
     title:id=>byLesson[id]?.title,
-    mount
+    mount:(id,element,onChange)=>mountPanel(byLesson[id],element,onChange),
+    hasSupplement:id=>Object.hasOwn(supplements,id),
+    mountSupplement:(id,element)=>mountPanel(supplements[id],element)
   })

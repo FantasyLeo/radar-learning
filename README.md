@@ -4,6 +4,14 @@
 
 ## 编辑与构建
 
+知识库使用 Markdown 和 Hugo 0.166.0 维护。项目自带 [Linux 与 Windows x86-64 构建程序](tools/hugo/README.md)。从侧栏进入，或离线打开 [知识库目录](dist/knowledge/index.html)，可按中文名、别名或英文筛选。每个词条有独立 HTML 地址，正文、公式和页内目录均可离线阅读。
+
+词条原稿按主题放在 `src/knowledge/A` 至 `F`。顶部 `+++` 之间是 TOML 元数据，包含标题、英文名、别名、定义摘要和开篇算例。正文使用 Markdown 二级标题、表格、代码块和 LaTeX 公式。Hugo 在构建时将公式转换成 MathML。[查看 CA-CFAR 原稿](src/knowledge/C/ca-cfar.md)
+
+新增词条时使用全库唯一的小写英文文件名，例如 `matched-filter.md`，构建后得到 `dist/knowledge/matched-filter.html`。正文引用其他词条和原始参考资料。需要从某课进入词条时，在课程侧 `src/reader/lesson-topics.json` 添加对应文件短名。术语弹卡使用定义、算例和正文的前两个小节。旧版 `#knowledge/词条名` 书签仍支持跳转。
+
+Hugo 配置见 [hugo.toml](hugo.toml)，模板在 `src/knowledge-layout/`，静态资源在 `src/knowledge-assets/`。在项目根目录运行 `tools/hugo/windows-amd64/hugo.exe`（Windows）或 `./tools/hugo/linux-amd64/hugo`（Linux）可单独生成知识库。Linux 上若跨系统复制丢失了可执行位，可运行 `chmod +x tools/hugo/linux-amd64/hugo`。更新课程入口、术语弹卡和发布目录时，使用下方完整构建命令。
+
 维护源在 `src/` 和 `practice/`。直接打开 `dist/index.html` 即可学习。发布和测试使用同一份静态输出。
 
 | 修改内容 | 维护位置 |
@@ -15,7 +23,7 @@
 | 目录、折叠阅读与路由 | `src/reader/` 和 `src/app/`。八课预备教材在 `src/primers/`，样式在 `src/styles/`。 |
 | 离线实验 | `practice/` 保存入口、实验手册与对照程序，Python 实现按主题分在 `practice/radar_labs/`。 |
 
-在项目根目录用 Python 3.8+ 构建，用 Node.js 运行前端测试。两者均使用标准库。Windows 可将 `python` 换为 `py -3`。
+完整构建使用 Python 3.8+ 标准库，并自动调用项目内与主机匹配的 Hugo。前端测试使用 Node.js。在含有 `scripts/` 的项目目录运行以下命令。Windows 可将 `python` 换为 `py -3`。
 
 ```sh
 python scripts/build.py
@@ -29,6 +37,21 @@ python scripts/build.py --check
 ## 启动
 
 需要 Node.js，运行 `node server.cjs`（或 `npm start`） 后访问 http://127.0.0.1:4173。服务器仅用于传送静态文件，不参与计算或保存数据。也可将 `dist` 部署到任何静态托管服务。
+
+## Cloudflare Pages 自动发布
+
+将本仓库推送到 GitHub。在 Cloudflare 控制台打开 **Workers & Pages → Create application → Pages → Connect to Git**。安装 **Cloudflare Workers & Pages** GitHub 应用时选择 **Only select repositories**，只选此仓库。回到 Cloudflare 后选择该仓库，并填入以下设置。
+
+| 设置 | 值 |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | `None` |
+| Root directory | 留空，使用仓库根目录 |
+| Build command | `python3 scripts/build.py --output pages-dist` |
+| Build output directory | `pages-dist` |
+| Environment variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
+
+选择 **Save and Deploy**。Pages 使用构建环境中的 Python 和仓库内的 Linux x86-64 Hugo 生成 `pages-dist/`，并发布其中的静态文件。以后推送到 `main` 会自动更新正式站点。首次部署成功后，可在项目的 **Custom domains → Set up a domain** 绑定自己的域名。
 
 ## 八课实验预备课与独立实验
 
